@@ -11,7 +11,7 @@ export async function POST(req: Request) {
     const session = await getSession();
 
     if (!session) {
-      return NextResponse.json({ error: 'Unauthorized. Please login with Discord first.' }, { status: 401 });
+      return NextResponse.json({ error: 'Unauthorized. Please login first.' }, { status: 401 });
     }
 
     const { cart } = await req.json();

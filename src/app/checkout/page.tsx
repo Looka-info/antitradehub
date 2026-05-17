@@ -80,11 +80,11 @@ export default function CheckoutPage() {
               <div className="bg-[#050505] border-4 border-black rounded-[30px] p-8 brutalist-shadow text-center">
                 <h2 className="text-2xl font-black uppercase mb-4 text-white">Login Required</h2>
                 <p className="text-zinc-500 font-bold mb-6 text-sm">
-                  You must be logged in with Discord to checkout, so your assets can be added to your account.
+                  You must be logged in to checkout, so your assets can be added to your account.
                 </p>
                 <Link href="/login" className="inline-flex w-full bg-[#5865F2] text-white border-4 border-black p-4 rounded-2xl font-black text-xl brutalist-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all items-center justify-center gap-3">
                   <Icon icon="logos:discord-icon" className="text-2xl" />
-                  Login with Discord
+                  Login
                 </Link>
               </div>
             ) : (
@@ -103,7 +103,7 @@ export default function CheckoutPage() {
                       disabled
                       className="w-full bg-white/5 border-2 border-white/10 text-white/50 px-4 py-3 rounded-xl font-bold opacity-50 cursor-not-allowed focus:outline-none"
                     />
-                    <p className="text-[10px] font-bold text-zinc-500 mt-2">Assets will be tied to your Discord account.</p>
+                    <p className="text-[10px] font-bold text-zinc-500 mt-2">Assets will be tied to your account.</p>
                   </div>
                 </div>
               </div>
@@ -153,7 +153,7 @@ export default function CheckoutPage() {
               <div className="h-px bg-white/10 w-full mb-6" />
               <div className="flex justify-between text-2xl font-black">
                 <span>Total</span>
-                <span className="text-[#B9FF66]">${getCartTotal()}</span>
+                <span className="text-[#B9FF66]">{formatPrice(getCartTotal())}</span>
               </div>
             </div>
 

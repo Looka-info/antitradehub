@@ -1,17 +1,27 @@
 "use client";
 
 import { Icon } from "@iconify/react";
-import { useAuth } from "@/lib/auth";
+import { useSignIn } from "@clerk/nextjs";
 import { useState } from "react";
 import Link from "next/link";
 
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
+  const { isLoaded, signIn } = useSignIn() as any;
 
-  const handleDiscordLogin = () => {
+  const handleDiscordLogin = async () => {
+    if (!isLoaded) return;
     setLoading(true);
-    login();
+    try {
+      await signIn.authenticateWithRedirect({
+        strategy: "oauth_discord",
+        redirectUrl: "/sso-callback",
+        redirectUrlComplete: "/",
+      });
+    } catch (err) {
+      console.error("Clerk Discord login error:", err);
+      setLoading(false);
+    }
   };
 
 
@@ -54,7 +64,7 @@ export default function LoginPage() {
           </h1>
 
           <p className="text-zinc-500 font-medium mb-10 text-sm leading-relaxed">
-            Login with Discord to sync your library, track orders, and access exclusive drops.
+            Login to sync your library, track orders, and access exclusive drops.
           </p>
 
           <button

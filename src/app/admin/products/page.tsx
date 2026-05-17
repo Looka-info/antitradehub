@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
+import DeleteProductButton from "./DeleteProductButton";
 
 export default async function AdminProductsList() {
   const supabase = await createClient();
@@ -76,9 +77,7 @@ export default async function AdminProductsList() {
                       <Link href={`/admin/products/edit/${p.id}`} className="w-10 h-10 premium-glass bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-zinc-500 hover:text-[#BAFF66] hover:border-[#BAFF66]/30 hover:bg-[#BAFF66]/10 transition-all">
                         <Icon icon="solar:pen-bold" className="text-lg" />
                       </Link>
-                      <button className="w-10 h-10 premium-glass bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-zinc-500 hover:text-red-500 hover:border-red-500/30 hover:bg-red-500/10 transition-all">
-                        <Icon icon="solar:trash-bin-trash-bold" className="text-lg" />
-                      </button>
+                      <DeleteProductButton productId={p.id} productName={p.name} />
                     </div>
                   </td>
                 </tr>

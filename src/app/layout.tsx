@@ -9,6 +9,7 @@ import ShawlTrail from "@/components/ShawlTrail";
 import SmoothScroll from "@/components/SmoothScroll";
 import { Toaster } from "sonner";
 import { getCategories } from "@/lib/data";
+import { ClerkProvider, SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -39,29 +40,41 @@ export default async function RootLayout({
       className={`${bricolage.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-[#0a0a0a] text-white selection:bg-[#BAFF66] selection:text-black antialiased">
-        <CartProvider>
-          <AuthProvider>
-            <SmoothScroll>
-              {/* Ambient Green Spots */}
-              <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-60">
-                <div className="absolute top-[-10%] left-[-5%] w-[40vw] h-[40vw] bg-[#BAFF66]/30 blur-[120px] rounded-full" />
-                <div className="absolute bottom-[10%] right-[-10%] w-[50vw] h-[50vw] bg-[#BAFF66]/30 blur-[140px] rounded-full" />
-                <div className="absolute top-[40%] left-[20%] w-[30vw] h-[30vw] bg-[#BAFF66]/20 blur-[100px] rounded-full" />
-              </div>
-              <div className="relative z-10">
-                <Toaster position="bottom-right" toastOptions={{ className: "border border-white/10 bg-[#0a0a0a] text-white font-medium shadow-lg rounded-2xl p-4" }} />
-                <ShawlTrail />
-                <Navbar initialCategories={categories} />
-                <main className="flex-grow">
-                  {children}
-                </main>
-                <Footer initialCategories={categories} />
-              </div>
-            </SmoothScroll>
-          </AuthProvider>
-        </CartProvider>
+        <ClerkProvider>
+          <header className="fixed top-24 right-6 z-50 bg-[#0a0a0a]/80 backdrop-blur-md border border-white/10 rounded-2xl p-3 flex items-center gap-3 hidden">
+            <Show when="signed-out">
+              <SignInButton />
+              <SignUpButton />
+            </Show>
+            <Show when="signed-in">
+              <UserButton />
+            </Show>
+          </header>
+          <CartProvider>
+            <AuthProvider>
+              <SmoothScroll>
+                {/* Ambient Green Spots */}
+                <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-60">
+                  <div className="absolute top-[-10%] left-[-5%] w-[40vw] h-[40vw] bg-[#BAFF66]/30 blur-[120px] rounded-full" />
+                  <div className="absolute bottom-[10%] right-[-10%] w-[50vw] h-[50vw] bg-[#BAFF66]/30 blur-[140px] rounded-full" />
+                  <div className="absolute top-[40%] left-[20%] w-[30vw] h-[30vw] bg-[#BAFF66]/20 blur-[100px] rounded-full" />
+                </div>
+                <div className="relative z-10">
+                  <Toaster position="bottom-right" toastOptions={{ className: "border border-white/10 bg-[#0a0a0a] text-white font-medium shadow-lg rounded-2xl p-4" }} />
+                  <ShawlTrail />
+                  <Navbar initialCategories={categories} />
+                  <main className="flex-grow">
+                    {children}
+                  </main>
+                  <Footer initialCategories={categories} />
+                </div>
+              </SmoothScroll>
+            </AuthProvider>
+          </CartProvider>
+        </ClerkProvider>
       </body>
     </html>
   );
 }
+
 

@@ -6,6 +6,7 @@ import { useCart, CurrencyCode, EXCHANGE_RATES } from "../lib/store";
 import { useState, useEffect, useRef } from "react";
 import { useAuth } from "@/lib/auth";
 import { Category } from "@/types";
+import { Show, UserButton, SignInButton, SignUpButton } from "@clerk/nextjs";
 
 interface NavbarProps {
   initialCategories: Category[];
@@ -175,20 +176,23 @@ export default function Navbar({ initialCategories }: NavbarProps) {
               )}
             </Link>
 
-            {user ? (
-              <Link href="/downloads" className="flex items-center justify-center w-10 h-10 bg-[#0a0a0a]/5 border border-white/10 rounded-xl overflow-hidden hover:border-[#BAFF66] transition-all">
-                {user.avatarUrl ? (
-                  <img src={user.avatarUrl} alt="User" className="w-full h-full object-cover" />
-                ) : (
-                  <Icon icon="solar:user-bold" className="text-xl text-zinc-400" />
-                )}
-              </Link>
-            ) : (
-              <Link href="/login" className="hidden sm:flex bg-[#0a0a0a]/5 text-white px-5 py-2.5 rounded-xl font-black text-sm hover:bg-[#BAFF66] hover:text-white transition-all duration-300 items-center gap-2">
-                <Icon icon="solar:login-2-bold" className="text-lg" />
-                Login
-              </Link>
-            )}
+            <Show when="signed-in">
+              <div className="flex items-center gap-3">
+                <Link href="/downloads" className="flex items-center justify-center p-1 border border-white/10 rounded-xl overflow-hidden hover:border-[#BAFF66] transition-all">
+                  <UserButton />
+                </Link>
+              </div>
+            </Show>
+            <Show when="signed-out">
+              <div className="flex items-center gap-2">
+                <Link href="/login" className="hidden sm:flex bg-[#0a0a0a]/5 text-white px-5 py-2.5 rounded-xl font-black text-sm hover:bg-[#BAFF66] hover:text-white transition-all duration-300 items-center gap-2 border border-white/10">
+                  <Icon icon="solar:login-2-bold" className="text-lg" />
+                  Login
+                </Link>
+              </div>
+            </Show>
+
+
 
             {/* Mobile Toggle */}
             <button
@@ -274,35 +278,31 @@ export default function Navbar({ initialCategories }: NavbarProps) {
             </div>
 
             <div className="p-5 border-t border-white/10">
-              {user ? (
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl overflow-hidden border border-white/10 bg-[#0a0a0a]/5">
-                    {user.avatarUrl ? (
-                      <img src={user.avatarUrl} alt="User" className="w-full h-full object-cover" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <Icon icon="solar:user-bold" className="text-lg text-zinc-500" />
-                      </div>
-                    )}
-                  </div>
+              <Show when="signed-in">
+                <div className="flex items-center gap-4">
+                  <UserButton />
                   <div className="flex-1 min-w-0">
-                    <p className="font-black text-sm truncate">{user.username || user.email}</p>
                     <Link href="/downloads" className="text-xs font-bold text-[#BAFF66] hover:underline" onClick={() => setIsMobileMenuOpen(false)}>
                       My Library →
                     </Link>
                   </div>
                 </div>
-              ) : (
-                <Link
-                  href="/login"
-                  className="flex items-center justify-center gap-3 w-full bg-[#0a0a0a]/5 text-white py-4 rounded-2xl font-black text-base uppercase hover:bg-[#BAFF66] hover:text-white transition-all"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  <Icon icon="solar:login-2-bold" className="text-xl" />
-                  Login
-                </Link>
-              )}
+              </Show>
+              <Show when="signed-out">
+                <div className="flex flex-col gap-2">
+                  <Link
+                    href="/login"
+                    className="flex items-center justify-center gap-3 w-full bg-[#0a0a0a]/5 text-white py-4 rounded-2xl font-black text-base uppercase hover:bg-[#BAFF66] hover:text-white transition-all border border-white/10"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    <Icon icon="solar:login-2-bold" className="text-xl" />
+                    Login
+                  </Link>
+                </div>
+              </Show>
+
             </div>
+
           </div>
         </div>
       )}

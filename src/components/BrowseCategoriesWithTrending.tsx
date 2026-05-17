@@ -6,6 +6,7 @@ import { DigitalProduct, Category } from "../types";
 import { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+import { useCart } from "../lib/store";
 
 const getCategoryIcon = (slug: string) => {
   const icons: Record<string, string> = {
@@ -28,6 +29,7 @@ export default function BrowseCategoriesWithTrending({
   initialCategories: Category[];
 }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const { formatPrice } = useCart();
 
   useEffect(() => {
     if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
@@ -101,7 +103,7 @@ export default function BrowseCategoriesWithTrending({
                         key={product.id}
                         href={`/products/${product.slug}`}
                         className="group w-[272px] bg-[#0a0a0a] border border-white/10 rounded-2xl p-4 transition-all flex-shrink-0 outline-none focus-visible:ring-2 focus-visible:ring-[#BAFF66] hover:border-[#BAFF66] hover:shadow-[0_8px_30px_rgba(186,255,102,0.2)]"
-                        aria-label={`View ${product.name} for $${product.price}`}
+                        aria-label={`View ${product.name} for ${formatPrice(product.price)}`}
                         onMouseEnter={(e) => gsap.to(e.currentTarget, { scale: 1.02, y: -4, duration: 0.3, ease: "power2.out", overwrite: "auto" })}
                         onMouseLeave={(e) => gsap.to(e.currentTarget, { scale: 1, y: 0, duration: 0.25, ease: "power2.inOut", overwrite: "auto" })}
                       >
@@ -130,7 +132,7 @@ export default function BrowseCategoriesWithTrending({
                             </div>
                           </div>
                           <span className="bg-[#BAFF66] text-black px-2.5 py-1 rounded-lg text-sm font-black shrink-0">
-                            ${product.price}
+                            {formatPrice(product.price)}
                           </span>
                         </div>
                       </Link>
