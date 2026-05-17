@@ -50,6 +50,7 @@ export default function ShawlTrail() {
     }
 
     function resize() {
+      if (!canvas || !ctx) return;
       W = window.innerWidth;
       H = window.innerHeight;
       canvas.width = W * dpr;
@@ -150,6 +151,7 @@ export default function ShawlTrail() {
     }
 
     function drawConnections() {
+      if (!ctx) return;
       ctx.beginPath();
       ctx.strokeStyle = `rgba(${ACCENT[0]},${ACCENT[1]},${ACCENT[2]},0.12)`;
       ctx.lineWidth = 0.8;
@@ -172,7 +174,7 @@ export default function ShawlTrail() {
     }
 
     function drawTrail() {
-      if (trail.length < 2) return;
+      if (!ctx || trail.length < 2) return;
       const now = performance.now();
       ctx.lineCap = "round";
       for (let i = 1; i < trail.length; i++) {
@@ -200,6 +202,7 @@ export default function ShawlTrail() {
     }
 
     function drawParticles() {
+      if (!ctx) return;
       const mVel = Math.sqrt(mouse.vx * mouse.vx + mouse.vy * mouse.vy);
       const velFactor = Math.min(1, mVel / 40);
 
@@ -233,6 +236,7 @@ export default function ShawlTrail() {
 
     let raf: number;
     function loop() {
+      if (!ctx) return;
       update();
       ctx.clearRect(0, 0, W, H);
       drawConnections();

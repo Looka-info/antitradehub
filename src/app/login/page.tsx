@@ -1,28 +1,19 @@
 "use client";
 
 import { Icon } from "@iconify/react";
-import { createClient } from "@/lib/supabase/client";
+import { useAuth } from "@/lib/auth";
 import { useState } from "react";
 import Link from "next/link";
 
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
-  const supabase = createClient();
+  const { login } = useAuth();
 
-  const handleDiscordLogin = async () => {
+  const handleDiscordLogin = () => {
     setLoading(true);
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "discord",
-      options: {
-        scopes: "identify email guilds.join",
-        redirectTo: `${window.location.origin}/auth/callback`,
-      },
-    });
-    if (error) {
-      console.error("Error logging in:", error.message);
-      setLoading(false);
-    }
+    login();
   };
+
 
   return (
     <div className="min-h-screen flex items-center justify-center px-6 py-20 relative overflow-hidden bg-[#0a0a0a] pt-24">

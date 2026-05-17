@@ -4,20 +4,13 @@ import { useCart } from "../../lib/store";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { createClient } from "@/lib/supabase/client";
-import { User } from "@supabase/supabase-js";
+import { useAuth } from "@/lib/auth";
 
 export default function CartPage() {
   const { cart, removeFromCart, updateLicenseTier, getCartTotal, getItemCount, formatPrice } = useCart();
   const [loading, setLoading] = useState(false);
-  const [user, setUser] = useState<User | null>(null);
-  const supabase = createClient();
+  const { user } = useAuth();
 
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-    });
-  }, []);
 
   const handleCheckout = async () => {
     if (!user) { window.location.href = "/login?redirect=/cart"; return; }

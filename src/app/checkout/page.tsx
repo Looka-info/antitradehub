@@ -5,24 +5,14 @@ import { Icon } from "@iconify/react";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
+import { useAuth } from "@/lib/auth";
 
 export default function CheckoutPage() {
   const { cart, getCartTotal, clearCart, formatPrice } = useCart();
   const router = useRouter();
   const [isProcessing, setIsProcessing] = useState(false);
-  const [user, setUser] = useState<any>(null);
-  const [loadingAuth, setLoadingAuth] = useState(true);
+  const { user, loading: loadingAuth } = useAuth();
 
-  useEffect(() => {
-    const supabase = createClient();
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session?.user) {
-        setUser(session.user);
-      }
-      setLoadingAuth(false);
-    });
-  }, []);
 
   const handlePay = async () => {
     if (!user) {

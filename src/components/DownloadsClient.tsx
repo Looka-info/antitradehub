@@ -5,11 +5,12 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import gsap from "gsap";
-import { createClient } from "@/lib/supabase/client";
+import { useAuth } from "@/lib/auth";
 
 export default function DownloadsClient({ initialProducts }: { initialProducts: any[] }) {
   const searchParams = useSearchParams();
   const showSuccess = searchParams.get("success") === "true";
+  const { logout } = useAuth();
 
   useEffect(() => {
     if (showSuccess) {
@@ -51,17 +52,14 @@ export default function DownloadsClient({ initialProducts }: { initialProducts: 
               Browse More
             </Link>
             <button
-              onClick={async () => {
-                const supabase = createClient();
-                await supabase.auth.signOut();
-                window.location.href = "/";
-              }}
+              onClick={logout}
               className="bg-red-50 text-red-500 border border-red-200 px-6 py-3 rounded-xl font-black text-xs uppercase hover:bg-red-500 hover:text-white transition-all"
             >
               Logout
             </button>
           </div>
         </div>
+
 
         {initialProducts.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

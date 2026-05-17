@@ -1,15 +1,14 @@
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
-import { createClient } from '@/lib/supabase/server';
+import { getSession } from '@/lib/session';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2025-02-24.acacia',
+  apiVersion: '2026-04-22.dahlia',
 });
 
 export async function POST(req: Request) {
   try {
-    const supabase = await createClient();
-    const { data: { session } } = await supabase.auth.getSession();
+    const session = await getSession();
 
     if (!session) {
       return NextResponse.json({ error: 'Unauthorized. Please login with Discord first.' }, { status: 401 });
@@ -22,7 +21,7 @@ export async function POST(req: Request) {
     }
 
     // Get Discord user details
-    const discordUserId = session.user.user_metadata?.provider_id || session.user.id;
+    const discordUserId = session.id;
 
     // Create Stripe checkout session
     const stripeSession = await stripe.checkout.sessions.create({
@@ -49,11 +48,11 @@ export async function POST(req: Request) {
       success_url: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/downloads?success=true&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/checkout?canceled=true`,
       metadata: {
-        userId: session.user.id,
+        userId: session.id,
         discordUserId: discordUserId,
         productIds: cart.map((item: any) => item.product.id).join(','),
       },
-      customer_email: session.user.email,
+      customer_email: session.email,
     });
 
     return NextResponse.json({ sessionId: stripeSession.id, url: stripeSession.url });

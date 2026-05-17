@@ -4,8 +4,7 @@ import Link from "next/link";
 import { Icon } from "@iconify/react";
 import { useCart, CurrencyCode, EXCHANGE_RATES } from "../lib/store";
 import { useState, useEffect, useRef } from "react";
-import { createClient } from "@/lib/supabase/client";
-import { User } from "@supabase/supabase-js";
+import { useAuth } from "@/lib/auth";
 import { Category } from "@/types";
 
 interface NavbarProps {
@@ -28,14 +27,9 @@ export default function Navbar({ initialCategories }: NavbarProps) {
   const { getItemCount, currency, setCurrency } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [user, setUser] = useState<User | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const { user, isAdmin, login } = useAuth();
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
   const categoriesRef = useRef<HTMLDivElement>(null);
-  const supabaseRef = useRef<any>(null);
-
-  if (!supabaseRef.current) supabaseRef.current = createClient();
-  const supabase = supabaseRef.current;
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 20);
@@ -62,28 +56,6 @@ export default function Navbar({ initialCategories }: NavbarProps) {
     return () => { document.body.style.overflow = ""; };
   }, [isMobileMenuOpen]);
 
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }: any) => {
-      const currentUser = session?.user ?? null;
-      setUser(currentUser);
-      if (currentUser) checkAdmin(currentUser.id);
-    });
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event: any, session: any) => {
-      const currentUser = session?.user ?? null;
-      setUser(currentUser);
-      if (currentUser) checkAdmin(currentUser.id);
-      else setIsAdmin(false);
-    });
-
-    async function checkAdmin(userId: string) {
-      const { data: profile } = await supabase
-        .from("profiles").select("role").eq("id", userId).single();
-      setIsAdmin(profile?.role === "admin");
-    }
-
-    return () => subscription.unsubscribe();
-  }, []);
 
   return (
     <>
@@ -146,8 +118,11 @@ export default function Navbar({ initialCategories }: NavbarProps) {
             </Link>
 
             {isAdmin && (
-              <Link href="/admin" className="bg-[#0a0a0a]/5 text-[#BAFF66] px-3 py-1 rounded-lg text-[10px] font-black border border-black hover:bg-[#BAFF66] hover:text-white transition-all">
-                ADMIN
+              <Link 
+                href="/admin" 
+                className="bg-[#BAFF66] text-black px-4 py-2 rounded-full text-xs font-black hover:bg-white hover:shadow-[0_0_15px_rgba(186,255,102,0.45)] transition-all duration-300 shadow-[0_0_10px_rgba(186,255,102,0.2)]"
+              >
+                ADMIN PANEL
               </Link>
             )}
           </div>
@@ -202,8 +177,8 @@ export default function Navbar({ initialCategories }: NavbarProps) {
 
             {user ? (
               <Link href="/downloads" className="flex items-center justify-center w-10 h-10 bg-[#0a0a0a]/5 border border-white/10 rounded-xl overflow-hidden hover:border-[#BAFF66] transition-all">
-                {user.user_metadata.avatar_url ? (
-                  <img src={user.user_metadata.avatar_url} alt="User" className="w-full h-full object-cover" />
+                {user.avatarUrl ? (
+                  <img src={user.avatarUrl} alt="User" className="w-full h-full object-cover" />
                 ) : (
                   <Icon icon="solar:user-bold" className="text-xl text-zinc-400" />
                 )}
@@ -252,9 +227,9 @@ export default function Navbar({ initialCategories }: NavbarProps) {
 
             <div className="flex-1 overflow-y-auto p-5 space-y-1">
               {[
-                { label: "Products", href: "/products", icon: "solar:box-bold-duotone" },
-                { label: "Wishlist", href: "/wishlist", icon: "solar:heart-bold" },
-                { label: "Support", href: "/support", icon: "solar:chat-round-dots-bold" },
+                { label: "Products", href: "/products", icon: "solar:box-bold-duotone", live: false },
+                { label: "Wishlist", href: "/wishlist", icon: "solar:heart-bold", live: false },
+                { label: "Support", href: "/support", icon: "solar:chat-round-dots-bold", live: false },
               ].map((item) => (
                 <Link
                   key={item.label}
@@ -271,6 +246,16 @@ export default function Navbar({ initialCategories }: NavbarProps) {
                   {item.live && <span className="ml-auto w-2 h-2 bg-[#BAFF66] rounded-full animate-pulse" />}
                 </Link>
               ))}
+              {isAdmin && (
+                <Link
+                  href="/admin"
+                  className="flex items-center gap-4 p-3.5 rounded-xl font-black text-sm text-[#BAFF66] bg-[#BAFF66]/10 hover:bg-[#BAFF66]/20 border border-[#BAFF66]/20 shadow-[0_0_15px_rgba(186,255,102,0.1)] transition-all"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <Icon icon="solar:shield-star-bold" className="text-xl text-[#BAFF66]" />
+                  Admin Panel
+                </Link>
+              )}
 
               <div className="pt-4 pb-1">
                 <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400 px-1">Categories</span>
@@ -292,8 +277,8 @@ export default function Navbar({ initialCategories }: NavbarProps) {
               {user ? (
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl overflow-hidden border border-white/10 bg-[#0a0a0a]/5">
-                    {user.user_metadata.avatar_url ? (
-                      <img src={user.user_metadata.avatar_url} alt="User" className="w-full h-full object-cover" />
+                    {user.avatarUrl ? (
+                      <img src={user.avatarUrl} alt="User" className="w-full h-full object-cover" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
                         <Icon icon="solar:user-bold" className="text-lg text-zinc-500" />
@@ -301,7 +286,7 @@ export default function Navbar({ initialCategories }: NavbarProps) {
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-black text-sm truncate">{user.user_metadata.full_name || user.email}</p>
+                    <p className="font-black text-sm truncate">{user.username || user.email}</p>
                     <Link href="/downloads" className="text-xs font-bold text-[#BAFF66] hover:underline" onClick={() => setIsMobileMenuOpen(false)}>
                       My Library →
                     </Link>
