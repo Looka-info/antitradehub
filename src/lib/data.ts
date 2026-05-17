@@ -35,12 +35,7 @@ export async function getProducts(options?: {
   const { data, error } = await query;
 
   if (error) {
-    console.error('Error fetching products:', {
-      message: error.message,
-      details: error.details,
-      hint: error.hint,
-      code: error.code
-    });
+    console.warn('Supabase error fetching products:', error);
     return [];
   }
 
@@ -82,7 +77,7 @@ export async function getProductBySlug(slug: string): Promise<DigitalProduct | n
     .single();
 
   if (error || !data) {
-    console.error('Error fetching product:', error);
+    console.warn('Supabase error fetching product:', slug, error);
     return null;
   }
 
@@ -117,12 +112,7 @@ export async function getCategories(): Promise<Category[]> {
     .eq('is_active', true);
 
   if (error) {
-    console.error('Error fetching categories:', {
-      message: error.message,
-      details: error.details,
-      hint: error.hint,
-      code: error.code
-    });
+    console.warn('Supabase error fetching categories:', error);
     return [];
   }
 
@@ -138,12 +128,7 @@ export async function getTopSellers(): Promise<DigitalProduct[]> {
     .limit(4);
 
   if (error) {
-    console.error('Error fetching top sellers:', {
-      message: error.message,
-      details: error.details,
-      hint: error.hint,
-      code: error.code
-    });
+    console.warn('Supabase error fetching top sellers:', error);
     return [];
   }
 
@@ -175,12 +160,7 @@ export async function getLicenseStats(): Promise<LicenseStat[]> {
     .select('license_tier');
 
   if (error) {
-    console.error('Error fetching license stats:', {
-      message: error.message,
-      details: error.details,
-      hint: error.hint,
-      code: error.code
-    });
+    console.warn('Supabase offline, license stats unavailable');
     return [];
   }
 
@@ -213,12 +193,7 @@ export async function getRecentOrders(): Promise<OrderSummary[]> {
     .limit(5);
 
   if (error) {
-    console.error('Error fetching recent orders:', {
-      message: error.message,
-      details: error.details,
-      hint: error.hint,
-      code: error.code
-    });
+    console.warn('Supabase offline, recent orders unavailable');
     return [];
   }
 
@@ -249,12 +224,7 @@ export async function getTestimonials(featuredOnly = false): Promise<Testimonial
   const { data, error } = await query.order('created_at', { ascending: false });
 
   if (error) {
-    console.error('Error fetching testimonials:', {
-      message: error.message,
-      details: error.details,
-      hint: error.hint,
-      code: error.code
-    });
+    console.warn('Supabase error fetching testimonials:', error);
     return [];
   }
 

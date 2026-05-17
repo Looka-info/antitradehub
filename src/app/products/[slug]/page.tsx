@@ -15,7 +15,7 @@ export default async function ProductPage({ params }: { params: { slug: string }
   const filteredRelated = relatedProducts.filter(p => p.id !== product.id).slice(0, 4);
 
   return (
-    <div className="bg-[#f3f4f6] min-h-screen py-12 md:py-20">
+    <div className="bg-[#0a0a0a] min-h-screen py-12 md:py-20">
       <div className="max-w-7xl mx-auto px-6">
         <ProductDetail product={product} />
         

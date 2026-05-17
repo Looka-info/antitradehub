@@ -5,6 +5,7 @@ import { Icon } from "@iconify/react";
 import { useState } from "react";
 import { useCart } from "../lib/store";
 import Link from "next/link";
+import ProductGrid from "./ProductGrid";
 
 interface ProductDetailProps {
   product: DigitalProduct;
@@ -12,7 +13,7 @@ interface ProductDetailProps {
 
 export default function ProductDetail({ product }: ProductDetailProps) {
   const [selectedLicense, setSelectedLicense] = useState<LicenseTier>("personal");
-  const { addToCart } = useCart();
+  const { addToCart, formatPrice } = useCart();
 
   const getPrice = () => {
     let multiplier = 1;
@@ -22,191 +23,199 @@ export default function ProductDetail({ product }: ProductDetailProps) {
   };
 
   return (
-    <div className="space-y-8">
-      {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-sm font-bold text-zinc-400" aria-label="Breadcrumb">
-        <Link href="/" className="hover:text-black transition-colors">Home</Link>
-        <Icon icon="solar:alt-arrow-right-linear" className="text-xs" />
-        <Link href="/products" className="hover:text-black transition-colors">Products</Link>
-        <Icon icon="solar:alt-arrow-right-linear" className="text-xs" />
-        <Link href={`/products?category=${product.category}`} className="hover:text-black transition-colors capitalize">{product.category}</Link>
-        <Icon icon="solar:alt-arrow-right-linear" className="text-xs" />
-        <span className="text-black truncate max-w-[200px]">{product.name}</span>
-      </nav>
+    <div className="space-y-8 bg-[#0a0a0a] text-white min-h-screen pt-24 pb-20">
+      <div className="max-w-7xl mx-auto px-6">
+        {/* Breadcrumb */}
+        <nav className="flex items-center gap-2 text-xs font-bold text-zinc-400 uppercase tracking-widest mb-10" aria-label="Breadcrumb">
+          <Link href="/" className="hover:text-white transition-colors">Home</Link>
+          <Icon icon="solar:alt-arrow-right-linear" />
+          <Link href="/products" className="hover:text-white transition-colors">Products</Link>
+          <Icon icon="solar:alt-arrow-right-linear" />
+          <Link href={`/products?category=${product.category}`} className="hover:text-white transition-colors">{product.category}</Link>
+          <Icon icon="solar:alt-arrow-right-linear" />
+          <span className="text-white truncate max-w-[200px]">{product.name}</span>
+        </nav>
 
-    <div className="grid lg:grid-cols-12 gap-12">
-      {/* Left Column: Gallery & Info */}
-      <div className="lg:col-span-8 flex flex-col gap-8">
-        {/* Main Image */}
-        <div className="bg-white border-4 border-black rounded-[40px] p-6 brutalist-shadow">
-          <div className="aspect-video bg-zinc-100 border-4 border-black rounded-[30px] overflow-hidden">
-            <img 
-              src={product.thumbnail} 
-              alt={product.name} 
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </div>
-
-        {/* Header Info */}
-        <div className="bg-white border-4 border-black rounded-[30px] p-8 brutalist-shadow">
-          <div className="flex flex-wrap items-center gap-4 mb-6">
-            <span className="bg-black text-[#B9FF66] px-4 py-2 text-sm font-black border-2 border-black rounded-full uppercase tracking-widest">
-              {product.category}
-            </span>
-            <div className="flex items-center gap-1 text-yellow-500 font-black">
-              <Icon icon="solar:star-bold" />
-              <span>{product.rating || "5.0"}</span>
+        <div className="grid lg:grid-cols-12 gap-10">
+          {/* Left Column */}
+          <div className="lg:col-span-8 flex flex-col gap-8">
+            {/* Main Image */}
+            <div className="bg-[#111] border border-white/10 p-4 md:p-6 rounded-[32px] overflow-hidden">
+              <div className="aspect-video bg-[#0a0a0a]/5 rounded-2xl overflow-hidden relative border border-white/10">
+                <img
+                  src={product.thumbnail}
+                  alt={product.name}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                />
+              </div>
             </div>
-            <span className="text-zinc-400 font-bold">• {product.salesCount || "1k+"} sales</span>
-          </div>
 
-          <h1 className="text-5xl md:text-6xl font-black tracking-tighter uppercase mb-4 leading-tight">
-            {product.name}
-          </h1>
-          <p className="text-2xl font-bold text-zinc-500 mb-6">{product.tagline}</p>
-
-          {/* Share buttons */}
-          <div className="flex items-center gap-3 mb-8">
-            <span className="text-xs font-black uppercase tracking-widest text-zinc-400">Share:</span>
-            <button
-              onClick={() => { navigator.clipboard.writeText(window.location.href); }}
-              className="p-2 border-2 border-black/10 rounded-lg hover:bg-[#B9FF66] hover:border-black transition-all group"
-              title="Copy link"
-            >
-              <Icon icon="solar:link-bold" className="text-lg group-hover:scale-110 transition-transform" />
-            </button>
-            <button
-              onClick={() => {
-                const url = encodeURIComponent(window.location.href);
-                const text = encodeURIComponent(`Check out ${product.name} on Anti Tradehub!`);
-                window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
-              }}
-              className="p-2 border-2 border-black/10 rounded-lg hover:bg-black hover:text-white hover:border-black transition-all group"
-              title="Share on X"
-            >
-              <Icon icon="ri:twitter-x-fill" className="text-lg group-hover:scale-110 transition-transform" />
-            </button>
-          </div>
-
-          <div className="flex flex-wrap gap-4 mb-10">
-            {product.format.map((f) => (
-              <div key={f} className="flex items-center gap-2 bg-[#f3f4f6] border-2 border-black px-4 py-2 rounded-xl font-bold">
-                <Icon icon="solar:file-check-linear" />
-                {f}
-              </div>
-            ))}
-          </div>
-
-          <div className="h-1 bg-black w-full mb-10 rounded-full opacity-10" />
-
-          <h3 className="text-2xl font-black uppercase mb-6">Description</h3>
-          <div className="prose prose-xl max-w-none font-medium text-zinc-700 leading-relaxed">
-            {product.description}
-          </div>
-        </div>
-
-        {/* What's Included */}
-        <div className="bg-black text-white border-4 border-black rounded-[30px] p-8 brutalist-shadow">
-          <h3 className="text-2xl font-black uppercase mb-8 text-[#B9FF66]">What's Inside</h3>
-          <div className="grid md:grid-cols-2 gap-6">
-            {[
-              "High-resolution source files",
-              "Lifetime free updates",
-              "Commercial usage license",
-              "Priority support access",
-              "Full documentation included",
-              "Quick install guide"
-            ].map((item, i) => (
-              <div key={i} className="flex items-center gap-4">
-                <div className="w-8 h-8 bg-[#B9FF66] rounded-lg flex items-center justify-center border-2 border-[#B9FF66]">
-                  <Icon icon="solar:check-read-linear" className="text-black text-xl" />
-                </div>
-                <span className="font-bold text-lg">{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Right Column: Purchase Sticky */}
-      <div className="lg:col-span-4">
-        <div className="sticky top-32 space-y-8">
-          <div className="bg-white border-4 border-black rounded-[40px] p-8 brutalist-shadow">
-            <div className="flex justify-between items-baseline mb-8">
-              <span className="text-4xl font-black">${getPrice()}</span>
-              {product.originalPrice && (
-                <span className="text-xl text-zinc-400 line-through font-bold">
-                  ${product.originalPrice}
+            {/* Header Info */}
+            <div className="bg-[#0a0a0a] border border-white/10 p-8 md:p-10 rounded-[32px] shadow-sm">
+              <div className="flex flex-wrap items-center gap-4 mb-6">
+                <span className="bg-[#BAFF66] text-black px-3.5 py-1 text-[10px] font-black rounded-full uppercase tracking-widest">
+                  {product.category}
                 </span>
-              )}
-            </div>
-
-            <div className="space-y-4 mb-10">
-              <h4 className="text-sm font-black uppercase tracking-widest mb-4">Choose License</h4>
-              {[
-                { id: "personal", title: "Personal", desc: "Single user, non-commercial" },
-                { id: "commercial", title: "Commercial", desc: "For business use, up to 10 users" },
-                { id: "extended", title: "Extended", desc: "Unlimited users, unlimited projects" },
-              ].map((tier) => (
-                <button
-                  key={tier.id}
-                  onClick={() => setSelectedLicense(tier.id as LicenseTier)}
-                  className={`w-full text-left p-4 rounded-2xl border-4 transition-all ${
-                    selectedLicense === tier.id 
-                      ? "bg-[#B9FF66] border-black brutalist-shadow" 
-                      : "bg-[#f3f4f6] border-transparent hover:border-black/10"
-                  }`}
-                >
-                  <div className="flex justify-between items-center mb-1">
-                    <span className="font-black uppercase tracking-tight">{tier.title}</span>
-                    <div className={`w-5 h-5 rounded-full border-2 border-black flex items-center justify-center ${selectedLicense === tier.id ? "bg-white" : "bg-transparent"}`}>
-                      {selectedLicense === tier.id && <div className="w-2 h-2 bg-black rounded-full" />}
-                    </div>
-                  </div>
-                  <p className="text-xs font-bold opacity-60">{tier.desc}</p>
-                </button>
-              ))}
-            </div>
-
-            <div className="space-y-4">
-              <button 
-                onClick={() => addToCart(product, selectedLicense)}
-                className="w-full bg-[#B9FF66] border-4 border-black py-6 rounded-2xl font-black text-xl uppercase brutalist-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center justify-center gap-3"
-              >
-                <Icon icon="solar:cart-large-minimalistic-bold" />
-                Add to Cart
-              </button>
-              <button className="w-full bg-black text-white border-4 border-black py-6 rounded-2xl font-black text-xl uppercase brutalist-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
-                Buy Now
-              </button>
-            </div>
-
-            <div className="mt-8 pt-8 border-t-2 border-black/5 space-y-4">
-              <div className="flex items-center gap-3 font-bold text-sm">
-                <Icon icon="solar:refresh-linear" className="text-xl" />
-                <span>Instant Download</span>
+                <div className="flex items-center gap-1 text-[#BAFF66] font-black text-sm">
+                  <Icon icon="solar:star-bold" />
+                  <span>{product.rating || "5.0"}</span>
+                </div>
+                <span className="text-zinc-400 font-bold text-sm">• {product.salesCount || "1k+"} sales</span>
               </div>
-              <div className="flex items-center gap-3 font-bold text-sm">
-                <Icon icon="solar:shield-check-linear" className="text-xl" />
-                <span>Secure Checkout</span>
+
+              <h1 className="text-4xl md:text-5xl font-black tracking-tighter uppercase mb-4 leading-none text-white">
+                {product.name}
+              </h1>
+              <p className="text-xl font-medium text-zinc-500 mb-8">{product.tagline}</p>
+
+              {/* Share buttons */}
+              <div className="flex items-center gap-4 mb-8">
+                <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400">Share:</span>
+                <button
+                  onClick={() => { navigator.clipboard.writeText(window.location.href); }}
+                  className="w-10 h-10 bg-[#111] border border-white/10 flex items-center justify-center rounded-xl hover:bg-[#BAFF66] hover:border-[#BAFF66] hover:text-white transition-all group"
+                  title="Copy link"
+                >
+                  <Icon icon="solar:link-bold" className="text-lg group-hover:scale-110 transition-transform" />
+                </button>
+                <button
+                  onClick={() => {
+                    const url = encodeURIComponent(window.location.href);
+                    const text = encodeURIComponent(`Check out ${product.name} on Anti Tradehub!`);
+                    window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, "_blank");
+                  }}
+                  className="w-10 h-10 bg-[#111] border border-white/10 flex items-center justify-center rounded-xl hover:bg-[#0a0a0a]/5 hover:text-white transition-all group"
+                  title="Share on X"
+                >
+                  <Icon icon="ri:twitter-x-fill" className="text-lg group-hover:scale-110 transition-transform" />
+                </button>
+              </div>
+
+              <div className="flex flex-wrap gap-3 mb-10">
+                {product.format.map((f) => (
+                  <div key={f} className="flex items-center gap-1.5 bg-[#111] border border-white/10 px-3 py-1.5 rounded-lg font-bold text-xs text-zinc-400">
+                    <Icon icon="solar:file-check-linear" className="text-[#BAFF66]" />
+                    {f}
+                  </div>
+                ))}
+              </div>
+
+              <div className="h-px bg-[#0a0a0a]/5 w-full mb-10" />
+
+              <h3 className="text-xl font-black uppercase mb-6 text-white">Description</h3>
+              <div className="prose max-w-none text-zinc-400 font-medium leading-relaxed">
+                {product.description}
+              </div>
+            </div>
+
+            {/* What's Included */}
+            <div className="bg-[#111] border border-white/10 rounded-[32px] p-8 md:p-10">
+              <h3 className="text-xl font-black uppercase mb-8 text-white">What&apos;s Inside</h3>
+              <div className="grid sm:grid-cols-2 gap-5">
+                {[
+                  "High-resolution source files",
+                  "Lifetime free updates",
+                  "Commercial usage license",
+                  "Priority support access",
+                  "Full documentation included",
+                  "Quick install guide",
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-3">
+                    <div className="w-8 h-8 bg-[#0a0a0a] border border-white/10 rounded-lg flex items-center justify-center shrink-0">
+                      <Icon icon="solar:check-read-bold" className="text-[#BAFF66] text-lg" />
+                    </div>
+                    <span className="font-bold text-sm text-zinc-400">{item}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Author Card */}
-          <div className="bg-white border-4 border-black rounded-[30px] p-6 brutalist-shadow flex items-center gap-4">
-            <div className="w-16 h-16 bg-[#B9FF66] border-2 border-black rounded-2xl flex items-center justify-center text-2xl font-black">
-              {(product.author?.name || "Anti Tradehub").charAt(0)}
-            </div>
-            <div>
-              <p className="text-xs font-black uppercase text-zinc-400">Published by</p>
-              <p className="text-xl font-black">{product.author?.name || "Anti Tradehub"}</p>
+          {/* Right Column: Purchase Sticky */}
+          <div className="lg:col-span-4">
+            <div className="sticky top-28 space-y-6">
+              <div className="bg-[#0a0a0a] border border-white/10 p-8 rounded-[32px] shadow-sm">
+                <div className="flex justify-between items-baseline mb-8">
+                  <span className="text-4xl font-black text-white">{formatPrice(getPrice())}</span>
+                  {product.originalPrice && (
+                    <span className="text-lg text-zinc-400 line-through font-bold">
+                      {formatPrice(product.originalPrice)}
+                    </span>
+                  )}
+                </div>
+
+                <div className="space-y-3 mb-8">
+                  <h4 className="text-[10px] font-black uppercase tracking-widest mb-3 text-zinc-400">Choose License</h4>
+                  {[
+                    { id: "personal", title: "Personal", desc: "Single user, non-commercial" },
+                    { id: "commercial", title: "Commercial", desc: "For business use, up to 10 users" },
+                    { id: "extended", title: "Extended", desc: "Unlimited users, unlimited projects" },
+                  ].map((tier) => (
+                    <button
+                      key={tier.id}
+                      onClick={() => setSelectedLicense(tier.id as LicenseTier)}
+                      className={`w-full text-left p-4 rounded-xl border transition-all ${
+                        selectedLicense === tier.id
+                          ? "bg-[#BAFF66]/10 border-[#BAFF66] shadow-[0_4px_12px_rgba(186,255,102,0.1)]"
+                          : "bg-[#0a0a0a] border-white/10 hover:border-zinc-300"
+                      }`}
+                    >
+                      <div className="flex justify-between items-center mb-1">
+                        <span className={`font-black uppercase tracking-tight text-sm ${selectedLicense === tier.id ? "text-[#BAFF66]" : "text-white"}`}>
+                          {tier.title}
+                        </span>
+                        <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                          selectedLicense === tier.id ? "bg-[#BAFF66] border-[#BAFF66]" : "bg-transparent border-zinc-300"
+                        }`}>
+                          {selectedLicense === tier.id && <div className="w-1.5 h-1.5 bg-[#0a0a0a]/5 rounded-full" />}
+                        </div>
+                      </div>
+                      <p className={`text-[10px] font-bold ${selectedLicense === tier.id ? "text-zinc-400" : "text-zinc-400"}`}>
+                        {tier.desc}
+                      </p>
+                    </button>
+                  ))}
+                </div>
+
+                <div className="space-y-3">
+                  <button
+                    onClick={() => addToCart(product, selectedLicense)}
+                    className="w-full bg-[#0a0a0a]/5 text-white py-5 rounded-2xl font-black text-base uppercase hover:bg-[#BAFF66] hover:text-white transition-all flex items-center justify-center gap-2 shadow-sm"
+                  >
+                    <Icon icon="solar:cart-large-minimalistic-bold" className="text-xl" />
+                    Add to Cart
+                  </button>
+                  <button className="w-full bg-[#0a0a0a]/5 text-white border border-white/10 py-4 rounded-2xl font-black text-sm uppercase hover:bg-[#0a0a0a]/5 hover:text-white transition-all">
+                    Buy Now
+                  </button>
+                </div>
+
+                <div className="mt-6 pt-6 border-t border-white/10 space-y-3">
+                  <div className="flex items-center gap-3 font-bold text-xs text-zinc-500">
+                    <Icon icon="solar:refresh-linear" className="text-lg text-[#BAFF66]" />
+                    <span>Instant Download</span>
+                  </div>
+                  <div className="flex items-center gap-3 font-bold text-xs text-zinc-500">
+                    <Icon icon="solar:shield-check-linear" className="text-lg text-[#BAFF66]" />
+                    <span>Secure Checkout</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Author Card */}
+              <div className="bg-[#0a0a0a] border border-white/10 p-6 rounded-[24px] flex items-center gap-4 shadow-sm">
+                <div className="w-14 h-14 bg-[#0a0a0a]/5 border border-white/10 rounded-xl flex items-center justify-center text-xl font-black text-white">
+                  {(product.author?.name || "Anti Tradehub").charAt(0)}
+                </div>
+                <div>
+                  <p className="text-[10px] font-black uppercase text-zinc-400 tracking-widest">Published by</p>
+                  <p className="text-base font-black text-white">{product.author?.name || "Anti Tradehub"}</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
     </div>
   );
 }

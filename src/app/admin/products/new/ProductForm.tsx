@@ -5,6 +5,7 @@ import { Icon } from "@iconify/react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import { Category } from "@/types";
+import { SITE_LIMITS } from "@/lib/limits";
 
 export default function ProductForm({ categories }: { categories: Category[] }) {
   const router = useRouter();
@@ -14,6 +15,16 @@ export default function ProductForm({ categories }: { categories: Category[] }) 
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    
+    // Check if we are over the limit (Conceptual check)
+    // In a real app, you'd fetch the count from the DB first.
+    // Here we'll simulate the limit check.
+    const { count } = await supabase.from("products").select("*", { count: "exact", head: true });
+    if (count && count >= SITE_LIMITS.MAX_PRODUCTS) {
+      alert(`USAGE LIMIT REACHED: You cannot add more than ${SITE_LIMITS.MAX_PRODUCTS} products in the current configuration.`);
+      return;
+    }
+
     setLoading(true);
 
     const formData = new FormData(e.currentTarget);
@@ -71,53 +82,53 @@ export default function ProductForm({ categories }: { categories: Category[] }) 
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8 bg-white border-4 border-black rounded-[40px] p-10 brutalist-shadow max-w-4xl">
+    <form onSubmit={handleSubmit} className="space-y-8 premium-glass bg-white/5 border border-white/10 rounded-[40px] p-10 max-w-4xl text-white">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="space-y-6">
           <div>
-            <label className="block text-xs font-black uppercase mb-2">Product Name</label>
-            <input name="name" required className="w-full bg-[#f3f4f6] border-4 border-black px-6 py-4 rounded-2xl font-black focus:outline-none" />
+            <label className="block text-[10px] font-black uppercase text-zinc-500 tracking-widest mb-2">Product Name</label>
+            <input name="name" required className="w-full bg-black/50 border border-white/10 px-6 py-4 rounded-2xl font-black focus:outline-none focus:border-[#BAFF66]/50 transition-colors" />
           </div>
           <div>
-            <label className="block text-xs font-black uppercase mb-2">Slug (URL)</label>
-            <input name="slug" required className="w-full bg-[#f3f4f6] border-4 border-black px-6 py-4 rounded-2xl font-black focus:outline-none" />
+            <label className="block text-[10px] font-black uppercase text-zinc-500 tracking-widest mb-2">Slug (URL)</label>
+            <input name="slug" required className="w-full bg-black/50 border border-white/10 px-6 py-4 rounded-2xl font-black focus:outline-none focus:border-[#BAFF66]/50 transition-colors" />
           </div>
           <div>
-            <label className="block text-xs font-black uppercase mb-2">Price ($)</label>
-            <input name="price" type="number" required className="w-full bg-[#f3f4f6] border-4 border-black px-6 py-4 rounded-2xl font-black focus:outline-none" />
+            <label className="block text-[10px] font-black uppercase text-zinc-500 tracking-widest mb-2">Price ($)</label>
+            <input name="price" type="number" required className="w-full bg-black/50 border border-white/10 px-6 py-4 rounded-2xl font-black focus:outline-none focus:border-[#BAFF66]/50 transition-colors" />
           </div>
         </div>
 
         <div className="space-y-6">
           <div>
-            <label className="block text-xs font-black uppercase mb-2">Category</label>
-            <select name="category_id" required className="w-full bg-[#f3f4f6] border-4 border-black px-6 py-4 rounded-2xl font-black focus:outline-none appearance-none">
+            <label className="block text-[10px] font-black uppercase text-zinc-500 tracking-widest mb-2">Category</label>
+            <select name="category_id" required className="w-full bg-black/50 border border-white/10 px-6 py-4 rounded-2xl font-black focus:outline-none focus:border-[#BAFF66]/50 appearance-none text-white transition-colors">
               {categories.map(cat => (
-                <option key={cat.id} value={cat.id}>{cat.name}</option>
+                <option key={cat.id} value={cat.id} className="bg-zinc-900 text-white">{cat.name}</option>
               ))}
             </select>
           </div>
           <div>
-            <label className="block text-xs font-black uppercase mb-2">Stock Type</label>
-            <select name="stock_type" className="w-full bg-[#f3f4f6] border-4 border-black px-6 py-4 rounded-2xl font-black focus:outline-none appearance-none">
-              <option value="unlimited">Unlimited</option>
-              <option value="limited">Limited</option>
+            <label className="block text-[10px] font-black uppercase text-zinc-500 tracking-widest mb-2">Stock Type</label>
+            <select name="stock_type" className="w-full bg-black/50 border border-white/10 px-6 py-4 rounded-2xl font-black focus:outline-none focus:border-[#BAFF66]/50 appearance-none text-white transition-colors">
+              <option value="unlimited" className="bg-zinc-900 text-white">Unlimited</option>
+              <option value="limited" className="bg-zinc-900 text-white">Limited</option>
             </select>
           </div>
           <div>
-            <label className="block text-xs font-black uppercase mb-2">Stock Quantity (if limited)</label>
-            <input name="stock_quantity" type="number" defaultValue={-1} className="w-full bg-[#f3f4f6] border-4 border-black px-6 py-4 rounded-2xl font-black focus:outline-none" />
+            <label className="block text-[10px] font-black uppercase text-zinc-500 tracking-widest mb-2">Stock Quantity (if limited)</label>
+            <input name="stock_quantity" type="number" defaultValue={-1} className="w-full bg-black/50 border border-white/10 px-6 py-4 rounded-2xl font-black focus:outline-none focus:border-[#BAFF66]/50 transition-colors" />
           </div>
         </div>
       </div>
 
       <div>
-        <label className="block text-xs font-black uppercase mb-2">Thumbnail Image</label>
+        <label className="block text-[10px] font-black uppercase text-zinc-500 tracking-widest mb-2">Thumbnail Image</label>
         <div className="flex items-center justify-center w-full">
-          <label className="flex flex-col items-center justify-center w-full h-32 border-4 border-black border-dashed rounded-2xl cursor-pointer bg-[#f3f4f6] hover:bg-[#B9FF66]/10 transition-colors">
+          <label className="flex flex-col items-center justify-center w-full h-32 border border-white/10 border-dashed rounded-2xl cursor-pointer bg-black/50 hover:border-[#BAFF66]/50 transition-all group">
             <div className="flex flex-col items-center justify-center pt-5 pb-6">
-              <Icon icon="solar:upload-bold" className="text-3xl mb-2" />
-              <p className="text-xs font-black uppercase">{thumbnail ? thumbnail.name : 'Click to upload thumbnail'}</p>
+              <Icon icon="solar:upload-bold" className="text-3xl mb-2 text-zinc-500 group-hover:text-[#BAFF66] transition-colors" />
+              <p className="text-[10px] font-black uppercase text-zinc-500 group-hover:text-[#BAFF66] tracking-widest transition-colors">{thumbnail ? thumbnail.name : 'Click to upload thumbnail'}</p>
             </div>
             <input type="file" className="hidden" onChange={(e) => setThumbnail(e.target.files?.[0] || null)} />
           </label>
@@ -125,43 +136,43 @@ export default function ProductForm({ categories }: { categories: Category[] }) 
       </div>
 
       <div>
-        <label className="block text-xs font-black uppercase mb-2">Tagline</label>
-        <input name="tagline" className="w-full bg-[#f3f4f6] border-4 border-black px-6 py-4 rounded-2xl font-black focus:outline-none" />
+        <label className="block text-[10px] font-black uppercase text-zinc-500 tracking-widest mb-2">Tagline</label>
+        <input name="tagline" className="w-full bg-black/50 border border-white/10 px-6 py-4 rounded-2xl font-black focus:outline-none focus:border-[#BAFF66]/50 transition-colors" />
       </div>
 
       <div>
-        <label className="block text-xs font-black uppercase mb-2">Description</label>
-        <textarea name="description" rows={4} className="w-full bg-[#f3f4f6] border-4 border-black px-6 py-4 rounded-2xl font-black focus:outline-none" />
+        <label className="block text-[10px] font-black uppercase text-zinc-500 tracking-widest mb-2">Description</label>
+        <textarea name="description" rows={4} className="w-full bg-black/50 border border-white/10 px-6 py-4 rounded-2xl font-black focus:outline-none focus:border-[#BAFF66]/50 transition-colors" />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div>
-          <label className="block text-xs font-black uppercase mb-2">Formats (comma separated)</label>
-          <input name="format" placeholder="Account, License, Key" className="w-full bg-[#f3f4f6] border-4 border-black px-6 py-4 rounded-2xl font-black focus:outline-none" />
+          <label className="block text-[10px] font-black uppercase text-zinc-500 tracking-widest mb-2">Formats (comma separated)</label>
+          <input name="format" placeholder="Account, License, Key" className="w-full bg-black/50 border border-white/10 px-6 py-4 rounded-2xl font-black focus:outline-none focus:border-[#BAFF66]/50 transition-colors" />
         </div>
         <div>
-          <label className="block text-xs font-black uppercase mb-2">Features (comma separated)</label>
-          <input name="features" placeholder="4K, No Ads, Instant" className="w-full bg-[#f3f4f6] border-4 border-black px-6 py-4 rounded-2xl font-black focus:outline-none" />
+          <label className="block text-[10px] font-black uppercase text-zinc-500 tracking-widest mb-2">Features (comma separated)</label>
+          <input name="features" placeholder="4K, No Ads, Instant" className="w-full bg-black/50 border border-white/10 px-6 py-4 rounded-2xl font-black focus:outline-none focus:border-[#BAFF66]/50 transition-colors" />
         </div>
       </div>
 
       <div className="flex gap-10">
-        <label className="flex items-center gap-3 cursor-pointer">
-          <input type="checkbox" name="trending" className="w-6 h-6 border-4 border-black rounded-lg accent-[#B9FF66]" />
-          <span className="text-xs font-black uppercase">Trending Drop</span>
+        <label className="flex items-center gap-3 cursor-pointer group">
+          <input type="checkbox" name="trending" className="w-6 h-6 rounded-lg bg-black/50 border border-white/10 accent-[#BAFF66]" />
+          <span className="text-[10px] font-black uppercase text-zinc-500 tracking-widest group-hover:text-white transition-colors">Trending Drop</span>
         </label>
-        <label className="flex items-center gap-3 cursor-pointer">
-          <input type="checkbox" name="featured" className="w-6 h-6 border-4 border-black rounded-lg accent-[#B9FF66]" />
-          <span className="text-xs font-black uppercase">Featured Selection</span>
+        <label className="flex items-center gap-3 cursor-pointer group">
+          <input type="checkbox" name="featured" className="w-6 h-6 rounded-lg bg-black/50 border border-white/10 accent-[#BAFF66]" />
+          <span className="text-[10px] font-black uppercase text-zinc-500 tracking-widest group-hover:text-white transition-colors">Featured Selection</span>
         </label>
       </div>
 
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-[#B9FF66] border-4 border-black py-6 rounded-2xl font-black text-2xl uppercase brutalist-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all disabled:opacity-50"
+        className="w-full bg-[#BAFF66] text-black py-5 rounded-2xl font-black text-sm uppercase tracking-widest hover:bg-white transition-all disabled:opacity-50 shadow-[0_0_20px_rgba(186,255,102,0.2)]"
       >
-        {loading ? "Creating Chaos..." : "Create Product"}
+        {loading ? "Manifesting..." : "Initialize Product"}
       </button>
     </form>
   );

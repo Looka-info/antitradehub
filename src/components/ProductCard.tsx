@@ -12,21 +12,18 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const { addToCart, toggleWishlist, isInWishlist } = useCart();
+  const { addToCart, toggleWishlist, isInWishlist, formatPrice } = useCart();
   const cardRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
 
-  /* ---------- GSAP Micro-Interactions ---------- */
   const handleMouseEnter = useCallback(() => {
     if (!cardRef.current) return;
     gsap.to(cardRef.current, {
-      y: -8,
+      y: -6,
       scale: 1.02,
-      borderColor: "#B9FF66",
-      borderWidth: 6,
-      boxShadow: "16px 16px 0px 0px #000000",
-      duration: 0.5,
-      ease: "elastic.out(1, 0.4)",
+      boxShadow: "0 12px 40px rgba(186,255,102,0.25), 0 0 0 1px #BAFF66",
+      duration: 0.4,
+      ease: "power2.out",
       overwrite: "auto",
     });
   }, []);
@@ -36,9 +33,7 @@ export default function ProductCard({ product }: ProductCardProps) {
     gsap.to(cardRef.current, {
       y: 0,
       scale: 1,
-      borderColor: "#000000",
-      borderWidth: 4,
-      boxShadow: "8px 8px 0px 0px #000000",
+      boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
       duration: 0.3,
       ease: "power2.out",
       overwrite: "auto",
@@ -47,22 +42,8 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   const handleAddToCart = useCallback(() => {
     addToCart(product, "personal");
-    // Elastic bounce feedback on the button
     if (btnRef.current) {
-      gsap.fromTo(btnRef.current,
-        { scale: 1 },
-        { scale: 1.08, duration: 0.15, yoyo: true, repeat: 1, ease: "elastic.out(1, 0.3)" }
-      );
-      // Quick green flash on the card border
-      if (cardRef.current) {
-        gsap.to(cardRef.current, {
-          borderColor: "#B9FF66",
-          duration: 0.1,
-          yoyo: true,
-          repeat: 1,
-          overwrite: "auto",
-        });
-      }
+      gsap.fromTo(btnRef.current, { scale: 1 }, { scale: 1.08, duration: 0.15, yoyo: true, repeat: 1, ease: "elastic.out(1, 0.3)" });
     }
   }, [addToCart, product]);
 
@@ -71,19 +52,20 @@ export default function ProductCard({ product }: ProductCardProps) {
   return (
     <div
       ref={cardRef}
-      className="card-grain bg-white border-4 border-black rounded-[20px] brutalist-shadow p-4 flex flex-col gap-4 transition-colors group"
+      className="bg-[#0a0a0a] border border-white/10 rounded-2xl p-4 flex flex-col gap-4 group"
+      style={{ boxShadow: "0 2px 12px rgba(0,0,0,0.06)" }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onFocus={handleMouseEnter}
       onBlur={handleMouseLeave}
       role="article"
       tabIndex={0}
-      aria-label={`${product.name} – $${product.price}`}
+      aria-label={`${product.name} – ${formatPrice(product.price)}`}
     >
-      {/* Thumbnail Area */}
+      {/* Thumbnail */}
       <Link
         href={`/products/${product.slug}`}
-        className="relative aspect-video bg-zinc-100 border-2 border-black rounded-xl overflow-hidden"
+        className="relative aspect-video bg-[#0a0a0a]/5 rounded-xl overflow-hidden border border-white/10"
         aria-label={`View details for ${product.name}`}
       >
         <img
@@ -92,78 +74,73 @@ export default function ProductCard({ product }: ProductCardProps) {
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
         <div className="absolute top-2 left-2">
-          <span className="bg-black text-[#B9FF66] px-3 py-1 text-[10px] font-black border-2 border-black rounded-full uppercase tracking-tighter">
+          <span className="bg-[#BAFF66] text-black px-2.5 py-0.5 text-[9px] font-black rounded-full uppercase tracking-wider">
             {product.category}
           </span>
         </div>
         {product.trending && (
-          <div className="absolute top-2 right-2">
-            <span className="bg-[#B9FF66] text-black px-2 py-1 text-[10px] font-black border-2 border-black rounded-full flex items-center gap-1">
-              <Icon icon="solar:fire-bold" aria-hidden="true" /> TRENDING
+          <div className="absolute top-2 right-10">
+            <span className="bg-[#0a0a0a]/5 text-[#BAFF66] px-2 py-0.5 text-[9px] font-black rounded-full flex items-center gap-0.5">
+              <Icon icon="solar:fire-bold" /> HOT
             </span>
           </div>
         )}
 
-        {/* Wishlist Button */}
+        {/* Wishlist button */}
         <button
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            toggleWishlist(product);
-          }}
-          className={`absolute bottom-2 right-2 p-2 rounded-lg border-2 border-black transition-all ${
-            wishlisted ? 'bg-red-500 text-white' : 'bg-white text-black hover:bg-zinc-100'
+          onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleWishlist(product); }}
+          className={`absolute bottom-2 right-2 p-1.5 rounded-lg border transition-all ${
+            wishlisted
+              ? "bg-red-50 text-red-500 border-red-200"
+              : "bg-[#0a0a0a]/80 text-zinc-400 border-white/10 hover:text-red-400 hover:border-red-200"
           }`}
           aria-label={wishlisted ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
           aria-pressed={wishlisted}
         >
-          <Icon icon={wishlisted ? "solar:heart-bold" : "solar:heart-linear"} className="text-lg" aria-hidden="true" />
+          <Icon icon={wishlisted ? "solar:heart-bold" : "solar:heart-linear"} className="text-base" />
         </button>
       </Link>
 
       {/* Info */}
-      <div className="flex flex-col gap-1">
-        <div className="flex justify-between items-start">
+      <div className="flex flex-col gap-1.5 flex-1">
+        <div className="flex justify-between items-start gap-2">
           <Link
             href={`/products/${product.slug}`}
-            className="text-xl font-black tracking-tighter leading-tight hover:text-[#B9FF66] transition-colors line-clamp-2 h-[56px] flex-1"
+            className="text-base font-black tracking-tight leading-snug text-white hover:text-[#BAFF66] transition-colors line-clamp-2 flex-1"
           >
             {product.name}
           </Link>
-          <span
-            className="text-2xl font-black transform rotate-2 bg-[#B9FF66] px-2 border-2 border-black rounded"
-            aria-label={`Price: $${product.price}`}
-          >
-            ${product.price}
+          <span className="bg-[#BAFF66] text-black font-black text-sm px-2.5 py-1 rounded-lg shrink-0">
+            {formatPrice(product.price)}
           </span>
         </div>
         <div className="flex items-center justify-between">
-          <p className="text-xs text-zinc-500 font-bold">by {product.author?.name || "Anti Tradehub"}</p>
-          <div className="flex items-center gap-1">
-            <Icon icon="solar:star-bold" className="text-xs text-yellow-500" aria-hidden="true" />
-            <span className="text-[10px] font-black text-zinc-400">{product.rating || "5.0"}</span>
+          <p className="text-xs text-zinc-400 font-medium">by {product.author?.name || "Anti Tradehub"}</p>
+          <div className="flex items-center gap-0.5">
+            <Icon icon="solar:star-bold" className="text-xs text-[#BAFF66]" />
+            <span className="text-[10px] font-black text-zinc-500">{product.rating || "5.0"}</span>
           </div>
         </div>
       </div>
 
-      {/* Tags */}
-      <div className="flex flex-wrap gap-2" aria-label="File formats included">
-        {product.format.slice(0, 2).map((f) => (
-          <span key={f} className="text-[10px] font-bold text-zinc-400 border border-zinc-200 px-2 py-0.5 rounded">
+      {/* Format tags */}
+      <div className="flex flex-wrap gap-1.5">
+        {product.format?.slice(0, 3).map((f) => (
+          <span key={f} className="text-[9px] font-bold text-zinc-500 border border-white/10 bg-[#111] px-2 py-0.5 rounded">
             {f}
           </span>
         ))}
       </div>
 
-      {/* Action */}
+      {/* Add to cart */}
       <button
         data-burst="love"
         ref={btnRef}
         onClick={handleAddToCart}
-        className="w-full bg-[#B9FF66] border-2 border-black py-3 rounded-xl font-black text-sm uppercase brutalist-shadow active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2 mt-auto"
-        aria-label={`Add ${product.name} to cart for $${product.price}`}
+        className="w-full bg-[#0a0a0a]/5 text-white border-2 border-black py-2.5 rounded-xl font-black text-sm uppercase hover:bg-[#BAFF66] hover:text-white hover:border-[#BAFF66] transition-all duration-300 flex items-center justify-center gap-2"
+        aria-label={`Add ${product.name} to cart`}
       >
-        <Icon icon="solar:bag-plus-linear" className="text-xl" aria-hidden="true" />
+        <Icon icon="solar:bag-plus-linear" className="text-lg" />
         Add to Loot
       </button>
     </div>

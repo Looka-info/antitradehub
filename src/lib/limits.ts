@@ -1,0 +1,6 @@
+export const SITE_LIMITS = {
+    MAX_PRODUCTS: 100,
+    MAX_CATEGORIES: 20,
+    MAX_ASSETS_SIZE_MB: 500,
+    SYSTEM_LOAD_THRESHOLD: 90, // Percentage
+};

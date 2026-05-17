@@ -9,32 +9,38 @@ export default function WishlistPage() {
   const { wishlist, addToCart, clearWishlist } = useCart();
 
   return (
-    <div className="bg-[#f3f4f6] min-h-screen">
+    <div className="bg-[#0a0a0a] min-h-screen pb-20 pt-24">
       {/* Header */}
-      <section className="bg-white border-b-4 border-black py-20">
-        <div className="max-w-7xl mx-auto px-6 text-center md:text-left">
-          <div className="inline-flex items-center gap-2 bg-black text-[#B9FF66] px-4 py-2 rounded-full font-black text-xs uppercase mb-6">
+      <section className="bg-[#0a0a0a] border-b border-white/10 py-20 relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid-pattern pointer-events-none" />
+        <div
+          className="absolute top-0 left-0 w-[500px] h-[500px] pointer-events-none"
+          style={{ background: "radial-gradient(circle, rgba(186,255,102,0.2) 0%, transparent 70%)" }}
+        />
+        <div className="max-w-7xl mx-auto px-6 text-center md:text-left relative z-10">
+          <div className="section-badge mb-5 inline-flex">
             <Icon icon="solar:heart-bold" /> FOR LATER
           </div>
-          <h1 className="text-6xl md:text-8xl font-black tracking-tighter uppercase mb-6">
-            Your <span className="text-red-500" style={{ ["WebkitTextStroke" as any]: "2px black" }}>Heart's</span> Desire
+          <h1 className="text-5xl md:text-7xl font-black tracking-tighter uppercase mb-6 text-white">
+            Your <span className="text-red-500">Heart&apos;s</span> Desire
           </h1>
-          <p className="text-2xl font-bold max-w-2xl text-zinc-600 uppercase">
-            {wishlist.length === 0 
-              ? "Your wishlist is empty. Go find some chaos to love." 
-              : `You have ${wishlist.length} chaotic assets saved for later.`}
+          <p className="text-xl font-medium max-w-2xl text-zinc-500">
+            {wishlist.length === 0
+              ? "Your wishlist is empty. Go find some premium assets to love."
+              : `You have ${wishlist.length} assets saved for later.`}
           </p>
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-6 py-20">
+      <div className="max-w-7xl mx-auto px-6 py-16">
         {wishlist.length === 0 ? (
-          <div className="text-center py-24 bg-white border-4 border-black rounded-[40px] brutalist-shadow">
-            <Icon icon="solar:ghost-bold-duotone" className="text-9xl text-zinc-200 mx-auto mb-8" />
-            <h2 className="text-4xl font-black uppercase mb-6">Empty Echoes</h2>
-            <Link 
+          <div className="text-center py-24 bg-[#0a0a0a] border border-white/10 rounded-[40px] shadow-sm">
+            <Icon icon="solar:ghost-bold-duotone" className="text-8xl text-zinc-200 mx-auto mb-8" />
+            <h2 className="text-3xl font-black uppercase mb-4 text-white">Empty Echoes</h2>
+            <p className="text-zinc-500 mb-8 font-medium">Nothing to see here... yet.</p>
+            <Link
               href="/products"
-              className="inline-flex items-center gap-3 bg-black text-[#B9FF66] px-10 py-5 rounded-3xl font-black text-xl uppercase border-4 border-black brutalist-shadow hover:translate-x-2 hover:translate-y-2 hover:shadow-none transition-all"
+              className="inline-flex items-center gap-3 bg-[#0a0a0a]/5 text-white px-8 py-4 rounded-2xl font-black text-lg uppercase hover:bg-[#BAFF66] hover:text-white transition-all shadow-sm"
             >
               Browse Products
             </Link>
@@ -43,21 +49,21 @@ export default function WishlistPage() {
           <div className="space-y-8">
             {/* Wishlist Actions */}
             <div className="flex items-center justify-between">
-              <span className="font-black text-sm uppercase text-zinc-500">
-                {wishlist.length} {wishlist.length === 1 ? 'item' : 'items'} saved
+              <span className="font-black text-sm uppercase text-zinc-400">
+                {wishlist.length} {wishlist.length === 1 ? "item" : "items"} saved
               </span>
               <div className="flex gap-3">
                 <button
                   onClick={() => {
                     wishlist.forEach((p) => addToCart(p, "personal"));
                   }}
-                  className="bg-[#B9FF66] border-2 border-black px-6 py-3 rounded-xl font-black text-sm uppercase brutalist-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all flex items-center gap-2"
+                  className="bg-[#BAFF66] text-black px-6 py-3 rounded-xl font-black text-sm uppercase hover:bg-[#0a0a0a]/5 hover:text-[#BAFF66] transition-all flex items-center gap-2"
                 >
                   <Icon icon="solar:bag-plus-bold" /> Add All to Cart
                 </button>
                 <button
                   onClick={() => clearWishlist()}
-                  className="bg-white border-2 border-black px-6 py-3 rounded-xl font-black text-sm uppercase hover:bg-red-50 hover:text-red-500 transition-colors flex items-center gap-2"
+                  className="bg-[#0a0a0a]/5 text-zinc-500 px-6 py-3 rounded-xl font-black text-sm uppercase hover:bg-red-50 hover:text-red-500 transition-colors flex items-center gap-2"
                 >
                   <Icon icon="solar:trash-bin-trash-bold" /> Clear All
                 </button>

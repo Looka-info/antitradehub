@@ -4,43 +4,43 @@ import { Icon } from "@iconify/react";
 import Link from "next/link";
 
 const categories = [
-  { id: "streaming", name: "Streaming", icon: "solar:video-library-bold-duotone", color: "bg-blue-500" },
-  { id: "ai-tools", name: "AI Tools", icon: "solar:magic-stick-3-bold-duotone", color: "bg-[#B9FF66]" },
-  { id: "design", name: "Design", icon: "solar:palette-bold-duotone", color: "bg-pink-500" },
-  { id: "vpn", name: "VPN", icon: "solar:shield-keyhole-bold-duotone", color: "bg-indigo-500" },
-  { id: "gaming", name: "Gaming", icon: "solar:gamepad-bold-duotone", color: "bg-orange-500" },
-  { id: "discord", name: "Discord", icon: "solar:dialog-bold-duotone", color: "bg-[#5865F2]" },
-  { id: "writing", name: "Writing", icon: "solar:pen-new-square-bold-duotone", color: "bg-emerald-500" },
+  { id: "streaming", name: "Streaming", icon: "solar:video-library-bold-duotone", color: "bg-blue-500/20 text-blue-500 border-blue-500/30" },
+  { id: "ai-tools", name: "AI Tools", icon: "solar:magic-stick-3-bold-duotone", color: "bg-[#BAFF66]/20 text-[#BAFF66] border-[#BAFF66]/30" },
+  { id: "design", name: "Design", icon: "solar:palette-bold-duotone", color: "bg-pink-500/20 text-pink-500 border-pink-500/30" },
+  { id: "vpn", name: "VPN", icon: "solar:shield-keyhole-bold-duotone", color: "bg-indigo-500/20 text-indigo-500 border-indigo-500/30" },
+  { id: "gaming", name: "Gaming", icon: "solar:gamepad-bold-duotone", color: "bg-orange-500/20 text-orange-500 border-orange-500/30" },
+  { id: "discord", name: "Discord", icon: "solar:dialog-bold-duotone", color: "bg-[#5865F2]/20 text-[#5865F2] border-[#5865F2]/30" },
+  { id: "writing", name: "Writing", icon: "solar:pen-new-square-bold-duotone", color: "bg-emerald-500/20 text-emerald-500 border-emerald-500/30" },
 ];
 
 export default function BrowseCategories() {
   return (
-    <section className="py-24 max-w-7xl mx-auto px-6">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+    <section className="py-24 max-w-7xl mx-auto px-6 relative overflow-hidden">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16 relative z-10">
         <div>
-          <div className="inline-block bg-black text-[#B9FF66] px-4 py-1 rounded-full font-black text-xs uppercase tracking-widest border-2 border-black mb-4">
-            Curated Collections
+          <div className="inline-flex items-center gap-2 premium-glass text-[#BAFF66] px-4 py-2 rounded-full font-black text-xs uppercase mb-6 neon-glow border border-[#BAFF66]/30">
+            <Icon icon="solar:star-bold" /> Curated Collections
           </div>
-          <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none">
-            Browse <br/> <span className="text-[#B9FF66]" style={{ WebkitTextStroke: "2px black" }}>Categories</span>
+          <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none text-white">
+            Browse <br/> <span className="text-gradient-accent">Categories</span>
           </h2>
         </div>
-        <Link href="/products" className="group flex items-center gap-3 bg-white border-4 border-black px-8 py-4 rounded-2xl font-black uppercase text-sm brutalist-shadow transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none">
+        <Link href="/products" className="group flex items-center gap-3 premium-glass bg-[#0a0a0a]/5 border border-white/10 px-10 py-5 rounded-2xl font-black uppercase text-sm text-white hover:bg-[#0a0a0a] hover:text-white transition-all">
           View All Drops <Icon icon="solar:arrow-right-bold" className="text-xl group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 relative z-10">
         {categories.map((cat) => (
           <Link
             key={cat.id}
             href={`/products?category=${cat.id}`}
-            className="group flex flex-col items-center gap-4 bg-white border-4 border-black p-6 rounded-[30px] brutalist-shadow transition-all hover:-translate-y-2 hover:bg-[#B9FF66]"
+            className="group flex flex-col items-center gap-4 premium-glass bg-[#0a0a0a]/5 border border-white/10 p-8 rounded-[30px] transition-all duration-500 hover:border-[#BAFF66]/30 hover:bg-[#0a0a0a]/10"
           >
-            <div className={`w-16 h-16 ${cat.color} border-4 border-black rounded-2xl flex items-center justify-center text-black transition-transform group-hover:rotate-12`}>
+            <div className={`w-16 h-16 ${cat.color} border rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 neon-glow`}>
               <Icon icon={cat.icon} className="text-3xl" />
             </div>
-            <span className="font-black uppercase text-xs tracking-tighter text-center">{cat.name}</span>
+            <span className="font-black uppercase text-[10px] tracking-widest text-center text-zinc-500 group-hover:text-white transition-colors">{cat.name}</span>
           </Link>
         ))}
       </div>

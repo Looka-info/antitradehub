@@ -92,37 +92,36 @@ export default function Features() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-24 bg-[#f3f4f6] relative overflow-hidden">
+    <section ref={sectionRef} className="py-24 bg-transparent relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center gap-8 mb-20">
+        <div className="flex flex-col md:flex-row md:items-center gap-8 mb-20 relative z-10">
           <div className="space-y-4">
-            <div className="inline-block bg-black text-[#B9FF66] px-4 py-1 rounded-full font-black text-xs uppercase tracking-widest border-2 border-black">
+            <div className="inline-block premium-glass text-[#BAFF66] px-4 py-1 rounded-full font-black text-xs uppercase tracking-widest neon-glow">
               Core Benefits
             </div>
-            <h2 className="text-5xl md:text-6xl font-black tracking-tighter uppercase leading-none">
-              Built for the <br/> <span className="text-[#B9FF66]" style={{ ["WebkitTextStroke" as any]: "2px black" }}>Creative Chaos</span>
+            <h2 className="text-5xl md:text-6xl font-black tracking-tighter uppercase leading-none text-white">
+              Built for the <br/> <span className="text-gradient-accent">Creative Chaos</span>
             </h2>
           </div>
           <div className="max-w-md ml-auto">
-            <p className="text-xl font-bold text-zinc-500 leading-tight">
+            <p className="text-xl font-medium text-zinc-300 leading-tight">
               No gatekeeping. No friction. Just the high-quality assets you need to dominate the marketplace.
             </p>
           </div>
         </div>
 
         {/* Feature Grid */}
-        <div ref={containerRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div ref={containerRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
           {features.map((feature, i) => (
             <div 
               key={feature.id}
-              className="feature-card group bg-white border-4 border-black p-10 rounded-[30px] flex flex-col items-start gap-6 brutalist-shadow transition-colors"
+              className="feature-card group premium-glass p-10 rounded-[30px] flex flex-col items-start gap-6 transition-all duration-300 relative overflow-hidden"
               onMouseEnter={(e) => {
                 const target = e.currentTarget;
                 gsap.to(target, { 
-                  scale: 1.03, y: -8, borderColor: "#B9FF66", borderWidth: 6,
-                  boxShadow: "16px 16px 0px 0px #000000",
+                  scale: 1.03, y: -8, 
                   duration: 0.5, ease: "elastic.out(1, 0.4)", overwrite: "auto"
                 });
                 const icon = target.querySelector('.feature-icon');
@@ -131,8 +130,7 @@ export default function Features() {
               onMouseLeave={(e) => {
                 const target = e.currentTarget;
                 gsap.to(target, { 
-                  scale: 1, y: 0, borderColor: "#000000", borderWidth: 4,
-                  boxShadow: "8px 8px 0px 0px #000000",
+                  scale: 1, y: 0,
                   duration: 0.3, ease: "power2.out", overwrite: "auto"
                 });
                 const icon = target.querySelector('.feature-icon');
@@ -140,25 +138,25 @@ export default function Features() {
               }}
               onFocus={(e) => {
                 const target = e.currentTarget;
-                gsap.to(target, { scale: 1.03, y: -8, borderColor: "#B9FF66", duration: 0.3, ease: "power2.out" });
+                gsap.to(target, { scale: 1.03, y: -8, duration: 0.3, ease: "power2.out" });
               }}
               onBlur={(e) => {
                 const target = e.currentTarget;
-                gsap.to(target, { scale: 1, y: 0, borderColor: "#000000", duration: 0.3, ease: "power2.out" });
+                gsap.to(target, { scale: 1, y: 0, duration: 0.3, ease: "power2.out" });
               }}
               tabIndex={0}
             >
-              {/* Icon Container */}
-              <div className="feature-icon w-20 h-20 bg-black border-4 border-black rounded-2xl flex items-center justify-center text-[#B9FF66]">
+              <div className="absolute inset-0 bg-gradient-to-br from-[#BAFF66]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="feature-icon w-20 h-20 premium-glass rounded-2xl flex items-center justify-center text-[#BAFF66] neon-glow">
                 <Icon icon={feature.icon} className="text-4xl" />
               </div>
 
               {/* Text Content */}
-              <div className="space-y-4">
-                <h3 className="text-2xl font-black uppercase tracking-tighter group-hover:text-[#B9FF66] transition-colors">
+              <div className="space-y-4 relative z-10">
+                <h3 className="text-2xl font-black uppercase tracking-tighter group-hover:text-[#BAFF66] transition-colors text-white">
                   {feature.title}
                 </h3>
-                <p className="text-zinc-500 font-bold leading-relaxed">
+                <p className="text-zinc-300 font-medium leading-relaxed">
                   {feature.description}
                 </p>
               </div>
@@ -166,12 +164,12 @@ export default function Features() {
               {/* CTA */}
               <Link 
                 href={feature.link}
-                className="mt-auto flex items-center gap-2 font-black uppercase text-xs tracking-widest group/link outline-none focus-visible:ring-4 focus-visible:ring-[#B9FF66] rounded"
+                className="mt-auto flex items-center gap-2 font-black uppercase text-xs tracking-widest group/link outline-none focus-visible:ring-4 focus-visible:ring-[#BAFF66] rounded text-[#BAFF66] relative z-10"
                 aria-label={`${feature.cta} for ${feature.title}`}
               >
                 <span className="relative">
                   {feature.cta}
-                  <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-black group-hover/link:w-full transition-all duration-300" />
+                  <div className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#BAFF66] group-hover/link:w-full transition-all duration-300 neon-glow" />
                 </span>
                 <Icon 
                   icon="solar:arrow-right-up-linear" 
