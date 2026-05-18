@@ -7,6 +7,7 @@ export interface DigitalProduct {
   price: number;
   originalPrice?: number;
   category: string;
+  categoryId?: number;
   format: string[];
   tags?: string[];
   thumbnail: string;
