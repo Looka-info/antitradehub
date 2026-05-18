@@ -27,7 +27,7 @@ export default function Navbar({ initialCategories }: NavbarProps) {
   const { getItemCount, currency, setCurrency } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { user, isAdmin, login } = useAuth();
+  const { user, isAdmin, login, logout } = useAuth();
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
   const categoriesRef = useRef<HTMLDivElement>(null);
 
@@ -175,21 +175,23 @@ export default function Navbar({ initialCategories }: NavbarProps) {
               )}
             </Link>
 
-            <Show when="signed-in">
+            {user ? (
               <div className="flex items-center gap-3">
                 <Link href="/downloads" className="flex items-center justify-center p-1 border border-white/10 rounded-xl overflow-hidden hover:border-[#BAFF66] transition-all">
-                  <UserButton />
+                  <img src={user.avatarUrl || "/default-avatar.png"} alt="Avatar" className="w-8 h-8 rounded-full" />
                 </Link>
+                <button onClick={logout} className="p-2 text-zinc-400 hover:text-white transition-colors" title="Logout">
+                  <Icon icon="solar:logout-2-linear" className="text-xl" />
+                </button>
               </div>
-            </Show>
-            <Show when="signed-out">
+            ) : (
               <div className="flex items-center gap-2">
                 <Link href="/login" className="hidden sm:flex bg-[#0a0a0a]/5 text-white px-5 py-2.5 rounded-xl font-black text-sm hover:bg-[#BAFF66] hover:text-white transition-all duration-300 items-center gap-2 border border-white/10">
                   <Icon icon="solar:login-2-bold" className="text-lg" />
                   Login
                 </Link>
               </div>
-            </Show>
+            )}
 
 
 
@@ -277,17 +279,20 @@ export default function Navbar({ initialCategories }: NavbarProps) {
             </div>
 
             <div className="p-5 border-t border-white/10">
-              <Show when="signed-in">
+              {user ? (
                 <div className="flex items-center gap-4">
-                  <UserButton />
+                  <img src={user.avatarUrl || "/default-avatar.png"} alt="Avatar" className="w-10 h-10 rounded-full" />
                   <div className="flex-1 min-w-0">
+                    <div className="text-sm font-bold text-white truncate">{user.username}</div>
                     <Link href="/downloads" className="text-xs font-bold text-[#BAFF66] hover:underline" onClick={() => setIsMobileMenuOpen(false)}>
                       My Library →
                     </Link>
                   </div>
+                  <button onClick={() => { logout(); setIsMobileMenuOpen(false); }} className="p-2 text-zinc-400 hover:text-white">
+                    <Icon icon="solar:logout-2-linear" className="text-xl" />
+                  </button>
                 </div>
-              </Show>
-              <Show when="signed-out">
+              ) : (
                 <div className="flex flex-col gap-2">
                   <Link
                     href="/login"
@@ -298,7 +303,7 @@ export default function Navbar({ initialCategories }: NavbarProps) {
                     Login
                   </Link>
                 </div>
-              </Show>
+              )}
 
             </div>
 
