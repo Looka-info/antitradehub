@@ -16,8 +16,49 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Anti Tradehub | Premium Digital Marketplace",
-  description: "The ultimate destination for premium digital subscriptions — streaming, AI tools, gaming, VPN and more. Instant delivery. No gatekeeping.",
+  metadataBase: new URL('https://antitradehub.shop'),
+  title: {
+    default: "Anti Tradehub | Premium Digital Marketplace",
+    template: "%s | Anti Tradehub",
+  },
+  description: "The ultimate destination for premium digital subscriptions. Discover exclusive access to top-tier streaming services, elite AI tools, premium gaming passes, and secure VPNs—all delivered instantly. No gatekeeping, just elite digital assets.",
+  keywords: ["digital marketplace", "streaming subscriptions", "premium AI tools", "gaming passes", "software licenses", "instant delivery"],
+  authors: [{ name: "Anti Tradehub" }],
+  creator: "Anti Tradehub",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://antitradehub.shop",
+    siteName: "Anti Tradehub",
+    title: "Anti Tradehub | The Premium Digital Marketplace",
+    description: "Unlock elite digital assets. Instant delivery on premium streaming, AI tools, and gaming subscriptions.",
+    images: [
+      {
+        url: "https://antitradehub.shop/og-image.jpg", // You can upload an actual image here later
+        width: 1200,
+        height: 630,
+        alt: "Anti Tradehub Command Center",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Anti Tradehub | Premium Digital Subscriptions",
+    description: "Instant delivery on elite streaming, AI tools, and gaming passes. No gatekeeping.",
+    creator: "@antitradehub",
+    images: ["https://antitradehub.shop/og-image.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 };
 
 export default async function RootLayout({
