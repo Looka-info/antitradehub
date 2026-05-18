@@ -31,7 +31,8 @@ export async function GET(request: Request) {
 
     if (!tokenResponse.ok || !tokenData.access_token) {
       console.error("Discord Token exchange error:", tokenData);
-      return NextResponse.redirect(`${origin}/auth/auth-code-error`);
+      const errorMsg = tokenData.error_description || tokenData.error || "Unknown error";
+      return NextResponse.redirect(`${origin}/auth/auth-code-error?error=token_exchange&details=${encodeURIComponent(errorMsg)}`);
     }
 
     // 2. Fetch user profile from Discord
@@ -45,7 +46,8 @@ export async function GET(request: Request) {
 
     if (!userResponse.ok || !userData.id) {
       console.error("Failed to fetch Discord user profile:", userData);
-      return NextResponse.redirect(`${origin}/auth/auth-code-error`);
+      const errorMsg = userData.message || "Unknown error";
+      return NextResponse.redirect(`${origin}/auth/auth-code-error?error=user_fetch&details=${encodeURIComponent(errorMsg)}`);
     }
 
     // 3. Construct user session fields
@@ -113,8 +115,8 @@ export async function GET(request: Request) {
     }
 
     return NextResponse.redirect(`${origin}${next}`);
-  } catch (error) {
+  } catch (error: any) {
     console.error("OAuth callback exception:", error);
-    return NextResponse.redirect(`${origin}/auth/auth-code-error`);
+    return NextResponse.redirect(`${origin}/auth/auth-code-error?error=exception&details=${encodeURIComponent(error?.message || "Unknown")}`);
   }
 }
