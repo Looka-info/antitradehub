@@ -13,7 +13,13 @@ export default async function TokenManagerPage() {
         .order('created_at', { ascending: false });
 
     return (
-        <div className="min-h-screen pt-20 pb-20 bg-black">
+        <div className="animate-fadeIn">
+            <div className="mb-8">
+                <h1 className="text-4xl font-black uppercase tracking-tighter text-white leading-none mb-1.5">
+                    Token <span className="text-[#BAFF66]">Manager</span>
+                </h1>
+                <p className="text-zinc-500 font-bold text-xs tracking-[0.2em] uppercase">Manage Server Boost &amp; Access Tokens</p>
+            </div>
             <TokenManagerClient initialTokens={tokens || []} />
         </div>
     );

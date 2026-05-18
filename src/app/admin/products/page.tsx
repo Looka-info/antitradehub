@@ -5,77 +5,148 @@ import DeleteProductButton from "./DeleteProductButton";
 
 export default async function AdminProductsList() {
   const supabase = await createClient();
-  const { data: products } = await supabase
-    .from("products")
-    .select("*, categories(name)")
-    .order("created_at", { ascending: false });
+
+  const [
+    { data: products },
+    { count: totalCount },
+    { count: lowStockCount },
+  ] = await Promise.all([
+    supabase.from("products").select("*, categories(name)").order("created_at", { ascending: false }),
+    supabase.from("products").select("*", { count: "exact", head: true }),
+    supabase.from("products").select("*", { count: "exact", head: true }).eq("stock_type", "limited").lt("stock_quantity", 10),
+  ]);
 
   return (
-    <div className="animate-fadeIn">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-16">
+    <div className="space-y-8 animate-fadeIn">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-           <h1 className="text-5xl font-black uppercase tracking-tighter text-white mb-2 leading-none">Asset <span className="text-gradient-accent">Manifest</span></h1>
-           <p className="text-zinc-500 font-bold text-sm tracking-[0.2em] uppercase">Inventory Management</p>
+          <h1 className="text-4xl font-black uppercase tracking-tighter text-white leading-none mb-1.5">
+            Asset <span className="text-[#BAFF66]">Manifest</span>
+          </h1>
+          <p className="text-zinc-500 font-bold text-xs tracking-[0.2em] uppercase">
+            {totalCount || 0} products &middot; {lowStockCount || 0} low stock
+          </p>
         </div>
-        <Link 
-          href="/admin/products/new" 
-          className="premium-glass bg-[#BAFF66] text-black px-8 py-4 rounded-2xl font-black uppercase text-sm flex items-center gap-2 hover:scale-105 active:scale-95 transition-all shadow-[0_0_30px_rgba(186,255,102,0.3)]"
+        <Link
+          href="/admin/products/new"
+          className="bg-[#BAFF66] text-black px-6 py-3 rounded-xl font-black uppercase text-xs flex items-center gap-2 hover:scale-105 active:scale-95 transition-all shadow-[0_0_25px_rgba(186,255,102,0.25)] shrink-0"
         >
-          <Icon icon="solar:add-circle-bold" className="text-xl" /> Register New Drop
+          <Icon icon="solar:add-circle-bold" className="text-base" /> New Product
         </Link>
       </div>
 
-      <div className="premium-glass bg-white/5 border border-white/10 rounded-[45px] overflow-hidden shadow-2xl">
+      {/* Low stock warning */}
+      {(lowStockCount || 0) > 0 && (
+        <div className="flex items-center gap-3 p-4 bg-red-500/6 border border-red-500/20 rounded-2xl">
+          <Icon icon="solar:danger-bold" className="text-red-400 text-lg shrink-0" />
+          <p className="text-xs font-black text-red-400">
+            {lowStockCount} product{lowStockCount !== 1 ? "s are" : " is"} running low on stock (&lt;10 units).
+          </p>
+        </div>
+      )}
+
+      {/* Table */}
+      <div className="bg-white/3 border border-white/8 rounded-3xl overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="w-full text-left">
             <thead>
-              <tr className="bg-white/5 text-zinc-500 uppercase text-[10px] font-black tracking-[0.2em]">
-                <th className="px-8 py-6">Identity</th>
-                <th className="px-8 py-6">Sector</th>
-                <th className="px-8 py-6">Valuation</th>
-                <th className="px-8 py-6">Manifest Status</th>
-                <th className="px-8 py-6">Classification</th>
-                <th className="px-8 py-6 text-right">Operations</th>
+              <tr className="border-b border-white/6 bg-white/2">
+                {["Product", "Category", "Price", "Stock", "Tags", "Actions"].map(h => (
+                  <th
+                    key={h}
+                    className={`px-6 py-4 text-[9px] font-black uppercase tracking-[0.2em] text-zinc-600 ${h === "Actions" ? "text-right" : ""}`}
+                  >
+                    {h}
+                  </th>
+                ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className="divide-y divide-white/4">
               {products?.map((p) => (
-                <tr key={p.id} className="hover:bg-[#BAFF66]/5 transition-all group">
-                  <td className="px-8 py-6">
-                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 premium-glass bg-zinc-900 border border-white/10 rounded-2xl overflow-hidden group-hover:border-[#BAFF66]/30 transition-all">
-                        <img src={p.thumbnail_url} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" />
+                <tr key={p.id} className="hover:bg-white/2 transition-colors group">
+                  {/* Product */}
+                  <td className="px-6 py-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 bg-zinc-900 border border-white/8 rounded-xl overflow-hidden group-hover:border-white/15 transition-colors shrink-0">
+                        {p.thumbnail_url
+                          ? <img src={p.thumbnail_url} className="w-full h-full object-cover" alt={p.name} />
+                          : <div className="w-full h-full flex items-center justify-center text-zinc-700"><Icon icon="solar:image-bold" className="text-lg" /></div>
+                        }
                       </div>
                       <div>
-                         <span className="font-black uppercase text-sm text-white group-hover:text-[#BAFF66] transition-colors">{p.name}</span>
-                         <p className="text-[10px] font-bold text-zinc-600 mt-0.5">UID: {p.id.substr(0, 8)}</p>
+                        <p className="text-xs font-black text-white group-hover:text-[#BAFF66] transition-colors">{p.name}</p>
+                        <p className="text-[9px] font-bold text-zinc-700 mt-0.5 font-mono">/{p.slug}</p>
                       </div>
                     </div>
                   </td>
-                  <td className="px-8 py-6">
-                    <span className="text-[10px] font-black text-zinc-400 uppercase tracking-widest px-3 py-1.5 rounded-lg bg-white/5 border border-white/5">
-                      {p.categories?.name || "Uncategorized"}
+
+                  {/* Category */}
+                  <td className="px-6 py-4">
+                    <span className="text-[9px] font-black text-zinc-500 uppercase tracking-widest px-2.5 py-1 bg-white/4 border border-white/6 rounded-lg">
+                      {p.categories?.name || "None"}
                     </span>
                   </td>
-                  <td className="px-8 py-6 font-black text-white text-lg">${p.price}</td>
-                  <td className="px-8 py-6">
+
+                  {/* Price */}
+                  <td className="px-6 py-4">
+                    <div>
+                      <p className="text-sm font-black text-white">${p.price}</p>
+                      {p.original_price && (
+                        <p className="text-[9px] font-bold text-zinc-600 line-through">${p.original_price}</p>
+                      )}
+                    </div>
+                  </td>
+
+                  {/* Stock */}
+                  <td className="px-6 py-4">
                     <div className="flex items-center gap-2">
-                       <span className={`w-2 h-2 rounded-full ${p.stock_type === 'unlimited' ? 'bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]' : 'bg-[#BAFF66] shadow-[0_0_10px_rgba(186,255,102,0.5)]'}`} />
-                       <span className="text-xs font-black text-white uppercase">
-                        {p.stock_type === 'unlimited' ? 'UNLIMITED' : `${p.stock_quantity} IN STOCK`}
+                      <span className={`w-1.5 h-1.5 rounded-full ${
+                        p.stock_type === "unlimited"
+                          ? "bg-blue-400"
+                          : (p.stock_quantity || 0) < 10
+                          ? "bg-red-400 animate-pulse"
+                          : "bg-[#BAFF66]"
+                      }`} />
+                      <span className="text-[10px] font-black text-zinc-300 uppercase">
+                        {p.stock_type === "unlimited" ? "∞ Unlimited" : `${p.stock_quantity} left`}
                       </span>
                     </div>
                   </td>
-                  <td className="px-8 py-6">
-                    <div className="flex flex-wrap gap-2">
-                      {p.trending && <span className="bg-[#BAFF66]/10 text-[#BAFF66] text-[8px] font-black px-2 py-1 rounded-md border border-[#BAFF66]/30 uppercase tracking-tighter neon-glow">Trending</span>}
-                      {p.featured && <span className="bg-purple-500/10 text-purple-400 text-[8px] font-black px-2 py-1 rounded-md border border-purple-500/30 uppercase tracking-tighter">Featured</span>}
+
+                  {/* Tags */}
+                  <td className="px-6 py-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {p.trending && (
+                        <span className="text-[8px] font-black text-[#BAFF66] bg-[#BAFF66]/10 border border-[#BAFF66]/25 px-2 py-0.5 rounded-full uppercase tracking-widest">
+                          Trending
+                        </span>
+                      )}
+                      {p.featured && (
+                        <span className="text-[8px] font-black text-purple-400 bg-purple-500/10 border border-purple-500/25 px-2 py-0.5 rounded-full uppercase tracking-widest">
+                          Featured
+                        </span>
+                      )}
                     </div>
                   </td>
-                  <td className="px-8 py-6 text-right">
-                    <div className="flex justify-end gap-3">
-                      <Link href={`/admin/products/edit/${p.id}`} className="w-10 h-10 premium-glass bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-zinc-500 hover:text-[#BAFF66] hover:border-[#BAFF66]/30 hover:bg-[#BAFF66]/10 transition-all">
-                        <Icon icon="solar:pen-bold" className="text-lg" />
+
+                  {/* Actions */}
+                  <td className="px-6 py-4">
+                    <div className="flex justify-end gap-2">
+                      <Link
+                        href={`/products/${p.slug}`}
+                        target="_blank"
+                        className="w-8 h-8 bg-white/4 border border-white/8 rounded-lg flex items-center justify-center text-zinc-500 hover:text-blue-400 hover:border-blue-500/30 hover:bg-blue-500/8 transition-all"
+                        title="View product"
+                      >
+                        <Icon icon="solar:eye-bold" className="text-xs" />
+                      </Link>
+                      <Link
+                        href={`/admin/products/edit/${p.id}`}
+                        className="w-8 h-8 bg-white/4 border border-white/8 rounded-lg flex items-center justify-center text-zinc-500 hover:text-[#BAFF66] hover:border-[#BAFF66]/30 hover:bg-[#BAFF66]/8 transition-all"
+                        title="Edit product"
+                      >
+                        <Icon icon="solar:pen-bold" className="text-xs" />
                       </Link>
                       <DeleteProductButton productId={p.id} productName={p.name} />
                     </div>
@@ -85,6 +156,15 @@ export default async function AdminProductsList() {
             </tbody>
           </table>
         </div>
+        {(!products || products.length === 0) && (
+          <div className="py-24 text-center">
+            <Icon icon="solar:ghost-bold" className="text-6xl text-zinc-800 mx-auto mb-3" />
+            <p className="text-zinc-600 font-bold">No products found.</p>
+            <Link href="/admin/products/new" className="mt-4 inline-flex items-center gap-2 text-[10px] font-black text-[#BAFF66] uppercase tracking-widest hover:underline">
+              <Icon icon="solar:add-circle-bold" /> Add your first product
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   );
