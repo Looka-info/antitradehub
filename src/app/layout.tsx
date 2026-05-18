@@ -9,8 +9,6 @@ import ShawlTrail from "@/components/ShawlTrail";
 import SmoothScroll from "@/components/SmoothScroll";
 import { Toaster } from "sonner";
 import { getCategories } from "@/lib/data";
-import { ClerkProvider, SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs";
-
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
@@ -40,16 +38,6 @@ export default async function RootLayout({
       className={`${bricolage.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-[#0a0a0a] text-white selection:bg-[#BAFF66] selection:text-black antialiased">
-        <ClerkProvider>
-          <header className="fixed top-24 right-6 z-50 bg-[#0a0a0a]/80 backdrop-blur-md border border-white/10 rounded-2xl p-3 flex items-center gap-3 hidden">
-            <Show when="signed-out">
-              <SignInButton />
-              <SignUpButton />
-            </Show>
-            <Show when="signed-in">
-              <UserButton />
-            </Show>
-          </header>
           <CartProvider>
             <AuthProvider>
               <SmoothScroll>
@@ -71,7 +59,6 @@ export default async function RootLayout({
               </SmoothScroll>
             </AuthProvider>
           </CartProvider>
-        </ClerkProvider>
       </body>
     </html>
   );

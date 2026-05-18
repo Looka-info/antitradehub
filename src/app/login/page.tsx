@@ -1,29 +1,23 @@
 "use client";
 
 import { Icon } from "@iconify/react";
-import { useSignIn } from "@clerk/nextjs";
+import { useAuth } from "@/lib/auth";
 import { useState } from "react";
 import Link from "next/link";
 
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);
-  const { isLoaded, signIn } = useSignIn() as any;
+  const { login } = useAuth();
 
   const handleDiscordLogin = async () => {
-    if (!isLoaded) return;
     setLoading(true);
     try {
-      await signIn.authenticateWithRedirect({
-        strategy: "oauth_discord",
-        redirectUrl: "/sso-callback",
-        redirectUrlComplete: "/",
-      });
+      login(); // Calls the native Discord OAuth sequence from your custom lib
     } catch (err) {
-      console.error("Clerk Discord login error:", err);
+      console.error("Discord login error:", err);
       setLoading(false);
     }
   };
-
 
   return (
     <div className="min-h-screen flex items-center justify-center px-6 py-20 relative overflow-hidden bg-[#0a0a0a] pt-24">

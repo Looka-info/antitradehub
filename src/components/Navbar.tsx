@@ -6,7 +6,6 @@ import { useCart, CurrencyCode, EXCHANGE_RATES } from "../lib/store";
 import { useState, useEffect, useRef } from "react";
 import { useAuth } from "@/lib/auth";
 import { Category } from "@/types";
-import { Show, UserButton, SignInButton, SignUpButton } from "@clerk/nextjs";
 
 interface NavbarProps {
   initialCategories: Category[];
