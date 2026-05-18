@@ -83,7 +83,7 @@ export default function ProductForm({
       description: productData.description as string,
       price: Number(productData.price),
       original_price: productData.original_price ? Number(productData.original_price) : null,
-      category_id: Number(categoryId),
+      category_id: categoryId ? Number(categoryId) : null,
       stock_type: stockType,
       stock_quantity: stockType === "limited" ? Number(productData.stock_quantity) : -1,
       trending: "trending" in productData,

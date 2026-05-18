@@ -11,13 +11,11 @@ export async function getProducts(options?: {
   
   let query = supabase
     .from('products')
-    .select(`
-      *,
-      categories (
-        slug,
-        name
-      )
-    `);
+    .select(
+      options?.category
+        ? `*, categories!inner(slug, name)`
+        : `*, categories(slug, name)`
+    );
 
   if (options?.category) {
     query = query.eq('categories.slug', options.category);
