@@ -195,7 +195,7 @@ export default function ProductForm({
             <label className={labelClass}>Stock Type</label>
             <select
               value={stockType}
-              onChange={(e) => setStockType(e.target.value)}
+              onChange={(e) => setStockType(e.target.value as "unlimited" | "limited")}
               className={inputClass + " appearance-none"}
             >
               <option value="unlimited" className="bg-zinc-900">Unlimited</option>
