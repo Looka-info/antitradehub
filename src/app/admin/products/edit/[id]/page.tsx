@@ -4,12 +4,13 @@ import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 
 interface EditProductPageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 export default async function EditProductPage({ params }: EditProductPageProps) {
+  const { id } = await params;
   const supabase = await createClient();
   const { data: p, error } = await supabase
     .from("products")
@@ -20,7 +21,7 @@ export default async function EditProductPage({ params }: EditProductPageProps) 
         name
       )
     `)
-    .eq("id", params.id)
+    .eq("id", id)
     .single();
 
   if (error || !p) {
