@@ -12,6 +12,17 @@ export async function GET(request: Request) {
   }
 
   try {
+    const clientId = process.env.NEXT_PUBLIC_DISCORD_CLIENT_ID;
+    const clientSecret = process.env.DISCORD_CLIENT_SECRET;
+
+    if (!clientId) {
+      return NextResponse.redirect(`${origin}/auth/auth-code-error?error=missing_env&details=NEXT_PUBLIC_DISCORD_CLIENT_ID_is_empty`);
+    }
+    
+    if (!clientSecret) {
+      return NextResponse.redirect(`${origin}/auth/auth-code-error?error=missing_env&details=DISCORD_CLIENT_SECRET_is_empty`);
+    }
+
     // 1. Exchange OAuth code for Discord token
     const tokenResponse = await fetch("https://discord.com/api/oauth2/token", {
       method: "POST",
