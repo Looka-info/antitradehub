@@ -1,36 +1,11 @@
-"use client";
+﻿"use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 
 export default function ClickBurst() {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-
-    const handleClick = (e: MouseEvent) => {
-      // Check if target or parent has data-burst="love"
-      let isLove = false;
-      let target = e.target as HTMLElement | null;
-      while (target) {
-        if (target.getAttribute && target.getAttribute("data-burst") === "love") {
-          isLove = true;
-          break;
-        }
-        target = target.parentElement;
-      }
-
-      const x = e.clientX;
-      const y = e.clientY;
-
-      createBurst(x, y, isLove);
-    };
-
-    window.addEventListener("click", handleClick);
-    return () => window.removeEventListener("click", handleClick);
-  }, []);
-
-  const createBurst = (x: number, y: number, isLove: boolean) => {
+  const createBurst = useCallback((x: number, y: number, isLove: boolean) => {
     if (!containerRef.current) return;
 
     const emojis = isLove 
@@ -128,7 +103,29 @@ export default function ClickBurst() {
         containerRef.current.removeChild(burstContainer);
       }
     }, 1200);
-  };
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const handleClick = (e: MouseEvent) => {
+      // Check if target or parent has data-burst="love"
+      let isLove = false;
+      let target = e.target as HTMLElement | null;
+      while (target) {
+        if (target.getAttribute && target.getAttribute("data-burst") === "love") {
+          isLove = true;
+          break;
+        }
+        target = target.parentElement;
+      }
+
+      createBurst(e.clientX, e.clientY, isLove);
+    };
+
+    window.addEventListener("click", handleClick);
+    return () => window.removeEventListener("click", handleClick);
+  }, [createBurst]);
 
   return <div ref={containerRef} className="fixed inset-0 pointer-events-none z-[9999]" />;
 }

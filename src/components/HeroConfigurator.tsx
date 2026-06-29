@@ -252,7 +252,7 @@ export default function HeroConfigurator({ initialProducts }: { initialProducts:
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative min-h-screen pt-32 pb-20 overflow-hidden bg-[#0a0a0a] perspective-[1500px]"
+      className="relative min-h-screen pt-32 pb-20 overflow-hidden bg-transparent perspective-[1500px]"
       aria-label="Hero section"
     >
       {/* Subtle grid */}
@@ -269,7 +269,7 @@ export default function HeroConfigurator({ initialProducts }: { initialProducts:
         {/* ─── LEFT ─── */}
         <div className="flex flex-col items-start text-left">
           <div className="hero-text-element section-badge mb-8 -rotate-1">
-            // SUBSCRIPTION HUB
+            SUBSCRIPTION HUB
           </div>
 
           <div className="hero-text-element cursor-default mb-6">
@@ -281,7 +281,7 @@ export default function HeroConfigurator({ initialProducts }: { initialProducts:
               <span className="text-gradient-accent inline-block">Access.</span>{" "}
               <br />
               <span className="relative inline-block group/custom overflow-hidden">
-                <span className="relative z-10 group-hover/custom:text-white transition-colors duration-300">Dominate.</span>
+                <span className="relative z-10 group-hover/custom:text-black transition-colors duration-300">Dominate.</span>
                 <span className="absolute inset-0 bg-[#BAFF66] -z-10 translate-y-full group-hover/custom:translate-y-0 transition-transform duration-500 ease-expo" />
               </span>
             </h1>
@@ -294,7 +294,7 @@ export default function HeroConfigurator({ initialProducts }: { initialProducts:
           <div className="hero-text-element flex flex-wrap gap-4">
             <Link
               href="/products"
-              className="bg-[#0a0a0a]/5 text-white px-8 py-4 rounded-2xl font-black text-lg uppercase hover:bg-[#BAFF66] hover:text-white transition-all duration-300 flex items-center gap-3 shadow-md hover:shadow-[0_8px_30px_rgba(186,255,102,0.4)]"
+              className="bg-[#BAFF66] text-black px-8 py-4 rounded-2xl font-black text-lg uppercase hover:bg-white hover:text-black transition-all duration-300 flex items-center gap-3 shadow-md hover:shadow-[0_8px_30px_rgba(186,255,102,0.4)]"
             >
               Explore Drops <Icon icon="solar:arrow-right-up-bold" />
             </Link>
@@ -309,7 +309,7 @@ export default function HeroConfigurator({ initialProducts }: { initialProducts:
           <div className="hero-text-element mt-12 flex items-center gap-4">
             <div className="flex -space-x-3" aria-label="Trusted users">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-[#0a0a0a]/5 flex items-center justify-center overflow-hidden shadow-sm">
+                <div key={i} className="w-10 h-10 rounded-full border-2 border-zinc-800 bg-[#0a0a0a] flex items-center justify-center overflow-hidden shadow-sm">
                   <img src={`https://i.pravatar.cc/100?u=${i + 10}`} alt={`User ${i}`} className="w-full h-full object-cover" />
                 </div>
               ))}
@@ -346,7 +346,7 @@ export default function HeroConfigurator({ initialProducts }: { initialProducts:
                 onKeyDown={(e) => handleKeyDown(e, product)}
               >
                 <div className="card-parallax-wrapper pointer-events-none" style={{ willChange: "transform" }}>
-                  <div className="card-inner bg-[#0a0a0a] border border-white/10 relative p-5 rounded-[36px] pointer-events-auto shadow-lg" style={{ boxShadow: "0 2px 16px rgba(0,0,0,0.08)" }}>
+                  <div className="card-inner bg-[#0a0a0a] border border-white/10 relative p-5 rounded-[36px] pointer-events-auto shadow-lg" style={{ boxShadow: "0 4px 24px rgba(0,0,0,0.4)" }}>
                     <div className="aspect-[4/3] rounded-[24px] overflow-hidden mb-5 relative select-none">
                       <img
                         src={product.thumbnail}
@@ -367,7 +367,7 @@ export default function HeroConfigurator({ initialProducts }: { initialProducts:
                         </h3>
                         <p className="text-xs font-bold text-zinc-400 uppercase">{product.tagline}</p>
                       </div>
-                      <div className="bg-[#BAFF66] px-3 py-1 rounded-xl font-black text-base text-white border border-[#BAFF66]">
+                      <div className="bg-[#BAFF66] px-3 py-1 rounded-xl font-black text-base text-black border border-[#BAFF66]">
                         ${product.price}
                       </div>
                     </div>
@@ -376,7 +376,7 @@ export default function HeroConfigurator({ initialProducts }: { initialProducts:
                       <button
                         onMouseDown={(e) => e.stopPropagation()}
                         onClick={() => handleAddToCart(product)}
-                        className={`card-btn-${product.id} w-full bg-[#0a0a0a]/5 text-white py-3.5 rounded-2xl font-black uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-[#BAFF66] hover:text-white transition-all duration-300`}
+                        className={`card-btn-${product.id} w-full bg-white/10 text-white py-3.5 rounded-2xl font-black uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-[#BAFF66] hover:text-black transition-all duration-300`}
                         aria-label={`Add ${product.name} to cart`}
                         tabIndex={0}
                       >
@@ -403,7 +403,7 @@ export default function HeroConfigurator({ initialProducts }: { initialProducts:
             data-speed={obj.speed}
             aria-hidden="true"
           >
-            <div className={`flex items-center ${sizeClass} bg-[#0a0a0a] border border-white/10 rounded-full font-black uppercase tracking-tight text-white hover:bg-[#BAFF66] hover:border-[#BAFF66] hover:scale-110 transition-all duration-300 shadow-sm`}>
+            <div className={`flex items-center ${sizeClass} bg-[#0a0a0a] border border-white/10 rounded-full font-black uppercase tracking-tight text-white hover:bg-[#BAFF66] hover:border-[#BAFF66] hover:text-black hover:scale-110 transition-all duration-300 shadow-sm`}>
               <span>{obj.emoji}</span>
               <span>{obj.label}</span>
             </div>

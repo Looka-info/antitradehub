@@ -35,19 +35,22 @@ export default function BrowseCategoriesWithTrending({
     if (typeof window !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
-      gsap.set(".category-card", { opacity: 1, y: 0 });
+      const cards = document.querySelectorAll(".category-card");
+      if (cards.length > 0) {
+        gsap.set(".category-card", { opacity: 1, y: 0 });
 
-      gsap.from(".category-card", {
-        scrollTrigger: { trigger: sectionRef.current, start: "top 85%", once: true },
-        y: 40, opacity: 0, stagger: 0.1, duration: 0.6, ease: "power2.out",
-      });
+        gsap.from(".category-card", {
+          scrollTrigger: { trigger: sectionRef.current, start: "top 85%", once: true },
+          y: 40, opacity: 0, stagger: 0.1, duration: 0.6, ease: "power2.out",
+        });
+      }
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-24 bg-[#0a0a0a] relative">
+    <section ref={sectionRef} className="py-24 bg-transparent relative">
       {/* Subtle lime stripe top */}
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#BAFF66] to-transparent" />
 
@@ -64,7 +67,7 @@ export default function BrowseCategoriesWithTrending({
           </div>
           <Link
             href="/products"
-            className="font-black uppercase text-sm bg-white/5 border border-white/10 px-6 py-3 rounded-xl text-white hover:bg-[#BAFF66] hover:text-black hover:border-[#BAFF66] transition-all whitespace-nowrap self-start md:self-auto"
+            className="font-black uppercase text-sm bg-white/10 border border-white/10 px-6 py-3 rounded-xl text-white hover:bg-[#BAFF66] hover:text-black hover:border-[#BAFF66] transition-all whitespace-nowrap self-start md:self-auto"
           >
             View All Products →
           </Link>
@@ -83,7 +86,7 @@ export default function BrowseCategoriesWithTrending({
                 {/* Category header */}
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-11 h-11 bg-[#BAFF66] rounded-2xl flex items-center justify-center shrink-0">
-                    <Icon icon={getCategoryIcon(cat.slug)} className="text-2xl text-white" />
+                    <Icon icon={getCategoryIcon(cat.slug)} className="text-2xl text-[#0a0a0a]" />
                   </div>
                   <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-white">{cat.name}</h3>
                   <div className="flex-1 h-px bg-white/10" />
@@ -107,7 +110,7 @@ export default function BrowseCategoriesWithTrending({
                         onMouseEnter={(e) => gsap.to(e.currentTarget, { scale: 1.02, y: -4, duration: 0.3, ease: "power2.out", overwrite: "auto" })}
                         onMouseLeave={(e) => gsap.to(e.currentTarget, { scale: 1, y: 0, duration: 0.25, ease: "power2.inOut", overwrite: "auto" })}
                       >
-                        <div className="aspect-video bg-white/5 rounded-xl overflow-hidden mb-3 relative">
+                        <div className="aspect-video bg-black/5 rounded-xl overflow-hidden mb-3 relative">
                           <img
                             src={product.thumbnail}
                             alt={product.name}

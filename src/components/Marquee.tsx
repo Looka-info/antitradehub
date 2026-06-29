@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Icon } from "@iconify/react";
 
@@ -27,7 +27,7 @@ export default function Marquee() {
             {marqueeItems.map((item, i) => (
               <div key={i} className="flex items-center gap-8">
                 <span className="hover:underline underline-offset-4 transition-all cursor-default decoration-black">{item}</span>
-                <Icon icon="solar:star-bold" className="text-base text-white/60" />
+                <Icon icon="solar:star-bold" className="text-base text-[#0a0a0a]/60" />
               </div>
             ))}
           </div>

@@ -5,7 +5,6 @@ import { Icon } from "@iconify/react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import { createClient } from "@/lib/supabase/client";
 import { DigitalProduct, LicenseStat, OrderSummary } from "@/types";
 
 import { useCart } from "@/lib/store";
@@ -25,21 +24,17 @@ export default function InteractiveDashboard({
   initialTopSellers,
   initialLicenseStats,
   initialRecentOrders,
-  initialSalesTotal = 8247,
-  initialLiveCreators = 348,
-  initialTrendingName = "Midjourney Pro"
+  initialSalesTotal = 0,
+  initialLiveCreators = 0,
+  initialTrendingName = "No sales yet"
 }: InteractiveDashboardProps) {
   const { formatPrice } = useCart();
-  const [salesTotal, setSalesTotal] = useState(initialSalesTotal);
+  const [salesTotal] = useState(initialSalesTotal);
   const [activeUsers] = useState(initialLiveCreators);
   const [trendingProduct] = useState(initialTrendingName);
   const [recentPurchases, setRecentPurchases] = useState<any[]>([]);
   const [mounted, setMounted] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const supabaseRef = useRef<any>(null);
-
-  if (!supabaseRef.current) supabaseRef.current = createClient();
-  const supabase = supabaseRef.current;
 
   const maxSales = initialTopSellers.length > 0
     ? Math.max(...initialTopSellers.map((s) => s.salesCount || 0)) || 1
@@ -53,27 +48,20 @@ export default function InteractiveDashboard({
 
   useEffect(() => {
     setMounted(true);
-    const fetchStats = async () => {
-      const { data: orders } = await supabase.from("orders").select("total_amount");
-      const total = orders?.reduce((acc: number, o: any) => acc + (Number(o.total_amount) || 0), 0) || 0;
-      if (total > 0) setSalesTotal(total);
-
-      if (initialRecentOrders?.length > 0) {
-        setRecentPurchases(
-          initialRecentOrders
-            .flatMap((o) =>
-              o.productNames.map((pName) => ({
-                user: o.customerEmail.split("@")[0],
-                product: pName,
-                tier: "Purchased",
-                time: new Date(o.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-              }))
-            )
-            .slice(0, 6)
-        );
-      }
-    };
-    fetchStats();
+    if (initialRecentOrders?.length > 0) {
+      setRecentPurchases(
+        initialRecentOrders
+          .flatMap((o) =>
+            o.productNames.map((pName) => ({
+              user: o.customerEmail.split("@")[0],
+              product: pName,
+              tier: "Purchased",
+              time: new Date(o.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+            }))
+          )
+          .slice(0, 6)
+      );
+    }
   }, [initialRecentOrders]);
 
   useEffect(() => {
@@ -96,7 +84,7 @@ export default function InteractiveDashboard({
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-20 bg-[#0a0a0a] relative">
+    <section ref={sectionRef} className="py-20 bg-transparent relative">
       {/* Top lime accent bar */}
       <div className="absolute top-0 left-0 right-0 h-1 bg-[#BAFF66]" />
 
@@ -120,14 +108,14 @@ export default function InteractiveDashboard({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               <div className="dash-stat bg-[#BAFF66] rounded-2xl p-6 relative overflow-hidden">
                 <div className="flex justify-between items-start mb-3">
-                  <span className="text-xs font-black uppercase text-black/60 tracking-widest">Total Sales</span>
+                  <span className="text-xs font-black uppercase text-black/60 tracking-widest">Revenue</span>
                   <Icon icon="solar:cart-large-bold-duotone" className="text-2xl text-black/50" />
                 </div>
                 <div className="text-4xl font-black mb-2 text-black">
                   {formatPrice(salesTotal)}
                 </div>
                 <div className="text-[10px] font-black text-black/80 uppercase flex items-center gap-1">
-                  <Icon icon="solar:round-alt-arrow-up-bold" /> ↑ 12% vs last week
+                  <Icon icon="solar:round-alt-arrow-up-bold" /> 0% vs last week
                 </div>
               </div>
 
@@ -140,13 +128,13 @@ export default function InteractiveDashboard({
                 <div className="text-[10px] font-black text-zinc-400 uppercase">browsing now</div>
               </div>
 
-              <div className="dash-stat bg-white/5 border border-white/10 rounded-2xl p-6 relative overflow-hidden">
+              <div className="dash-stat bg-[#0a0a0a] border border-white/10 rounded-2xl p-6 relative overflow-hidden">
                 <div className="flex justify-between items-start mb-3">
                   <span className="text-xs font-black uppercase text-zinc-400 tracking-widest">Trending</span>
                   <Icon icon="solar:fire-bold-duotone" className="text-2xl text-[#BAFF66]" />
                 </div>
                 <div className="text-2xl font-black uppercase tracking-tighter leading-tight mb-1 text-[#BAFF66] truncate">{trendingProduct}</div>
-                <div className="text-[10px] font-black text-zinc-500 uppercase">most bought this hour</div>
+                <div className="text-[10px] font-black text-zinc-500 uppercase">catalog highlight</div>
               </div>
             </div>
 
@@ -165,7 +153,7 @@ export default function InteractiveDashboard({
                           <span className="text-zinc-400 mr-2">{i + 1}</span>
                           {item.name}
                         </span>
-                        <span className="text-[#BAFF66]">{item.salesCount || 0} sales</span>
+                        <span className="text-[#BAFF66]">{item.salesCount || 0} sold</span>
                       </div>
                       <div className="h-3 bg-white/10 rounded-full overflow-hidden">
                         <div
@@ -234,7 +222,7 @@ export default function InteractiveDashboard({
 
           {/* RIGHT — Live Feed */}
           <div className="dash-list lg:col-span-4">
-            <div className="bg-white/5 border border-white/10 rounded-3xl p-7 text-white sticky top-24 h-fit">
+            <div className="bg-[#0a0a0a] border border-white/10 rounded-3xl p-7 text-white sticky top-24 h-fit">
               <div className="flex items-center justify-between mb-7">
                 <h3 className="text-xl font-black uppercase flex items-center gap-2">
                   <Icon icon="solar:history-bold-duotone" className="text-[#BAFF66]" />
@@ -270,7 +258,7 @@ export default function InteractiveDashboard({
         </div>
 
         {/* Status bar */}
-        <div className="mt-10 bg-white/5 border border-white/10 rounded-full py-3.5 px-8 flex items-center justify-center gap-4">
+        <div className="mt-10 bg-[#0a0a0a] border border-white/10 rounded-full py-3.5 px-8 flex items-center justify-center gap-4">
           <Icon icon="solar:refresh-circle-bold" className="text-xl animate-spin-slow text-[#BAFF66]" />
           <span className="font-black uppercase tracking-widest text-sm text-zinc-300">Live data updates every 5s</span>
           <Icon icon="solar:bolt-bold" className="text-xl text-[#BAFF66]" />

@@ -32,13 +32,13 @@ export default function CartPage() {
 
   if (getItemCount() === 0) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-[#0a0a0a] relative overflow-hidden pt-24">
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-[#050505] relative overflow-hidden pt-24">
         <div className="absolute inset-0 bg-grid-pattern pointer-events-none" />
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] pointer-events-none"
           style={{ background: "radial-gradient(circle, rgba(186,255,102,0.2) 0%, transparent 70%)" }}
         />
-        <div className="w-36 h-36 bg-white/5 border-2 border-white/10 rounded-[40px] flex items-center justify-center mb-10 rotate-6 relative z-10">
+        <div className="w-36 h-36 bg-white/5 border border-white/10 rounded-[40px] flex items-center justify-center mb-10 rotate-6 relative z-10">
           <Icon icon="solar:bag-cross-bold-duotone" className="text-6xl text-zinc-400" />
         </div>
         <h1 className="text-5xl md:text-7xl font-black uppercase mb-6 tracking-tighter text-white relative z-10">
@@ -49,7 +49,7 @@ export default function CartPage() {
         </p>
         <Link
           href="/products"
-          className="bg-white/5 border border-white/10 text-white px-12 py-5 rounded-2xl font-black text-xl uppercase hover:bg-[#BAFF66] hover:text-black transition-all relative z-10 shadow-md"
+          className="bg-[#BAFF66] text-black px-12 py-5 rounded-2xl font-black text-xl uppercase hover:bg-white transition-all relative z-10 shadow-md"
         >
           Browse Catalog
         </Link>
@@ -58,7 +58,7 @@ export default function CartPage() {
   }
 
   return (
-    <div className="bg-[#0a0a0a] min-h-screen pt-28 pb-20 relative">
+    <div className="bg-[#050505] min-h-screen pt-28 pb-20 relative text-white">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end gap-6 mb-14">
@@ -144,7 +144,7 @@ export default function CartPage() {
             <div className="bg-[#0a0a0a] border border-white/10 rounded-3xl p-8 sticky top-28 shadow-sm">
               <div className="flex items-center gap-3 mb-8">
                 <div className="w-10 h-10 bg-[#BAFF66] rounded-xl flex items-center justify-center">
-                  <Icon icon="solar:bill-list-bold" className="text-white text-xl" />
+                  <Icon icon="solar:bill-list-bold" className="text-[#0a0a0a] text-xl" />
                 </div>
                 <h2 className="text-xl font-black uppercase tracking-tighter text-white">Order Summary</h2>
               </div>
@@ -183,12 +183,12 @@ export default function CartPage() {
                 <button
                   onClick={handleCheckout}
                   disabled={loading}
-                  className="w-full bg-white/5 border border-white/10 text-white py-5 rounded-2xl font-black text-lg uppercase hover:bg-[#BAFF66] hover:text-black transition-all flex items-center justify-center gap-3 disabled:opacity-50 shadow-sm"
+                  className="w-full bg-[#BAFF66] text-black py-5 rounded-2xl font-black text-lg uppercase hover:bg-white transition-all flex items-center justify-center gap-3 disabled:opacity-50 shadow-sm"
                 >
                   {loading ? (
-                    <div className="w-6 h-6 border-4 border-white/30 border-t-white rounded-full animate-spin" />
+                    <div className="w-6 h-6 border-4 border-black/30 border-t-black rounded-full animate-spin" />
                   ) : (
-                    <>Checkout <Icon icon="solar:alt-arrow-right-bold" className="text-xl" /></>
+                    <>Checkout <Icon icon="solar:alt-arrow-right-bold" className="text-xl text-black group-hover:text-black" /></>
                   )}
                 </button>
 

@@ -1,4 +1,4 @@
-export interface DigitalProduct {
+﻿export interface DigitalProduct {
   id: string;
   slug: string;
   name: string;

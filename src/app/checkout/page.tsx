@@ -3,12 +3,14 @@
 import { useCart } from "../../lib/store";
 import { Icon } from "@iconify/react";
 import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth";
+import { calculateLicensePrice } from "@/lib/pricing";
+import { toast } from "sonner";
 
 export default function CheckoutPage() {
-  const { cart, getCartTotal, clearCart, formatPrice } = useCart();
+  const { cart, getCartTotal, formatPrice } = useCart();
   const router = useRouter();
   const [isProcessing, setIsProcessing] = useState(false);
   const { user, loading: loadingAuth } = useAuth();
@@ -42,7 +44,7 @@ export default function CheckoutPage() {
       }
     } catch (error) {
       console.error("Checkout error:", error);
-      alert("There was a problem processing your checkout. Please try again.");
+      toast.error(error instanceof Error ? error.message : "There was a problem processing your checkout. Please try again.");
       setIsProcessing(false);
     }
   };
@@ -51,7 +53,7 @@ export default function CheckoutPage() {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center p-6 text-center">
         <h1 className="text-4xl font-black uppercase mb-8">Cart is empty</h1>
-        <Link href="/products" className="bg-[#B9FF66] border-4 border-black px-10 py-5 rounded-2xl font-black text-xl uppercase brutalist-shadow transition-all">
+        <Link href="/products" className="bg-[#BAFF66] text-black px-10 py-5 rounded-2xl font-black text-xl uppercase hover:bg-white transition-all shadow-[0_4px_25px_rgba(186,255,102,0.2)]">
           Back to Catalog
         </Link>
       </div>
@@ -61,13 +63,13 @@ export default function CheckoutPage() {
   if (loadingAuth) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <Icon icon="solar:refresh-linear" className="animate-spin text-4xl" />
+        <Icon icon="solar:refresh-linear" className="animate-spin text-4xl text-[#BAFF66]" />
       </div>
     );
   }
 
   return (
-    <div className="bg-[#0a0a0a] min-h-screen py-20">
+    <div className="bg-[#050505] min-h-screen py-20 text-white">
       <div className="max-w-4xl mx-auto px-6">
         <h1 className="text-5xl font-black uppercase mb-12 tracking-tighter text-center">
           Checkout
@@ -77,20 +79,20 @@ export default function CheckoutPage() {
           {/* Form */}
           <div className="space-y-8">
             {!user ? (
-              <div className="bg-[#050505] border-4 border-black rounded-[30px] p-8 brutalist-shadow text-center">
+              <div className="bg-[#0a0a0a] border border-white/10 rounded-[30px] p-8 shadow-xl text-center">
                 <h2 className="text-2xl font-black uppercase mb-4 text-white">Login Required</h2>
                 <p className="text-zinc-500 font-bold mb-6 text-sm">
                   You must be logged in to checkout, so your assets can be added to your account.
                 </p>
-                <Link href="/login" className="inline-flex w-full bg-[#5865F2] text-white border-4 border-black p-4 rounded-2xl font-black text-xl brutalist-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all items-center justify-center gap-3">
+                <Link href="/login" className="inline-flex w-full bg-[#5865F2] text-white p-4 rounded-2xl font-black text-xl hover:bg-[#4752C4] transition-all items-center justify-center gap-3">
                   <Icon icon="logos:discord-icon" className="text-2xl" />
                   Login
                 </Link>
               </div>
             ) : (
-              <div className="bg-[#050505] border-4 border-black rounded-[30px] p-8 brutalist-shadow">
+              <div className="bg-[#0a0a0a] border border-white/10 rounded-[30px] p-8 shadow-xl">
                 <h2 className="text-2xl font-black uppercase mb-6 flex items-center gap-3 text-white">
-                  <Icon icon="solar:user-bold-duotone" className="text-[#B9FF66] bg-white/5 rounded-full p-1" />
+                  <Icon icon="solar:user-bold-duotone" className="text-[#BAFF66] bg-white/5 rounded-full p-1" />
                   Account
                 </h2>
                 <div className="space-y-4">
@@ -101,7 +103,7 @@ export default function CheckoutPage() {
                       value={user.email || ""}
                       readOnly
                       disabled
-                      className="w-full bg-white/5 border-2 border-white/10 text-white/50 px-4 py-3 rounded-xl font-bold opacity-50 cursor-not-allowed focus:outline-none"
+                      className="w-full bg-white/5 border border-white/10 text-white/50 px-4 py-3 rounded-xl font-bold opacity-50 cursor-not-allowed focus:outline-none"
                     />
                     <p className="text-[10px] font-bold text-zinc-500 mt-2">Assets will be tied to your account.</p>
                   </div>
@@ -112,11 +114,11 @@ export default function CheckoutPage() {
             <button 
               onClick={handlePay}
               disabled={isProcessing || !user}
-              className="w-full bg-[#B9FF66] text-black border-4 border-black py-6 rounded-2xl font-black text-2xl uppercase brutalist-shadow hover:translate-x-1 hover:translate-y-1 hover:shadow-none disabled:opacity-50 disabled:translate-x-0 disabled:translate-y-0 disabled:shadow-none transition-all flex items-center justify-center gap-3"
+              className="w-full bg-[#BAFF66] text-black py-6 rounded-2xl font-black text-2xl uppercase hover:bg-white transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 shadow-[0_4px_25px_rgba(186,255,102,0.25)]"
             >
               {isProcessing ? (
                 <>
-                  <Icon icon="solar:refresh-linear" className="animate-spin" />
+                  <Icon icon="solar:refresh-linear" className="animate-spin text-black" />
                   Redirecting to Stripe...
                 </>
               ) : !user ? (
@@ -135,9 +137,9 @@ export default function CheckoutPage() {
 
           {/* Order Summary */}
           <div className="space-y-6">
-            <div className="bg-[#050505] text-white border-4 border-black rounded-[30px] p-8 brutalist-shadow">
-              <h2 className="text-xl font-black uppercase mb-6 text-[#B9FF66]">Order Summary</h2>
-              <div className="space-y-4 mb-8 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+            <div className="bg-[#0a0a0a] border border-white/10 rounded-[30px] p-8 shadow-xl">
+              <h2 className="text-xl font-black uppercase mb-6 text-[#BAFF66]">Order Summary</h2>
+              <div className="space-y-4 mb-8 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar text-white">
                 {cart.map((item) => (
                   <div key={item.product.id} className="flex justify-between items-center text-sm">
                     <div className="flex flex-col">
@@ -145,20 +147,20 @@ export default function CheckoutPage() {
                       <span className="text-[10px] opacity-60 uppercase text-zinc-400">{item.licenseTier} License</span>
                     </div>
                     <span className="font-black text-white">
-                      {formatPrice(item.product.price * (item.licenseTier === "personal" ? 1 : item.licenseTier === "commercial" ? 2 : 5))}
+                      {formatPrice(calculateLicensePrice(item.product.price, item.licenseTier) * item.quantity)}
                     </span>
                   </div>
                 ))}
               </div>
               <div className="h-px bg-white/10 w-full mb-6" />
-              <div className="flex justify-between text-2xl font-black">
+              <div className="flex justify-between text-2xl font-black text-white">
                 <span>Total</span>
-                <span className="text-[#B9FF66]">{formatPrice(getCartTotal())}</span>
+                <span className="text-[#BAFF66]">{formatPrice(getCartTotal())}</span>
               </div>
             </div>
 
-            <div className="bg-[#050505] text-zinc-300 border-4 border-black rounded-[20px] p-6 italic font-bold text-center brutalist-shadow">
-              "No shipping. No waiting. <br/> Just pure digital chaos."
+            <div className="bg-[#0a0a0a] text-zinc-300 border border-white/10 rounded-[20px] p-6 italic font-bold text-center">
+              &quot;No shipping. No waiting. <br/> Just pure digital chaos.&quot;
             </div>
           </div>
         </div>

@@ -9,9 +9,9 @@ export default function WishlistPage() {
   const { wishlist, addToCart, clearWishlist } = useCart();
 
   return (
-    <div className="bg-[#0a0a0a] min-h-screen pb-20 pt-24">
+    <div className="bg-[#050505] min-h-screen pb-20 pt-24">
       {/* Header */}
-      <section className="bg-[#0a0a0a] border-b border-white/10 py-20 relative overflow-hidden">
+      <section className="bg-transparent border-b border-white/10 py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern pointer-events-none" />
         <div
           className="absolute top-0 left-0 w-[500px] h-[500px] pointer-events-none"
@@ -34,13 +34,13 @@ export default function WishlistPage() {
 
       <div className="max-w-7xl mx-auto px-6 py-16">
         {wishlist.length === 0 ? (
-          <div className="text-center py-24 bg-[#0a0a0a] border border-white/10 rounded-[40px] shadow-sm">
-            <Icon icon="solar:ghost-bold-duotone" className="text-8xl text-zinc-200 mx-auto mb-8" />
+          <div className="text-center py-24 bg-[#0a0a0a] border border-white/10 rounded-[40px] shadow-xl">
+            <Icon icon="solar:ghost-bold-duotone" className="text-8xl text-zinc-600 mx-auto mb-8" />
             <h2 className="text-3xl font-black uppercase mb-4 text-white">Empty Echoes</h2>
             <p className="text-zinc-500 mb-8 font-medium">Nothing to see here... yet.</p>
             <Link
               href="/products"
-              className="inline-flex items-center gap-3 bg-[#0a0a0a]/5 text-white px-8 py-4 rounded-2xl font-black text-lg uppercase hover:bg-[#BAFF66] hover:text-white transition-all shadow-sm"
+              className="inline-flex items-center gap-3 bg-[#BAFF66] text-black px-8 py-4 rounded-2xl font-black text-lg uppercase hover:bg-white hover:text-black transition-all shadow-sm"
             >
               Browse Products
             </Link>
@@ -57,13 +57,13 @@ export default function WishlistPage() {
                   onClick={() => {
                     wishlist.forEach((p) => addToCart(p, "personal"));
                   }}
-                  className="bg-[#BAFF66] text-black px-6 py-3 rounded-xl font-black text-sm uppercase hover:bg-[#0a0a0a]/5 hover:text-[#BAFF66] transition-all flex items-center gap-2"
+                  className="bg-[#BAFF66] text-black px-6 py-3 rounded-xl font-black text-sm uppercase hover:bg-white hover:text-black transition-all flex items-center gap-2"
                 >
                   <Icon icon="solar:bag-plus-bold" /> Add All to Cart
                 </button>
                 <button
                   onClick={() => clearWishlist()}
-                  className="bg-[#0a0a0a]/5 text-zinc-500 px-6 py-3 rounded-xl font-black text-sm uppercase hover:bg-red-50 hover:text-red-500 transition-colors flex items-center gap-2"
+                  className="bg-white/5 border border-white/10 text-zinc-400 px-6 py-3 rounded-xl font-black text-sm uppercase hover:bg-red-500/10 hover:text-red-400 hover:border-red-500/20 transition-colors flex items-center gap-2"
                 >
                   <Icon icon="solar:trash-bin-trash-bold" /> Clear All
                 </button>

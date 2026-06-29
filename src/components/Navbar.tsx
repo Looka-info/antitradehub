@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 import { useCart, CurrencyCode, EXCHANGE_RATES } from "../lib/store";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, KeyboardEvent } from "react";
+import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
 import { Category } from "@/types";
 
@@ -30,12 +31,41 @@ export default function Navbar({ initialCategories }: NavbarProps) {
   const { user, isAdmin, login, logout } = useAuth();
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
   const categoriesRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const itemCount = getItemCount();
+  const [shouldPulse, setShouldPulse] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 20);
+    if (itemCount > 0) {
+      setShouldPulse(true);
+      const timer = setTimeout(() => setShouldPulse(false), 600);
+      return () => clearTimeout(timer);
+    }
+  }, [itemCount]);
+
+  const handleSearch = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && e.currentTarget.value.trim()) {
+      router.push(`/shop?q=${encodeURIComponent(e.currentTarget.value.trim())}`);
+      setIsMobileMenuOpen(false);
+    }
+  };
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalScroll > 0) {
+        setScrollProgress((window.scrollY / totalScroll) * 100);
+      } else {
+        setScrollProgress(0);
+      }
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -62,8 +92,8 @@ export default function Navbar({ initialCategories }: NavbarProps) {
       <nav
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
           isScrolled
-            ? "bg-[#0a0a0a]/90 backdrop-blur-xl border-b border-black/8 shadow-sm"
-            : "bg-[#0a0a0a] border-b border-transparent"
+            ? "bg-[#050505]/95 backdrop-blur-xl border-b border-white/8 shadow-xl"
+            : "bg-[#050505]/30 border-b border-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 h-18 flex items-center justify-between gap-8" style={{ height: 72 }}>
@@ -96,12 +126,12 @@ export default function Navbar({ initialCategories }: NavbarProps) {
               </button>
 
               {isCategoriesOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-52 bg-[#0a0a0a] border border-black/10 rounded-2xl shadow-xl z-50 py-2 overflow-hidden animate-fadeIn">
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-52 bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-xl z-50 py-2 overflow-hidden animate-fadeIn">
                   {initialCategories && initialCategories.map((cat) => (
                     <Link
                       key={cat.id}
                       href={`/products?category=${cat.slug}`}
-                      className="flex items-center gap-3 px-5 py-2.5 hover:bg-[#BAFF66] hover:text-white transition-colors font-bold text-sm text-zinc-300"
+                      className="flex items-center gap-3 px-5 py-2.5 hover:bg-[#BAFF66] hover:text-black transition-colors font-bold text-sm text-zinc-300"
                       onClick={() => setIsCategoriesOpen(false)}
                     >
                       <Icon icon={getCategoryIcon(cat.slug)} className="text-xl text-[#8ecc33]" />
@@ -132,20 +162,21 @@ export default function Navbar({ initialCategories }: NavbarProps) {
             <input
               type="text"
               placeholder="Search products..."
-              className="w-full bg-[#0a0a0a]/5 border border-white/10 px-4 py-2.5 rounded-xl font-medium text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-[#BAFF66] focus:bg-[#0a0a0a] focus:shadow-[0_0_0_3px_rgba(186,255,102,0.25)] transition-all"
+              onKeyDown={handleSearch}
+              className="w-full bg-white/5 border border-white/10 px-4 py-2.5 rounded-xl font-medium text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:border-[#BAFF66] focus:bg-[#0a0a0a] focus:shadow-[0_0_0_3px_rgba(186,255,102,0.25)] transition-all"
             />
             <Icon icon="solar:magnifer-linear" className="absolute right-4 top-1/2 -translate-y-1/2 text-lg text-zinc-400" />
           </div>
 
           {/* Action Buttons */}
           <div className="flex items-center gap-2">
-            <Link href="/wishlist" className="p-2 hidden sm:flex items-center justify-center rounded-xl hover:bg-[#0a0a0a]/5 transition-colors text-zinc-300">
+            <Link href="/wishlist" className="p-2 hidden sm:flex items-center justify-center rounded-xl hover:bg-white/5 transition-colors text-zinc-300">
               <Icon icon="solar:heart-bold" className="text-2xl hover:text-red-500 transition-colors" />
             </Link>
 
             {/* Currency Selector */}
             <div className="hidden lg:flex items-center gap-1 group relative">
-              <button className="flex items-center gap-1 text-sm font-bold text-zinc-400 hover:text-white transition-colors px-2 py-1 rounded-md hover:bg-[#0a0a0a]/5">
+              <button className="flex items-center gap-1 text-sm font-bold text-zinc-400 hover:text-white transition-colors px-2 py-1 rounded-md hover:bg-white/5">
                 <span>{currency}</span>
                 <Icon icon="solar:alt-arrow-down-linear" className="text-xs" />
               </button>
@@ -156,7 +187,7 @@ export default function Navbar({ initialCategories }: NavbarProps) {
                       key={code}
                       onClick={() => setCurrency(code as CurrencyCode)}
                       className={`text-left px-3 py-2 rounded-lg text-xs font-bold transition-colors ${
-                        currency === code ? "bg-[#BAFF66] text-black" : "text-zinc-400 hover:bg-[#0a0a0a]/5 hover:text-white"
+                        currency === code ? "bg-[#BAFF66] text-black" : "text-zinc-400 hover:bg-white/5 hover:text-white"
                       }`}
                     >
                       {code}
@@ -166,11 +197,13 @@ export default function Navbar({ initialCategories }: NavbarProps) {
               </div>
             </div>
 
-            <Link href="/cart" className="relative p-2 rounded-xl hover:bg-[#0a0a0a]/5 transition-colors text-zinc-300">
-              <Icon icon="solar:bag-4-linear" className="text-2xl" />
-              {getItemCount() > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 bg-[#BAFF66] text-black text-[10px] font-black w-5 h-5 flex items-center justify-center rounded-full border-2 border-white">
-                  {getItemCount()}
+            <Link href="/cart" className="relative p-2 rounded-xl hover:bg-white/5 transition-colors text-zinc-300">
+              <Icon icon="solar:bag-4-linear" className="text-2xl animate-none" />
+              {itemCount > 0 && (
+                <span className={`absolute -top-0.5 -right-0.5 bg-[#BAFF66] text-black text-[10px] font-black w-5 h-5 flex items-center justify-center rounded-full border-2 border-white transition-transform duration-300 ${
+                  shouldPulse ? "scale-125 animate-pulse" : "scale-100"
+                }`}>
+                  {itemCount}
                 </span>
               )}
             </Link>
@@ -186,7 +219,7 @@ export default function Navbar({ initialCategories }: NavbarProps) {
               </div>
             ) : (
               <div className="flex items-center gap-2">
-                <Link href="/login" className="hidden sm:flex bg-[#0a0a0a]/5 text-white px-5 py-2.5 rounded-xl font-black text-sm hover:bg-[#BAFF66] hover:text-white transition-all duration-300 items-center gap-2 border border-white/10">
+                <Link href="/login" className="hidden sm:flex bg-white/5 text-white px-5 py-2.5 rounded-xl font-black text-sm hover:bg-[#BAFF66] hover:text-white transition-all duration-300 items-center gap-2 border border-white/10">
                   <Icon icon="solar:login-2-bold" className="text-lg" />
                   Login
                 </Link>
@@ -197,7 +230,7 @@ export default function Navbar({ initialCategories }: NavbarProps) {
 
             {/* Mobile Toggle */}
             <button
-              className="lg:hidden p-2 rounded-xl bg-[#0a0a0a]/5 text-zinc-300 hover:bg-[#0a0a0a]/10 transition-colors"
+              className="lg:hidden p-2 rounded-xl bg-white/5 text-zinc-300 hover:bg-white/10 transition-colors"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
             >
@@ -205,16 +238,23 @@ export default function Navbar({ initialCategories }: NavbarProps) {
             </button>
           </div>
         </div>
+
+        {/* Scroll Progress Bar Indicator */}
+        <div
+          className="absolute bottom-0 left-0 h-[2px] bg-[#BAFF66] transition-all duration-75 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+        />
       </nav>
+
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-[100] lg:hidden">
-          <div className="absolute inset-0 bg-[#0a0a0a]/5/30 backdrop-blur-sm" onClick={() => setIsMobileMenuOpen(false)} />
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setIsMobileMenuOpen(false)} />
           <div className="absolute right-0 top-0 bottom-0 w-80 max-w-[85vw] bg-[#0a0a0a] border-l border-white/10 flex flex-col animate-fadeIn shadow-2xl">
             <div className="flex items-center justify-between p-6 border-b border-white/10">
-              <span className="text-xl font-black uppercase tracking-tighter">Menu</span>
-              <button onClick={() => setIsMobileMenuOpen(false)} className="p-2 bg-[#0a0a0a]/5 rounded-xl hover:bg-[#0a0a0a]/10 transition-colors">
+              <span className="text-xl font-black uppercase tracking-tighter text-white">Menu</span>
+              <button onClick={() => setIsMobileMenuOpen(false)} className="p-2 bg-white/5 rounded-xl hover:bg-white/10 transition-colors text-white">
                 <Icon icon="solar:close-circle-linear" className="text-2xl" />
               </button>
             </div>
@@ -224,7 +264,8 @@ export default function Navbar({ initialCategories }: NavbarProps) {
                 <input
                   type="text"
                   placeholder="Search..."
-                  className="w-full bg-[#0a0a0a]/5 border border-white/10 px-4 py-3 rounded-xl font-medium text-sm focus:outline-none focus:border-[#BAFF66]"
+                  onKeyDown={handleSearch}
+                  className="w-full bg-white/5 border border-white/10 px-4 py-3 rounded-xl font-medium text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#BAFF66]"
                 />
                 <Icon icon="solar:magnifer-linear" className="absolute right-4 top-1/2 -translate-y-1/2 text-lg text-zinc-400" />
               </div>
@@ -242,7 +283,7 @@ export default function Navbar({ initialCategories }: NavbarProps) {
                   className={`flex items-center gap-4 p-3.5 rounded-xl font-bold text-sm transition-all ${
                     item.live
                       ? "text-[#BAFF66] bg-[#BAFF66]/10 hover:bg-[#BAFF66]/20"
-                      : "text-zinc-300 hover:bg-[#0a0a0a]/5 hover:text-white"
+                      : "text-zinc-300 hover:bg-white/5 hover:text-white"
                   }`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
@@ -269,7 +310,7 @@ export default function Navbar({ initialCategories }: NavbarProps) {
                 <Link
                   key={cat.id}
                   href={`/products?category=${cat.slug}`}
-                  className="flex items-center gap-4 p-3.5 rounded-xl font-bold text-sm text-zinc-400 hover:bg-[#0a0a0a]/5 hover:text-white transition-colors"
+                  className="flex items-center gap-4 p-3.5 rounded-xl font-bold text-sm text-zinc-400 hover:bg-white/5 hover:text-white transition-colors"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   <Icon icon={getCategoryIcon(cat.slug)} className="text-xl text-[#8ecc33]" />
@@ -296,7 +337,7 @@ export default function Navbar({ initialCategories }: NavbarProps) {
                 <div className="flex flex-col gap-2">
                   <Link
                     href="/login"
-                    className="flex items-center justify-center gap-3 w-full bg-[#0a0a0a]/5 text-white py-4 rounded-2xl font-black text-base uppercase hover:bg-[#BAFF66] hover:text-white transition-all border border-white/10"
+                    className="flex items-center justify-center gap-3 w-full bg-white/5 text-white py-4 rounded-2xl font-black text-base uppercase hover:bg-[#BAFF66] hover:text-white transition-all border border-white/10"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     <Icon icon="solar:login-2-bold" className="text-xl" />

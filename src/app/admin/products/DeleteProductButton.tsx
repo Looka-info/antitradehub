@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Icon } from "@iconify/react";
-import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 
 interface DeleteProductButtonProps {
@@ -12,7 +11,6 @@ interface DeleteProductButtonProps {
 
 export default function DeleteProductButton({ productId, productName }: DeleteProductButtonProps) {
   const router = useRouter();
-  const supabase = createClient();
   const [deleting, setDeleting] = useState(false);
 
   const handleDelete = async () => {
@@ -23,13 +21,13 @@ export default function DeleteProductButton({ productId, productName }: DeletePr
 
     setDeleting(true);
 
-    const { error } = await supabase
-      .from("products")
-      .delete()
-      .eq("id", productId);
+    const response = await fetch(`/api/admin/products/${productId}`, {
+      method: "DELETE",
+    });
+    const result = await response.json();
 
-    if (error) {
-      alert(`Error deleting product: ${error.message}`);
+    if (!response.ok) {
+      alert(`Error deleting product: ${result.error || "Unknown error"}`);
       setDeleting(false);
     } else {
       router.refresh();

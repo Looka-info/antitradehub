@@ -1,10 +1,10 @@
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { Icon } from "@iconify/react";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminCustomersPage() {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const { data: customers } = await supabase
     .from("tokens")

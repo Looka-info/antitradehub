@@ -2,29 +2,27 @@
 
 import { useState } from "react";
 import { Icon } from "@iconify/react";
-import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 
 export default function DeleteCategoryButton({ categoryId, categoryName }: { categoryId: number; categoryName: string }) {
   const [confirming, setConfirming] = useState(false);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
-  const supabase = createClient();
 
   const handleDelete = async () => {
     if (!confirming) { setConfirming(true); return; }
     setLoading(true);
-    
-    // Dissociate products referencing this category first to prevent foreign key errors
-    await supabase.from("products").update({ category_id: null }).eq("category_id", categoryId);
-    
-    const { error } = await supabase.from("categories").delete().eq("id", categoryId);
-    if (error) {
-      alert(`Error: ${error.message}`);
+
+    const response = await fetch(`/api/admin/categories/${categoryId}`, {
+      method: "DELETE",
+    });
+    const result = await response.json();
+
+    if (!response.ok) {
+      alert(`Error: ${result.error || "Unknown error"}`);
     } else {
       router.refresh();
     }
-    setLoading(true); // set loading to true first to avoid state change after unmount, or just finish
     setLoading(false);
     setConfirming(false);
   };

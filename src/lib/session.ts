@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+﻿import { cookies } from "next/headers";
 
 const SECRET = process.env.SESSION_SECRET || "anti-tradehub-super-secret-session-key-must-be-long-and-secure";
 

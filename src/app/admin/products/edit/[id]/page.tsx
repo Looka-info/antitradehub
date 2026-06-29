@@ -1,6 +1,6 @@
 import { getCategories } from "@/lib/data";
 import ProductForm from "../../new/ProductForm";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { redirect } from "next/navigation";
 
 interface EditProductPageProps {
@@ -11,7 +11,7 @@ interface EditProductPageProps {
 
 export default async function EditProductPage({ params }: EditProductPageProps) {
   const { id } = await params;
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data: p, error } = await supabase
     .from("products")
     .select(`

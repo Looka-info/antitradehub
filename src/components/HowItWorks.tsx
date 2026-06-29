@@ -48,7 +48,7 @@ export default function HowItWorks() {
   }, []);
 
   return (
-    <section id="how-it-works" ref={sectionRef} className="py-28 bg-[#050505] relative overflow-hidden">
+    <section id="how-it-works" ref={sectionRef} className="py-28 bg-transparent relative overflow-hidden">
       {/* Decorative lime blob */}
       <div
         className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full pointer-events-none"
@@ -69,9 +69,11 @@ export default function HowItWorks() {
         </div>
 
         <div className="relative">
-          {/* Connecting line */}
+          {/* Connecting line with sliding progress dot */}
           <div className="hidden md:block absolute top-[52px] left-[calc(16.66%+28px)] right-[calc(16.66%+28px)] h-0.5 bg-white/10 z-0">
-            <div className="step-line h-full bg-[#BAFF66]" />
+            <div className="step-line h-full bg-[#BAFF66] relative">
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-[#BAFF66] rounded-full shadow-[0_0_12px_#BAFF66] z-10" />
+            </div>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 md:gap-10 relative z-10">
@@ -85,9 +87,14 @@ export default function HowItWorks() {
                   {step.step}
                 </div>
 
-                <div className="w-20 h-20 bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-[#BAFF66] transition-all duration-300">
-                  <Icon icon={step.icon} className="text-4xl text-zinc-400 group-hover:text-black transition-colors" />
+                {/* Animated Ring & Glowing Icon */}
+                <div className="w-20 h-20 relative flex items-center justify-center mx-auto mb-6">
+                  <div className="absolute inset-0 rounded-2xl border border-white/5 group-hover:border-[#BAFF66]/30 group-hover:scale-110 group-hover:rotate-45 transition-all duration-500" />
+                  <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center relative z-10 border border-white/10 group-hover:bg-[#BAFF66] group-hover:border-[#BAFF66] group-hover:shadow-[0_0_20px_rgba(186,255,102,0.3)] transition-all duration-300">
+                    <Icon icon={step.icon} className="text-3xl text-zinc-400 group-hover:text-black transition-colors" />
+                  </div>
                 </div>
+
                 <h3 className="text-xl font-black uppercase mb-3 tracking-tight text-white">{step.title}</h3>
                 <p className="text-zinc-500 font-medium text-sm leading-relaxed">{step.desc}</p>
               </div>

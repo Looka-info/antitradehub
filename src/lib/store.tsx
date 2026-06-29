@@ -1,8 +1,9 @@
-"use client";
+﻿"use client";
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { DigitalProduct, CartItem, LicenseTier } from "../types";
 import { toast } from "sonner";
+import { calculateLicensePrice } from "./pricing";
 
 export type CurrencyCode = "USD" | "EUR" | "GBP" | "PKR" | "INR";
 
@@ -136,11 +137,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const getCartTotal = () => {
     return cart.reduce((total, item) => {
-      // In a real app, license tier would change the price
-      let multiplier = 1;
-      if (item.licenseTier === "commercial") multiplier = 2;
-      if (item.licenseTier === "extended") multiplier = 5;
-      return total + item.product.price * multiplier;
+      return total + calculateLicensePrice(item.product.price, item.licenseTier) * item.quantity;
     }, 0);
   };
 

@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/lib/store";
 import { AuthProvider } from "@/lib/auth";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import ShawlTrail from "@/components/ShawlTrail";
 import SmoothScroll from "@/components/SmoothScroll";
 import { Toaster } from "sonner";
 import { getCategories } from "@/lib/data";
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://antitradehub.shop'),
@@ -76,7 +69,8 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} h-full`}
+      className="h-full"
+      data-scroll-behavior="smooth"
     >
       <body className="min-h-full flex flex-col bg-[#0a0a0a] text-white selection:bg-[#BAFF66] selection:text-black antialiased">
           <CartProvider>
@@ -90,7 +84,6 @@ export default async function RootLayout({
                 </div>
                 <div className="relative z-10">
                   <Toaster position="bottom-right" toastOptions={{ className: "border border-white/10 bg-[#0a0a0a] text-white font-medium shadow-lg rounded-2xl p-4" }} />
-                  <ShawlTrail />
                   <Navbar initialCategories={categories} />
                   <main className="flex-grow">
                     {children}
@@ -105,4 +98,4 @@ export default async function RootLayout({
   );
 }
 
-
+

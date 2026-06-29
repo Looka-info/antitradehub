@@ -1,11 +1,11 @@
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { Icon } from "@iconify/react";
 import OrderStatusBadge from "./OrderStatusBadge";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminOrdersPage() {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const [
     { data: orders },
@@ -14,7 +14,7 @@ export default async function AdminOrdersPage() {
   ] = await Promise.all([
     supabase
       .from("orders")
-      .select("*, order_items(quantity, price_at_purchase, products(name, thumbnail_url))")
+      .select("*, order_items(quantity, price_paid, products(name, thumbnail_url))")
       .order("created_at", { ascending: false }),
     supabase.from("orders").select("*", { count: "exact", head: true }),
     supabase.from("orders").select("total_amount, status"),

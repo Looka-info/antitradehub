@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef } from "react";
 import { Icon } from "@iconify/react";
@@ -101,7 +101,7 @@ export default function Features() {
             <div className="inline-block premium-glass text-[#BAFF66] px-4 py-1 rounded-full font-black text-xs uppercase tracking-widest neon-glow">
               Core Benefits
             </div>
-            <h2 className="text-5xl md:text-6xl font-black tracking-tighter uppercase leading-none text-white">
+            <h2 className="text-5xl md:text-6xl font-black tracking-tighter uppercase leading-none text-[#0a0a0a]">
               Built for the <br/> <span className="text-gradient-accent">Creative Chaos</span>
             </h2>
           </div>
@@ -153,7 +153,7 @@ export default function Features() {
 
               {/* Text Content */}
               <div className="space-y-4 relative z-10">
-                <h3 className="text-2xl font-black uppercase tracking-tighter group-hover:text-[#BAFF66] transition-colors text-white">
+                <h3 className="text-2xl font-black uppercase tracking-tighter group-hover:text-[#BAFF66] transition-colors text-[#0a0a0a]">
                   {feature.title}
                 </h3>
                 <p className="text-zinc-300 font-medium leading-relaxed">

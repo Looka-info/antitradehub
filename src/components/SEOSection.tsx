@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Icon } from "@iconify/react";
 import { useEffect, useRef } from "react";
@@ -35,12 +35,12 @@ export default function SEOSection() {
       <div className="grid lg:grid-cols-2 gap-16 items-center fade-up-element translate-y-[40px] opacity-0">
         <div className="order-2 lg:order-1 relative h-[400px] flex items-center justify-center">
           <div className="absolute inset-0 bg-[#BAFF66]/5 rounded-[40px] blur-3xl" />
-          <div className="premium-glass absolute inset-0 border border-white/10 rounded-[30px] p-8 flex flex-col justify-between z-10 neon-glow">
-            <div className="w-full h-1/2 premium-glass bg-[#0a0a0a]/5/40 border border-white/10 rounded-xl p-4 flex gap-4">
-              <div className="w-12 h-12 bg-[#0a0a0a]/5 rounded-full border border-white/10 shrink-0"></div>
+          <div className="premium-glass absolute inset-0 border border-black/10 rounded-[30px] p-8 flex flex-col justify-between z-10 neon-glow">
+            <div className="w-full h-1/2 premium-glass bg-black/5/40 border border-black/10 rounded-xl p-4 flex gap-4">
+              <div className="w-12 h-12 bg-black/5 rounded-full border border-black/10 shrink-0"></div>
               <div className="flex-1 space-y-3">
-                <div className="w-3/4 h-3 bg-[#0a0a0a]/10 rounded-full"></div>
-                <div className="w-1/2 h-3 bg-[#0a0a0a]/10 rounded-full"></div>
+                <div className="w-3/4 h-3 bg-black/5 rounded-full"></div>
+                <div className="w-1/2 h-3 bg-black/5 rounded-full"></div>
               </div>
             </div>
             <div className="w-full h-[40%] premium-glass bg-[#BAFF66]/10 border border-[#BAFF66]/30 rounded-xl p-6 flex items-center justify-between">

@@ -20,7 +20,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 py-20 relative overflow-hidden bg-[#0a0a0a] pt-24">
+    <div className="min-h-screen flex items-center justify-center px-6 py-20 relative overflow-hidden bg-[#050505] pt-24">
       {/* Grid pattern */}
       <div className="absolute inset-0 bg-grid-pattern pointer-events-none" />
 
@@ -40,7 +40,7 @@ export default function LoginPage() {
       </Link>
 
       {/* Card */}
-      <div className="max-w-md w-full bg-[#0a0a0a] border border-white/10 rounded-[40px] p-12 relative z-10 shadow-sm">
+      <div className="max-w-md w-full bg-[#0a0a0a] border border-white/10 rounded-[40px] p-12 relative z-10 shadow-xl">
         {/* Logo icon */}
         <div className="w-20 h-20 bg-[#BAFF66] rounded-3xl flex items-center justify-center mx-auto mb-8 -rotate-6 overflow-hidden shadow-sm">
           <img src="/logo.png" alt="Anti Tradehub" className="w-full h-full object-cover" />
@@ -48,7 +48,7 @@ export default function LoginPage() {
 
         <div className="text-center">
           <div className="section-badge mb-5 inline-flex mx-auto">
-            <div className="w-1.5 h-1.5 bg-[#0a0a0a]/5 rounded-full animate-ping mr-1" />
+            <div className="w-1.5 h-1.5 bg-black/5 rounded-full animate-ping mr-1" />
             Identity Verification
           </div>
 
@@ -88,7 +88,7 @@ export default function LoginPage() {
                 { icon: "solar:refresh-circle-bold", label: "Sync" },
               ].map((b) => (
                 <div key={b.label} className="flex flex-col items-center gap-1.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#0a0a0a]/5 border border-white/10 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
                     <Icon icon={b.icon} className="text-[#BAFF66] text-lg" />
                   </div>
                   <span className="text-[8px] font-black text-zinc-400 uppercase">{b.label}</span>

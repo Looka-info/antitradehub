@@ -1,5 +1,5 @@
-import { getSession } from "@/lib/session";
-import { createClient } from "@/lib/supabase/server";
+﻿import { getSession } from "@/lib/session";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { redirect } from "next/navigation";
 import DownloadsClient from "@/components/DownloadsClient";
 
@@ -10,13 +10,13 @@ export default async function DownloadsPage() {
     redirect("/login");
   }
 
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   // Fetch orders matching this user's authenticated email
   const { data: userOrders } = await supabase
     .from("orders")
     .select("id")
-    .eq("customer_email", session.email);
+    .or(`customer_email.eq.${session.email},user_id.eq.${session.id}`);
 
   const orderIds = userOrders?.map((o) => o.id) || [];
 
@@ -40,4 +40,3 @@ export default async function DownloadsPage() {
 
   return <DownloadsClient initialProducts={purchasedProducts} />;
 }
-

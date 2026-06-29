@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Icon } from "@iconify/react";
-import { createClient } from "@/lib/supabase/client";
 
 const STATUSES = ["pending", "paid", "shipped", "delivered", "refunded", "cancelled"];
 
@@ -28,13 +27,18 @@ export default function OrderStatusBadge({ orderId, currentStatus }: { orderId: 
   const [status, setStatus] = useState(currentStatus || "pending");
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const supabase = createClient();
 
   const updateStatus = async (newStatus: string) => {
     if (newStatus === status) { setOpen(false); return; }
     setLoading(true);
-    await supabase.from("orders").update({ status: newStatus }).eq("id", orderId);
-    setStatus(newStatus);
+    const response = await fetch(`/api/admin/orders/${orderId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: newStatus }),
+    });
+    if (response.ok) {
+      setStatus(newStatus);
+    }
     setLoading(false);
     setOpen(false);
   };

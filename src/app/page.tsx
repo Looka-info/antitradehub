@@ -1,4 +1,4 @@
-import HeroConfigurator from "../components/HeroConfigurator";
+﻿import HeroConfigurator from "../components/HeroConfigurator";
 import BrowseCategoriesWithTrending from "../components/BrowseCategoriesWithTrending";
 import HowItWorks from "../components/HowItWorks";
 import WallOfLove from "../components/WallOfLove";
@@ -6,7 +6,7 @@ import InteractiveDashboard from "../components/InteractiveDashboard";
 import NewsletterCTA from "../components/NewsletterCTA";
 import Marquee from "../components/Marquee";
 import { getProducts, getTopSellers, getLicenseStats, getRecentOrders, getTestimonials, getCategories } from "../lib/data";
-import { createClient } from "../lib/supabase/server";
+import { createAdminClient } from "../lib/supabase/admin";
 
 export default function Home() {
   return (
@@ -48,16 +48,24 @@ async function ServerBrowseCategories() {
 }
 
 async function ServerInteractiveDashboard() {
-  const supabase = await createClient();
+  let totalSales = 0;
+  let liveCreators = 0;
+  let trendingName = "No sales yet";
 
-  const { data: salesData } = await supabase.from("orders").select("total_amount");
-  const totalSales = salesData?.reduce((acc, curr) => acc + (curr.total_amount ? Number(curr.total_amount) : 0), 0) || 8247;
+  try {
+    const supabase = createAdminClient();
 
-  const { count: creatorsCount } = await supabase.from("profiles").select("*", { count: "exact", head: true });
-  const liveCreators = creatorsCount || 348;
+    const { data: salesData } = await supabase.from("orders").select("total_amount");
+    totalSales = salesData?.reduce((acc, curr) => acc + (curr.total_amount ? Number(curr.total_amount) : 0), 0) || 0;
 
-  const { data: trendingData } = await supabase.from("products").select("name").eq("trending", true).limit(1).maybeSingle();
-  const trendingName = trendingData?.name || "Midjourney Pro";
+    const { count: creatorsCount } = await supabase.from("profiles").select("*", { count: "exact", head: true });
+    liveCreators = creatorsCount || 0;
+
+    const { data: trendingData } = await supabase.from("products").select("name").eq("trending", true).limit(1).maybeSingle();
+    trendingName = trendingData?.name || trendingName;
+  } catch {
+    // Build and local preview can run without Supabase service credentials.
+  }
 
   const [topSellers, licenseStats, recentOrders] = await Promise.all([
     getTopSellers(),

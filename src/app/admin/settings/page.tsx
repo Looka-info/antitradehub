@@ -1,10 +1,10 @@
 import { Icon } from "@iconify/react";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminSettingsPage() {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const [
     { count: productCount },
@@ -119,7 +119,7 @@ export default async function AdminSettingsPage() {
           <div className="flex items-start gap-3">
             <Icon icon="solar:danger-bold" className="text-amber-400 text-base shrink-0 mt-0.5" />
             <p className="text-[10px] font-bold text-amber-400/80">
-              Make sure your Discord app's OAuth2 redirect URL is set to exactly <code className="font-black">https://antitradehub.shop/auth/callback</code> in the Discord Developer Portal.
+              Make sure your Discord app&apos;s OAuth2 redirect URL is set to exactly <code className="font-black">https://antitradehub.shop/auth/callback</code> in the Discord Developer Portal.
             </p>
           </div>
         </div>

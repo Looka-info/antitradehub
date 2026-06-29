@@ -2,9 +2,7 @@
 
 import { Icon } from "@iconify/react";
 import { useState } from "react";
-import Link from "next/link";
 import { toast } from "sonner";
-import { createClient } from "@/lib/supabase/client";
 
 export default function SupportPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -20,21 +18,19 @@ export default function SupportPage() {
     setIsSubmitting(true);
 
     try {
-      const supabase = createClient();
-      // Simulate network delay
-      await new Promise((r) => setTimeout(r, 1200));
-
-      const { error } = await supabase.from("support_tickets").insert([
-        {
+      const response = await fetch("/api/support/tickets", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           subject: formData.subject,
           order_id: formData.orderId,
           issue: formData.issue,
-          status: "open",
-        },
-      ]);
+        }),
+      });
+      const result = await response.json();
 
-      if (error) {
-        console.warn("DB offline or table missing. Continuing for demo.", error);
+      if (!response.ok) {
+        throw new Error(result.error || "Failed to send ticket.");
       }
 
       toast.success("Support ticket dispatched!");
@@ -48,9 +44,9 @@ export default function SupportPage() {
   };
 
   return (
-    <div className="bg-[#0a0a0a] min-h-screen pb-20 pt-24">
+    <div className="bg-[#050505] min-h-screen pb-20 pt-24">
       {/* Header */}
-      <section className="py-20 bg-[#0a0a0a] border-b border-white/10 relative overflow-hidden">
+      <section className="py-20 bg-transparent border-b border-white/10 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern pointer-events-none" />
         <div
           className="absolute top-0 right-0 w-[500px] h-[500px] pointer-events-none"
@@ -83,14 +79,14 @@ export default function SupportPage() {
             </h2>
 
             <div className="section-badge mb-8 mt-3 relative z-10">
-              <div className="w-2 h-2 bg-[#0a0a0a]/5 rounded-full animate-pulse" />
+              <div className="w-2 h-2 bg-black/5 rounded-full animate-pulse" />
               Avg. response: 2 hours
             </div>
 
             {submitted ? (
               <div className="text-center py-12 relative z-10">
                 <div className="w-24 h-24 bg-[#BAFF66] rounded-full flex items-center justify-center mx-auto mb-8">
-                  <Icon icon="solar:check-circle-bold" className="text-5xl text-white" />
+                  <Icon icon="solar:check-circle-bold" className="text-5xl text-black" />
                 </div>
                 <h3 className="text-3xl font-black uppercase mb-4 text-white">Ticket Dispatched!</h3>
                 <p className="text-lg font-medium text-zinc-500 max-w-md mx-auto">
@@ -98,7 +94,7 @@ export default function SupportPage() {
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
-                  className="mt-10 bg-[#0a0a0a]/5 border border-white/10 text-white px-10 py-4 rounded-2xl font-black uppercase hover:bg-[#0a0a0a]/5 hover:text-white transition-all"
+                  className="mt-10 bg-white/10 border border-white/10 text-white px-10 py-4 rounded-2xl font-black uppercase hover:bg-white hover:text-black transition-all"
                 >
                   Send another
                 </button>
@@ -115,7 +111,7 @@ export default function SupportPage() {
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     placeholder="e.g., Download link expired"
-                    className="w-full bg-[#0a0a0a]/5 border border-white/10 px-5 py-4 rounded-2xl font-medium text-white focus:outline-none focus:border-[#BAFF66] focus:bg-[#0a0a0a] transition-all placeholder:text-zinc-400"
+                    className="w-full bg-white/5 border border-white/10 px-5 py-4 rounded-2xl font-medium text-white focus:outline-none focus:border-[#BAFF66] focus:bg-[#0a0a0a] transition-all placeholder:text-zinc-400"
                   />
                 </div>
                 
@@ -128,7 +124,7 @@ export default function SupportPage() {
                     value={formData.orderId}
                     onChange={(e) => setFormData({ ...formData, orderId: e.target.value })}
                     placeholder="e.g., ORD-12345"
-                    className="w-full bg-[#0a0a0a]/5 border border-white/10 px-5 py-4 rounded-2xl font-medium text-white focus:outline-none focus:border-[#BAFF66] focus:bg-[#0a0a0a] transition-all placeholder:text-zinc-400"
+                    className="w-full bg-white/5 border border-white/10 px-5 py-4 rounded-2xl font-medium text-white focus:outline-none focus:border-[#BAFF66] focus:bg-[#0a0a0a] transition-all placeholder:text-zinc-400"
                   />
                 </div>
 
@@ -142,13 +138,13 @@ export default function SupportPage() {
                     value={formData.issue}
                     onChange={(e) => setFormData({ ...formData, issue: e.target.value })}
                     placeholder="Describe the chaos in detail..."
-                    className="w-full bg-[#0a0a0a]/5 border border-white/10 px-5 py-4 rounded-2xl font-medium text-white focus:outline-none focus:border-[#BAFF66] focus:bg-[#0a0a0a] transition-all resize-none placeholder:text-zinc-400"
+                    className="w-full bg-white/5 border border-white/10 px-5 py-4 rounded-2xl font-medium text-white focus:outline-none focus:border-[#BAFF66] focus:bg-[#0a0a0a] transition-all resize-none placeholder:text-zinc-400"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#0a0a0a]/5 text-white py-5 rounded-2xl font-black text-lg uppercase hover:bg-[#BAFF66] hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full bg-[#BAFF66] text-black py-5 rounded-2xl font-black text-lg uppercase hover:bg-white transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {isSubmitting ? (
                     <>
@@ -166,7 +162,7 @@ export default function SupportPage() {
           {/* Right column */}
           <div className="space-y-6">
             {/* Live Chat */}
-            <div className="bg-[#0a0a0a]/5 text-white rounded-[40px] p-8 md:p-12 relative overflow-hidden group">
+            <div className="bg-[#0a0a0a] border border-white/10 text-white rounded-[40px] p-8 md:p-12 relative overflow-hidden group">
               <div
                 className="absolute inset-0 pointer-events-none"
                 style={{ background: "radial-gradient(circle at 80% 0%, rgba(186,255,102,0.12) 0%, transparent 60%)" }}
@@ -182,14 +178,14 @@ export default function SupportPage() {
                 <div className="flex items-center gap-4 mb-8">
                   <div className="flex -space-x-4">
                     {[1, 2, 3].map((i) => (
-                      <div key={i} className="w-12 h-12 rounded-full border-2 border-black bg-zinc-800 overflow-hidden">
+                      <div key={i} className="w-12 h-12 rounded-full border-2 border-zinc-800 bg-[#0a0a0a] overflow-hidden">
                         <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i + 15}`} alt="Agent" className="w-full h-full object-cover" />
                       </div>
                     ))}
                   </div>
                   <span className="font-black uppercase text-xs text-[#BAFF66] tracking-widest">3 Agents Online</span>
                 </div>
-                <button className="bg-[#BAFF66] text-black px-10 py-4 rounded-2xl font-black text-lg uppercase hover:bg-[#0a0a0a] transition-all">
+                <button className="bg-[#BAFF66] text-black px-10 py-4 rounded-2xl font-black text-lg uppercase hover:bg-white hover:text-black transition-all">
                   Start Chatting
                 </button>
               </div>
@@ -207,9 +203,9 @@ export default function SupportPage() {
                   <a
                     key={c.label}
                     href={c.href}
-                    className="flex items-center gap-4 p-4 bg-[#0a0a0a]/5 border border-white/10 rounded-2xl hover:border-[#BAFF66] hover:bg-[#BAFF66]/5 transition-all group"
+                    className="flex items-center gap-4 p-4 bg-white/5 border border-white/10 rounded-2xl hover:border-[#BAFF66] hover:bg-[#BAFF66]/5 transition-all group"
                   >
-                    <div className="w-11 h-11 bg-[#0a0a0a] rounded-xl flex items-center justify-center border border-white/10 group-hover:border-[#BAFF66] transition-colors">
+                    <div className="w-11 h-11 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:border-[#BAFF66] transition-colors">
                       <Icon icon={c.icon} className="text-xl text-zinc-400 group-hover:text-[#BAFF66]" />
                     </div>
                     <div>

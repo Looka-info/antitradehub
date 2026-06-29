@@ -10,6 +10,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     if (typeof window === "undefined") return;
 
     gsap.registerPlugin(ScrollTrigger);
+    gsap.config({ nullTargetWarn: false });
 
     const lenis = new Lenis({
       duration: 1.2,

@@ -9,8 +9,8 @@ const tiers = [
         price: "1x",
         icon: "solar:user-bold",
         features: ["Single user", "Non‑commercial", "Basic support", "Lifetime access"],
-        color: "premium-glass bg-[#0a0a0a]/5 border-white/10",
-        buttonColor: "premium-glass bg-[#0a0a0a]/10 text-white border-white/20 hover:bg-[#0a0a0a] hover:text-white",
+        color: "premium-glass bg-white/5 border-white/10",
+        buttonColor: "premium-glass bg-white/10 text-white border-white/10 hover:bg-[#BAFF66] hover:text-black",
     },
     {
         name: "Commercial",
@@ -18,7 +18,7 @@ const tiers = [
         icon: "solar:briefcase-bold",
         features: ["Up to 10 users", "Client projects", "Priority support", "Commercial use"],
         color: "premium-glass bg-[#BAFF66]/10 border-[#BAFF66]/50",
-        buttonColor: "premium-glass bg-[#BAFF66]/10 text-[#BAFF66] border-[#BAFF66]/50 hover:bg-[#BAFF66] hover:text-white neon-glow",
+        buttonColor: "premium-glass bg-[#BAFF66]/10 text-[#BAFF66] border-[#BAFF66]/50 hover:bg-[#BAFF66] hover:text-black neon-glow",
         popular: true,
     },
     {
@@ -26,8 +26,8 @@ const tiers = [
         price: "5x",
         icon: "solar:crown-bold",
         features: ["Unlimited users", "Unlimited projects", "Resell rights", "24/7 support"],
-        color: "premium-glass bg-zinc-900/40 border-white/10",
-        buttonColor: "premium-glass bg-[#0a0a0a]/10 text-white border-white/20 hover:bg-[#0a0a0a] hover:text-white",
+        color: "premium-glass bg-white/5 border-white/10",
+        buttonColor: "premium-glass bg-white/10 text-white border-white/10 hover:bg-[#BAFF66] hover:text-black",
     },
 ];
 
@@ -90,7 +90,7 @@ export default function LicenseSmackdown() {
                                     <span className="text-4xl font-black text-white">{tier.price}</span>
                                 </div>
                                 <p className="text-sm font-bold text-zinc-500 uppercase tracking-widest text-[10px]">multiplier on base price</p>
-                                <div className="w-full h-px bg-[#0a0a0a]/10 my-4" />
+                                <div className="w-full h-px bg-white/10 my-4" />
                                 <ul className="w-full space-y-3 text-left">
                                     {tier.features.map((feat, i) => (
                                         <li key={i} className="flex items-center gap-2 text-sm font-bold text-zinc-300">

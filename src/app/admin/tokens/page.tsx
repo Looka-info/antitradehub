@@ -1,10 +1,10 @@
 import TokenManagerClient from "@/components/admin/TokenManagerClient";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = 'force-dynamic';
 
 export default async function TokenManagerPage() {
-    const supabase = await createClient();
+    const supabase = createAdminClient();
     
     // Fetch current tokens
     const { data: tokens } = await supabase

@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { redirect } from "next/navigation";
 import CategoryForm from "../../new/CategoryForm";
 
@@ -10,7 +10,7 @@ interface EditCategoryPageProps {
 
 export default async function EditCategoryPage({ params }: EditCategoryPageProps) {
   const { id } = await params;
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data: category, error } = await supabase
     .from("categories")
     .select("*")

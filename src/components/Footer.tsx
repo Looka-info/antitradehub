@@ -3,24 +3,39 @@
 import Link from "next/link";
 import { Icon } from "@iconify/react";
 import { Category } from "@/types";
+import { useState, useEffect } from "react";
 
 interface FooterProps {
   initialCategories: Category[];
 }
 
 export default function Footer({ initialCategories }: FooterProps) {
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowBackToTop(window.scrollY > 300);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
   return (
-    <footer className="bg-[#0a0a0a] text-white pt-20 pb-10 mt-0 relative border-t border-white/10">
-      {/* Back to Top */}
+    <footer className="bg-[#050505] text-white pt-20 pb-10 mt-0 relative border-t border-white/10">
+      {/* Back to Top with Orbiting Ring */}
       <button
         onClick={scrollToTop}
-        className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 bg-[#BAFF66] text-black rounded-full flex items-center justify-center hover:scale-110 transition-all shadow-lg"
+        className={`absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 bg-[#BAFF66] text-black rounded-full flex items-center justify-center transition-all duration-500 shadow-[0_0_20px_rgba(186,255,102,0.4)] group ${
+          showBackToTop ? "scale-100 opacity-100 translate-y-0" : "scale-50 opacity-0 translate-y-6 pointer-events-none"
+        }`}
         aria-label="Back to top"
       >
-        <Icon icon="solar:alt-arrow-up-bold" className="text-xl" />
+        <div className="absolute inset-0 rounded-full border-2 border-[#BAFF66] scale-100 group-hover:scale-125 group-hover:rotate-180 transition-all duration-700 pointer-events-none opacity-0 group-hover:opacity-100" />
+        <Icon icon="solar:alt-arrow-up-bold" className="text-xl group-hover:-translate-y-0.5 transition-transform" />
       </button>
+
 
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-y-12 gap-x-8 mb-16">
@@ -47,7 +62,7 @@ export default function Footer({ initialCategories }: FooterProps) {
                 <a
                   key={s.label}
                   href={s.href}
-                  className={`w-10 h-10 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-zinc-500 ${s.color} hover:border-white/20 hover:bg-white/10 transition-all`}
+                  className={`w-10 h-10 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center text-zinc-500 ${s.color} hover:border-white/15 hover:bg-white/5 transition-all`}
                   aria-label={s.label}
                 >
                   <Icon icon={s.icon} className="text-xl" />

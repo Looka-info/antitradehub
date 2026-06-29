@@ -31,9 +31,9 @@ export default function ProductsClient({ products, categories }: { products: Dig
   };
 
   return (
-    <div className="bg-[#0a0a0a] min-h-screen">
+    <div className="bg-[#050505] min-h-screen">
       {/* Header */}
-      <section className="pt-28 pb-12 bg-[#0a0a0a] border-b border-white/10 relative overflow-hidden">
+      <section className="pt-28 pb-12 bg-transparent border-b border-white/10 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern pointer-events-none opacity-100" />
         <div className="absolute top-0 right-0 w-[400px] h-[400px] pointer-events-none" style={{ background: "radial-gradient(circle, rgba(186,255,102,0.2) 0%, transparent 70%)" }} />
 
@@ -53,7 +53,7 @@ export default function ProductsClient({ products, categories }: { products: Dig
                 className={`px-5 py-2.5 rounded-xl font-black text-xs uppercase transition-all border ${
                   categoryFilter === "all"
                     ? "bg-[#BAFF66] text-black border-[#BAFF66]"
-                    : "bg-[#0a0a0a] text-zinc-500 border-white/10 hover:border-zinc-400 hover:text-white"
+                    : "bg-white/5 text-zinc-400 border-white/10 hover:border-[#BAFF66] hover:text-white"
                 }`}
               >
                 All
@@ -65,7 +65,7 @@ export default function ProductsClient({ products, categories }: { products: Dig
                   className={`px-5 py-2.5 rounded-xl font-black text-xs uppercase transition-all border ${
                     categoryFilter === cat.slug
                       ? "bg-[#BAFF66] text-black border-[#BAFF66]"
-                      : "bg-[#0a0a0a] text-zinc-500 border-white/10 hover:border-zinc-400 hover:text-white"
+                      : "bg-white/5 text-zinc-400 border-white/10 hover:border-[#BAFF66] hover:text-white"
                   }`}
                 >
                   {cat.name}
@@ -80,7 +80,7 @@ export default function ProductsClient({ products, categories }: { products: Dig
                 placeholder="Search products..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#0a0a0a]/5 border border-white/10 px-5 py-3 rounded-xl font-medium text-sm text-white focus:outline-none focus:border-[#BAFF66] focus:bg-[#0a0a0a] transition-all placeholder:text-zinc-400"
+                className="w-full bg-white/5 border border-white/10 px-5 py-3 rounded-xl font-medium text-sm text-white focus:outline-none focus:border-[#BAFF66] focus:bg-[#0a0a0a] transition-all placeholder:text-zinc-400"
               />
               <Icon icon="solar:magnifer-linear" className="absolute right-4 top-1/2 -translate-y-1/2 text-lg text-zinc-400" />
             </div>

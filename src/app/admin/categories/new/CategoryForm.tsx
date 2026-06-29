@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Icon } from "@iconify/react";
-import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 
 interface CategoryFormProps {
@@ -17,7 +16,6 @@ interface CategoryFormProps {
 
 export default function CategoryForm({ initialCategory }: CategoryFormProps) {
   const router = useRouter();
-  const supabase = createClient();
   const [loading, setLoading] = useState(false);
   const [color, setColor] = useState(initialCategory?.color || "#BAFF66");
   const [error, setError] = useState<string | null>(null);
@@ -38,14 +36,18 @@ export default function CategoryForm({ initialCategory }: CategoryFormProps) {
       is_active: true
     };
 
-    const dbOp = initialCategory
-      ? supabase.from("categories").update(fieldsToSave).eq("id", initialCategory.id)
-      : supabase.from("categories").insert(fieldsToSave);
+    const response = await fetch(
+      initialCategory ? `/api/admin/categories/${initialCategory.id}` : "/api/admin/categories",
+      {
+        method: initialCategory ? "PUT" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(fieldsToSave),
+      }
+    );
+    const result = await response.json();
 
-    const { error: dbError } = await dbOp;
-
-    if (dbError) {
-      setError(dbError.message);
+    if (!response.ok) {
+      setError(result.error || "Failed to save category.");
       setLoading(false);
     } else {
       router.push("/admin/categories");

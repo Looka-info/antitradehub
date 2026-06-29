@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { DigitalProduct } from "../types";
 import ProductCard from "./ProductCard";
@@ -44,8 +44,8 @@ export default function ProductGrid({ products, title }: { products: DigitalProd
     <section className="py-20 max-w-7xl mx-auto px-6">
       {title && (
         <div className="flex items-center gap-4 mb-12 relative z-10">
-          <h2 className="text-4xl md:text-5xl font-black tracking-tighter uppercase text-white">{title}</h2>
-          <div className="flex-1 h-px bg-[#0a0a0a]/10 rounded-full" />
+          <h2 className="text-4xl md:text-5xl font-black tracking-tighter uppercase text-[#0a0a0a]">{title}</h2>
+          <div className="flex-1 h-px bg-black/5 rounded-full" />
         </div>
       )}
       
@@ -57,8 +57,8 @@ export default function ProductGrid({ products, title }: { products: DigitalProd
             </div>
           ))
         ) : (
-          <div className="col-span-full text-center py-20 premium-glass border border-white/10 border-dashed rounded-[40px]">
-            <h3 className="text-3xl font-black mb-4 uppercase text-white">Nothing but dust here.</h3>
+          <div className="col-span-full text-center py-20 premium-glass border border-black/10 border-dashed rounded-[40px]">
+            <h3 className="text-3xl font-black mb-4 uppercase text-[#0a0a0a]">Nothing but dust here.</h3>
             <p className="text-xl font-bold text-zinc-500 italic">Try another filter or check back later.</p>
           </div>
         )}

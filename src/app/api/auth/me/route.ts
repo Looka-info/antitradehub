@@ -1,5 +1,6 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import { getSession } from "@/lib/session";
+import { getAdminSession } from "@/lib/admin";
 
 export async function GET() {
   const session = await getSession();
@@ -7,10 +8,7 @@ export async function GET() {
     return NextResponse.json({ authenticated: false, user: null, isAdmin: false }, { status: 401 });
   }
 
-  // Determine admin privileges via env configuration list
-  const adminIdsEnv = process.env.ADMIN_DISCORD_IDS || "";
-  const adminIds = adminIdsEnv.split(",").map((id) => id.trim());
-  const isAdmin = adminIds.includes(session.id);
+  const isAdmin = Boolean(await getAdminSession());
 
   return NextResponse.json({ authenticated: true, user: session, isAdmin });
 }

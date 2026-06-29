@@ -1,4 +1,4 @@
-import { getProducts, getCategories } from "@/lib/data";
+﻿import { getProducts, getCategories } from "@/lib/data";
 import ProductsClient from "@/components/ProductsClient";
 
 export const dynamic = 'force-dynamic';

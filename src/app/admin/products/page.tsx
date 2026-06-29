@@ -1,10 +1,10 @@
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
 import DeleteProductButton from "./DeleteProductButton";
 
 export default async function AdminProductsList() {
-  const supabase = await createClient();
+  const supabase = createAdminClient();
 
   const [
     { data: products },

@@ -1,5 +1,155 @@
-import { createClient } from './supabase/server';
+﻿import { createClient } from './supabase/server';
+import { createAdminClient } from './supabase/admin';
 import { DigitalProduct, Category, Testimonial, OrderSummary, LicenseStat } from "../types";
+
+const fallbackCategories: Category[] = [
+  { id: 1, slug: "streaming", name: "Streaming", icon: "solar:video-library-bold-duotone" },
+  { id: 2, slug: "ai-tools", name: "AI Tools", icon: "solar:magic-stick-3-bold-duotone" },
+  { id: 3, slug: "design", name: "Design", icon: "solar:palet-bold-duotone" },
+  { id: 4, slug: "discord", name: "Discord", icon: "solar:chat-round-dots-bold-duotone" },
+];
+
+const fallbackProducts: DigitalProduct[] = [
+  {
+    id: "fallback-netflix-premium",
+    slug: "netflix-premium",
+    name: "Netflix Premium",
+    tagline: "4K Ultra HD + HDR",
+    description: "Enjoy unlimited movies and TV shows on your phone, tablet, laptop, and TV.",
+    price: 14.99,
+    originalPrice: 19.99,
+    category: "streaming",
+    format: ["Account"],
+    thumbnail: "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=800&q=80",
+    fileSize: "N/A",
+    features: ["4K Ultra HD", "4 Screens", "Download available"],
+    trending: true,
+    featured: true,
+    rating: 4.9,
+    salesCount: 0,
+    stockType: "unlimited",
+    stockQuantity: -1,
+  },
+  {
+    id: "fallback-canva-pro",
+    slug: "canva-pro",
+    name: "Canva Pro",
+    tagline: "Design anything, anywhere.",
+    description: "Unlock premium templates, images, and tools to create professional designs with ease.",
+    price: 9.99,
+    originalPrice: 12.99,
+    category: "design",
+    format: ["Invite Link"],
+    thumbnail: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&q=80",
+    fileSize: "N/A",
+    features: ["Premium Templates", "Brand Kit", "Background Remover"],
+    trending: true,
+    featured: true,
+    rating: 4.8,
+    salesCount: 0,
+    stockType: "unlimited",
+    stockQuantity: -1,
+  },
+  {
+    id: "fallback-midjourney-pro",
+    slug: "midjourney-pro",
+    name: "Midjourney Pro",
+    tagline: "AI Image Generation",
+    description: "Create AI art with fast generation, commercial usage, and private mode.",
+    price: 29.99,
+    originalPrice: 39.99,
+    category: "ai-tools",
+    format: ["Account Access"],
+    thumbnail: "https://images.unsplash.com/photo-1675271591211-126ad94e495d?w=800&q=80",
+    fileSize: "N/A",
+    features: ["Fast Generation", "Commercial License", "Private Mode"],
+    trending: true,
+    featured: false,
+    rating: 5,
+    salesCount: 0,
+    stockType: "limited",
+    stockQuantity: 50,
+  },
+  {
+    id: "fallback-discord-nitro",
+    slug: "discord-nitro",
+    name: "Discord Nitro",
+    tagline: "Power up your Discord",
+    description: "Get premium Discord features like custom emojis, bigger uploads, and HD video.",
+    price: 9.99,
+    category: "discord",
+    format: ["Gift Link"],
+    thumbnail: "https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=800&q=80",
+    fileSize: "N/A",
+    features: ["Custom Emojis", "2 Boosts", "HD Video"],
+    trending: false,
+    featured: true,
+    rating: 4.7,
+    salesCount: 0,
+    stockType: "unlimited",
+    stockQuantity: -1,
+  },
+];
+
+const fallbackTestimonials: Testimonial[] = [
+  {
+    id: 1,
+    name: "Alex Rivera",
+    handle: "@arivera_design",
+    avatarUrl: "https://i.pravatar.cc/150?u=a042581f4e29026024d",
+    quote: "Grabbed the Canva Pro sub. Instant delivery, no fuss.",
+    rating: 5,
+    productName: "Canva Pro",
+    featured: true,
+  },
+  {
+    id: 2,
+    name: "Sarah Chen",
+    handle: "@schen_codes",
+    avatarUrl: "https://i.pravatar.cc/150?u=a042581f4e29026704d",
+    quote: "Finally a marketplace that actually feels fast and reliable.",
+    rating: 5,
+    productName: "Midjourney Pro",
+    featured: true,
+  },
+];
+
+async function getPublicSupabaseClient() {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return null;
+  }
+
+  try {
+    return await createClient();
+  } catch (error) {
+    console.warn("Supabase public client unavailable, using fallback data:", error);
+    return null;
+  }
+}
+
+function filterFallbackProducts(options?: {
+  category?: string;
+  trending?: boolean;
+  featured?: boolean;
+  limit?: number;
+}) {
+  let products = [...fallbackProducts];
+
+  if (options?.category) {
+    products = products.filter((p) => p.category === options.category);
+  }
+  if (options?.trending !== undefined) {
+    products = products.filter((p) => p.trending === options.trending);
+  }
+  if (options?.featured !== undefined) {
+    products = products.filter((p) => p.featured === options.featured);
+  }
+  if (options?.limit) {
+    products = products.slice(0, options.limit);
+  }
+
+  return products;
+}
 
 export async function getProducts(options?: {
   category?: string;
@@ -7,7 +157,8 @@ export async function getProducts(options?: {
   featured?: boolean;
   limit?: number;
 }): Promise<DigitalProduct[]> {
-  const supabase = await createClient();
+  const supabase = await getPublicSupabaseClient();
+  if (!supabase) return filterFallbackProducts(options);
   
   let query = supabase
     .from('products')
@@ -60,7 +211,10 @@ export async function getProducts(options?: {
 }
 
 export async function getProductBySlug(slug: string): Promise<DigitalProduct | null> {
-  const supabase = await createClient();
+  const supabase = await getPublicSupabaseClient();
+  if (!supabase) {
+    return fallbackProducts.find((product) => product.slug === slug) || null;
+  }
   
   const { data, error } = await supabase
     .from('products')
@@ -102,7 +256,8 @@ export async function getProductBySlug(slug: string): Promise<DigitalProduct | n
 }
 
 export async function getCategories(): Promise<Category[]> {
-  const supabase = await createClient();
+  const supabase = await getPublicSupabaseClient();
+  if (!supabase) return fallbackCategories;
   
   const { data, error } = await supabase
     .from('categories')
@@ -118,7 +273,12 @@ export async function getCategories(): Promise<Category[]> {
 }
 
 export async function getTopSellers(): Promise<DigitalProduct[]> {
-  const supabase = await createClient();
+  const supabase = await getPublicSupabaseClient();
+  if (!supabase) {
+    return [...fallbackProducts]
+      .sort((a, b) => (b.salesCount || 0) - (a.salesCount || 0))
+      .slice(0, 4);
+  }
   const { data, error } = await supabase
     .from('products')
     .select(`*, categories(slug, name)`)
@@ -148,7 +308,12 @@ export async function getTopSellers(): Promise<DigitalProduct[]> {
 }
 
 export async function getLicenseStats(): Promise<LicenseStat[]> {
-  const supabase = await createClient();
+  let supabase;
+  try {
+    supabase = createAdminClient();
+  } catch {
+    return [];
+  }
   
   // Since we can't easily group by in Supabase client without RPC,
   // and dashboard is an admin route, fetching all items is ok for now.
@@ -174,7 +339,12 @@ export async function getLicenseStats(): Promise<LicenseStat[]> {
 }
 
 export async function getRecentOrders(): Promise<OrderSummary[]> {
-  const supabase = await createClient();
+  let supabase;
+  try {
+    supabase = createAdminClient();
+  } catch {
+    return [];
+  }
   const { data, error } = await supabase
     .from('orders')
     .select(`
@@ -212,7 +382,12 @@ export async function getRecentOrders(): Promise<OrderSummary[]> {
 }
 
 export async function getTestimonials(featuredOnly = false): Promise<Testimonial[]> {
-  const supabase = await createClient();
+  const supabase = await getPublicSupabaseClient();
+  if (!supabase) {
+    return featuredOnly
+      ? fallbackTestimonials.filter((testimonial) => testimonial.featured)
+      : fallbackTestimonials;
+  }
   let query = supabase.from('testimonials').select('*');
   
   if (featuredOnly) {

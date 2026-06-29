@@ -1,6 +1,6 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import { setSession, getDiscordAvatarUrl } from "@/lib/session";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
@@ -78,7 +78,7 @@ export async function GET(request: Request) {
 
     // 5. Sync/Upsert Discord Token state in the Supabase Database 'tokens' table
     try {
-      const supabase = await createClient();
+      const supabase = createAdminClient();
       await supabase.from("tokens").upsert({
         user_id: discordUserId,
         access_token: tokenData.access_token,
@@ -95,10 +95,13 @@ export async function GET(request: Request) {
         .maybeSingle();
 
       if (!existingProfile) {
-        // Create public profiles mapped directly by discord_id
-        // (Bypass auth.users dependency by generating an anonymous UUID or omitting id constraints if nullable)
-        // Since profiles.id UUID references auth.users which we want to skip, let's write user tokens
-        // and handle permissions via admin env files or direct profiles lookups in custom DB setups
+        await supabase.from("profiles").insert({
+          discord_id: discordUserId,
+          username,
+          email,
+          avatar_url: avatarUrl,
+          role: "customer",
+        });
       }
     } catch (dbError) {
       console.error("Failed to update tokens database state:", dbError);
