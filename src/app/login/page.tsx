@@ -20,7 +20,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 py-20 relative overflow-hidden bg-[#050505] pt-24">
+    <div className="min-h-screen flex items-center justify-center px-6 py-20 relative overflow-hidden bg-[#050505] pt-20">
       {/* Grid pattern */}
       <div className="absolute inset-0 bg-grid-pattern pointer-events-none" />
 

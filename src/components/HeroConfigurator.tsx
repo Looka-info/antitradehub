@@ -252,7 +252,7 @@ export default function HeroConfigurator({ initialProducts }: { initialProducts:
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative min-h-screen pt-32 pb-20 overflow-hidden bg-transparent perspective-[1500px]"
+      className="relative min-h-screen pt-20 pb-20 overflow-hidden bg-transparent perspective-[1500px]"
       aria-label="Hero section"
     >
       {/* Subtle grid */}

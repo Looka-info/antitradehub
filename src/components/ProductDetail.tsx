@@ -23,7 +23,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
   };
 
   return (
-    <div className="space-y-8 bg-[#050505] text-white min-h-screen pt-24 pb-20">
+    <div className="space-y-8 bg-[#050505] text-white min-h-screen pt-20 pb-20">
       <div className="max-w-7xl mx-auto px-6">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs font-bold text-zinc-400 uppercase tracking-widest mb-10" aria-label="Breadcrumb">

@@ -90,13 +90,12 @@ export default function Navbar({ initialCategories }: NavbarProps) {
   return (
     <>
       <nav
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-          isScrolled
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${isScrolled
             ? "bg-[#050505]/95 backdrop-blur-xl border-b border-white/8 shadow-xl"
             : "bg-[#050505]/30 border-b border-transparent"
-        }`}
+          }`}
       >
-        <div className="max-w-7xl mx-auto px-6 h-18 flex items-center justify-between gap-8" style={{ height: 72 }}>
+        <div className="max-w-[95%] xl:max-w-[1536px] mx-auto px-6 h-18 flex items-center justify-between gap-8" style={{ height: 72 }}>
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group shrink-0">
             <div className="w-10 h-10 bg-[#BAFF66] rounded-2xl flex items-center justify-center group-hover:rotate-6 transition-all duration-500 shadow-sm overflow-hidden">
@@ -111,6 +110,11 @@ export default function Navbar({ initialCategories }: NavbarProps) {
           <div className="hidden lg:flex flex-1 items-center justify-center gap-8 font-bold text-sm uppercase tracking-widest text-zinc-400">
             <Link href="/products" className="hover:text-white transition-colors whitespace-nowrap relative group">
               Products
+              <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-[#BAFF66] group-hover:w-full transition-all duration-300" />
+            </Link>
+
+            <Link href="/hosting" className="hover:text-white transition-colors whitespace-nowrap relative group">
+              Hosting
               <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-[#BAFF66] group-hover:w-full transition-all duration-300" />
             </Link>
 
@@ -148,8 +152,8 @@ export default function Navbar({ initialCategories }: NavbarProps) {
             </Link>
 
             {isAdmin && (
-              <Link 
-                href="/admin" 
+              <Link
+                href="/admin"
                 className="bg-[#BAFF66] text-black px-4 py-2 rounded-full text-xs font-black hover:bg-white hover:shadow-[0_0_15px_rgba(186,255,102,0.45)] transition-all duration-300 shadow-[0_0_10px_rgba(186,255,102,0.2)]"
               >
                 ADMIN PANEL
@@ -186,9 +190,8 @@ export default function Navbar({ initialCategories }: NavbarProps) {
                     <button
                       key={code}
                       onClick={() => setCurrency(code as CurrencyCode)}
-                      className={`text-left px-3 py-2 rounded-lg text-xs font-bold transition-colors ${
-                        currency === code ? "bg-[#BAFF66] text-black" : "text-zinc-400 hover:bg-white/5 hover:text-white"
-                      }`}
+                      className={`text-left px-3 py-2 rounded-lg text-xs font-bold transition-colors ${currency === code ? "bg-[#BAFF66] text-black" : "text-zinc-400 hover:bg-white/5 hover:text-white"
+                        }`}
                     >
                       {code}
                     </button>
@@ -200,9 +203,8 @@ export default function Navbar({ initialCategories }: NavbarProps) {
             <Link href="/cart" className="relative p-2 rounded-xl hover:bg-white/5 transition-colors text-zinc-300">
               <Icon icon="solar:bag-4-linear" className="text-2xl animate-none" />
               {itemCount > 0 && (
-                <span className={`absolute -top-0.5 -right-0.5 bg-[#BAFF66] text-black text-[10px] font-black w-5 h-5 flex items-center justify-center rounded-full border-2 border-white transition-transform duration-300 ${
-                  shouldPulse ? "scale-125 animate-pulse" : "scale-100"
-                }`}>
+                <span className={`absolute -top-0.5 -right-0.5 bg-[#BAFF66] text-black text-[10px] font-black w-5 h-5 flex items-center justify-center rounded-full border-2 border-white transition-transform duration-300 ${shouldPulse ? "scale-125 animate-pulse" : "scale-100"
+                  }`}>
                   {itemCount}
                 </span>
               )}
@@ -274,17 +276,17 @@ export default function Navbar({ initialCategories }: NavbarProps) {
             <div className="flex-1 overflow-y-auto p-5 space-y-1">
               {[
                 { label: "Products", href: "/products", icon: "solar:box-bold-duotone", live: false },
+                { label: "Hosting", href: "/hosting", icon: "solar:server-bold-duotone", live: false },
                 { label: "Wishlist", href: "/wishlist", icon: "solar:heart-bold", live: false },
                 { label: "Support", href: "/support", icon: "solar:chat-round-dots-bold", live: false },
               ].map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
-                  className={`flex items-center gap-4 p-3.5 rounded-xl font-bold text-sm transition-all ${
-                    item.live
+                  className={`flex items-center gap-4 p-3.5 rounded-xl font-bold text-sm transition-all ${item.live
                       ? "text-[#BAFF66] bg-[#BAFF66]/10 hover:bg-[#BAFF66]/20"
                       : "text-zinc-300 hover:bg-white/5 hover:text-white"
-                  }`}
+                    }`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   <Icon icon={item.icon} className="text-xl" />

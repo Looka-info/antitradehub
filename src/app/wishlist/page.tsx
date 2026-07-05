@@ -9,9 +9,9 @@ export default function WishlistPage() {
   const { wishlist, addToCart, clearWishlist } = useCart();
 
   return (
-    <div className="bg-[#050505] min-h-screen pb-20 pt-24">
+    <div className="bg-[#050505] min-h-screen pb-20 pt-20">
       {/* Header */}
-      <section className="bg-transparent border-b border-white/10 py-20 relative overflow-hidden">
+      <section className="bg-transparent border-b border-white/10 pt-6 pb-12 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern pointer-events-none" />
         <div
           className="absolute top-0 left-0 w-[500px] h-[500px] pointer-events-none"

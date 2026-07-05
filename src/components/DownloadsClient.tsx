@@ -24,7 +24,7 @@ export default function DownloadsClient({ initialProducts }: { initialProducts: 
   }, [showSuccess]);
 
   return (
-    <div className="bg-[#050505] min-h-screen py-24 pt-32 text-white">
+    <div className="bg-[#050505] min-h-screen py-20 pt-20 text-white">
       <div className="max-w-7xl mx-auto px-6">
         {showSuccess && (
           <div className="success-badge bg-[#0a0a0a] border border-[#BAFF66] shadow-[0_8px_30px_rgba(186,255,102,0.2)] rounded-[40px] p-12 text-center mb-16 relative overflow-hidden">

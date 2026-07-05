@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { DigitalProduct } from "../types";
 import ProductCard from "./ProductCard";
@@ -41,7 +41,7 @@ export default function ProductGrid({ products, title }: { products: DigitalProd
   }, [products]);
 
   return (
-    <section className="py-20 max-w-7xl mx-auto px-6">
+    <section className="py-20 max-w-[95%] xl:max-w-[1536px] mx-auto px-6">
       {title && (
         <div className="flex items-center gap-4 mb-12 relative z-10">
           <h2 className="text-4xl md:text-5xl font-black tracking-tighter uppercase text-[#0a0a0a]">{title}</h2>

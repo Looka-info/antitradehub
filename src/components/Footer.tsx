@@ -37,7 +37,7 @@ export default function Footer({ initialCategories }: FooterProps) {
       </button>
 
 
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-[95%] xl:max-w-[1536px] mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-y-12 gap-x-8 mb-16">
           {/* Brand */}
           <div className="col-span-1 md:col-span-12 lg:col-span-5">
@@ -92,6 +92,7 @@ export default function Footer({ initialCategories }: FooterProps) {
               <ul className="flex flex-col gap-2.5 font-medium text-sm">
                 {[
                   { label: "My Library", href: "/downloads" },
+                  { label: "Hosting", href: "/hosting" },
                   { label: "Cart", href: "/cart" },
                   { label: "Wishlist", href: "/wishlist" },
                   { label: "Support", href: "/support" },

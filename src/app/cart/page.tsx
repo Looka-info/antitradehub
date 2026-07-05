@@ -32,7 +32,7 @@ export default function CartPage() {
 
   if (getItemCount() === 0) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-[#050505] relative overflow-hidden pt-24">
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-[#050505] relative overflow-hidden pt-20">
         <div className="absolute inset-0 bg-grid-pattern pointer-events-none" />
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] pointer-events-none"
@@ -58,7 +58,7 @@ export default function CartPage() {
   }
 
   return (
-    <div className="bg-[#050505] min-h-screen pt-28 pb-20 relative text-white">
+    <div className="bg-[#050505] min-h-screen pt-20 pb-20 relative text-white">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end gap-6 mb-14">

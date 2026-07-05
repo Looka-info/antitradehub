@@ -31,13 +31,18 @@ export default function ProductsClient({ products, categories }: { products: Dig
   };
 
   return (
-    <div className="bg-[#050505] min-h-screen">
+    <div className="bg-transparent min-h-screen relative overflow-hidden">
+      {/* Ambient background spot glows */}
+      <div className="absolute top-[10%] left-[-10%] w-[50vw] h-[50vw] bg-[#BAFF66]/15 blur-[120px] rounded-full pointer-events-none -z-10 animate-pulse-glow" style={{ animationDuration: '10s' }} />
+      <div className="absolute top-[40%] right-[-10%] w-[45vw] h-[45vw] bg-purple-500/10 blur-[130px] rounded-full pointer-events-none -z-10 animate-pulse-glow" style={{ animationDuration: '14s' }} />
+      <div className="absolute bottom-[10%] left-[20%] w-[40vw] h-[40vw] bg-[#BAFF66]/10 blur-[140px] rounded-full pointer-events-none -z-10 animate-pulse-glow" style={{ animationDuration: '12s' }} />
+
       {/* Header */}
-      <section className="pt-28 pb-12 bg-transparent border-b border-white/10 relative overflow-hidden">
+      <section className="pt-20 pb-12 bg-transparent border-b border-white/10 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern pointer-events-none opacity-100" />
         <div className="absolute top-0 right-0 w-[400px] h-[400px] pointer-events-none" style={{ background: "radial-gradient(circle, rgba(186,255,102,0.2) 0%, transparent 70%)" }} />
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="max-w-[95%] xl:max-w-[1536px] mx-auto px-6 relative z-10">
           <div className="section-badge mb-4">
             <Icon icon="solar:box-bold" /> The Catalog
           </div>

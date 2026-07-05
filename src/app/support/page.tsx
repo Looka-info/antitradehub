@@ -44,9 +44,9 @@ export default function SupportPage() {
   };
 
   return (
-    <div className="bg-[#050505] min-h-screen pb-20 pt-24">
+    <div className="bg-[#050505] min-h-screen pb-20 pt-20">
       {/* Header */}
-      <section className="py-20 bg-transparent border-b border-white/10 relative overflow-hidden">
+      <section className="pt-6 pb-12 bg-transparent border-b border-white/10 relative overflow-hidden">
         <div className="absolute inset-0 bg-grid-pattern pointer-events-none" />
         <div
           className="absolute top-0 right-0 w-[500px] h-[500px] pointer-events-none"
