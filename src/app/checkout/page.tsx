@@ -13,6 +13,7 @@ export default function CheckoutPage() {
   const { cart, getCartTotal, formatPrice } = useCart();
   const router = useRouter();
   const [isProcessing, setIsProcessing] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<"stripe" | "skrill">("stripe");
   const { user, loading: loadingAuth } = useAuth();
 
 
@@ -30,7 +31,7 @@ export default function CheckoutPage() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ cart }),
+        body: JSON.stringify({ cart, paymentMethod }),
       });
 
       const data = await response.json();
@@ -111,6 +112,41 @@ export default function CheckoutPage() {
               </div>
             )}
 
+            {user && (
+              <div className="bg-[#0a0a0a] border border-white/10 rounded-[30px] p-8 shadow-xl">
+                <h2 className="text-2xl font-black uppercase mb-6 flex items-center gap-3 text-white">
+                  <Icon icon="solar:card-2-bold-duotone" className="text-[#BAFF66] bg-white/5 rounded-full p-1" />
+                  Payment Method
+                </h2>
+                <div className="grid grid-cols-2 gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod("stripe")}
+                    className={`p-6 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-3 cursor-pointer ${
+                      paymentMethod === "stripe"
+                        ? "border-[#BAFF66] bg-[#BAFF66]/5 text-white"
+                        : "border-white/10 bg-white/5 text-zinc-400 hover:border-white/20 hover:text-white"
+                    }`}
+                  >
+                    <Icon icon="logos:stripe" className="text-3xl h-8" />
+                    <span className="text-xs font-black uppercase tracking-wider">Credit / Debit Card</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPaymentMethod("skrill")}
+                    className={`p-6 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-3 cursor-pointer ${
+                      paymentMethod === "skrill"
+                        ? "border-[#BAFF66] bg-[#BAFF66]/5 text-white"
+                        : "border-white/10 bg-white/5 text-zinc-400 hover:border-white/20 hover:text-white"
+                    }`}
+                  >
+                    <Icon icon="logos:skrill" className="text-3xl h-8" />
+                    <span className="text-xs font-black uppercase tracking-wider">Skrill Wallet</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
             <button 
               onClick={handlePay}
               disabled={isProcessing || !user}
@@ -119,7 +155,7 @@ export default function CheckoutPage() {
               {isProcessing ? (
                 <>
                   <Icon icon="solar:refresh-linear" className="animate-spin text-black" />
-                  Redirecting to Stripe...
+                  {paymentMethod === "stripe" ? "Redirecting to Stripe..." : "Redirecting to Skrill..."}
                 </>
               ) : !user ? (
                 <>

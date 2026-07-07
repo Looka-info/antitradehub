@@ -1,4 +1,4 @@
-﻿import { getSession } from "@/lib/session";
+import { getSession } from "@/lib/session";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { redirect } from "next/navigation";
 import DownloadsClient from "@/components/DownloadsClient";
@@ -12,10 +12,11 @@ export default async function DownloadsPage() {
 
   const supabase = createAdminClient();
 
-  // Fetch orders matching this user's authenticated email
+  // Fetch orders matching this user's authenticated email and are paid
   const { data: userOrders } = await supabase
     .from("orders")
     .select("id")
+    .eq("status", "paid")
     .or(`customer_email.eq.${session.email},user_id.eq.${session.id}`);
 
   const orderIds = userOrders?.map((o) => o.id) || [];

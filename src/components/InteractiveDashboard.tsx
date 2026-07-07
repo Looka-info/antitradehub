@@ -2,12 +2,9 @@
 
 import { useState, useEffect, useRef } from "react";
 import { Icon } from "@iconify/react";
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { DigitalProduct, LicenseStat, OrderSummary } from "@/types";
-
-import { useCart } from "@/lib/store";
 
 interface InteractiveDashboardProps {
   initialTopSellers: DigitalProduct[];
@@ -18,36 +15,22 @@ interface InteractiveDashboardProps {
   initialTrendingName?: string;
 }
 
-const CHART_COLORS = ["#BAFF66", "#ffffff", "#a1a1aa"];
-
 export default function InteractiveDashboard({
   initialTopSellers,
-  initialLicenseStats,
   initialRecentOrders,
-  initialSalesTotal = 0,
   initialLiveCreators = 0,
   initialTrendingName = "No sales yet"
 }: InteractiveDashboardProps) {
-  const { formatPrice } = useCart();
-  const [salesTotal] = useState(initialSalesTotal);
   const [activeUsers] = useState(initialLiveCreators);
   const [trendingProduct] = useState(initialTrendingName);
   const [recentPurchases, setRecentPurchases] = useState<any[]>([]);
-  const [mounted, setMounted] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
   const maxSales = initialTopSellers.length > 0
     ? Math.max(...initialTopSellers.map((s) => s.salesCount || 0)) || 1
     : 1;
 
-  const licenseData = initialLicenseStats.map((stat, i) => ({
-    name: stat.licenseTier.charAt(0).toUpperCase() + stat.licenseTier.slice(1),
-    value: stat.count,
-    color: CHART_COLORS[i % CHART_COLORS.length],
-  }));
-
   useEffect(() => {
-    setMounted(true);
     if (initialRecentOrders?.length > 0) {
       setRecentPurchases(
         initialRecentOrders
@@ -105,20 +88,7 @@ export default function InteractiveDashboard({
           {/* LEFT */}
           <div className="lg:col-span-8 space-y-6">
             {/* Stat Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-              <div className="dash-stat bg-[#BAFF66] rounded-2xl p-6 relative overflow-hidden">
-                <div className="flex justify-between items-start mb-3">
-                  <span className="text-xs font-black uppercase text-black/60 tracking-widest">Revenue</span>
-                  <Icon icon="solar:cart-large-bold-duotone" className="text-2xl text-black/50" />
-                </div>
-                <div className="text-4xl font-black mb-2 text-black">
-                  {formatPrice(salesTotal)}
-                </div>
-                <div className="text-[10px] font-black text-black/80 uppercase flex items-center gap-1">
-                  <Icon icon="solar:round-alt-arrow-up-bold" /> 0% vs last week
-                </div>
-              </div>
-
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="dash-stat bg-[#0a0a0a] border border-white/10 rounded-2xl p-6">
                 <div className="flex justify-between items-start mb-3">
                   <span className="text-xs font-black uppercase text-zinc-400 tracking-widest">Live Creators</span>
@@ -166,56 +136,6 @@ export default function InteractiveDashboard({
                 ) : (
                   <p className="text-zinc-400 font-medium italic text-center py-4">No top sellers yet.</p>
                 )}
-              </div>
-            </div>
-
-            {/* License Chart */}
-            <div className="dash-chart bg-[#0a0a0a] border border-white/10 rounded-3xl p-8">
-              <h3 className="text-2xl font-black uppercase mb-6 text-white">License Split</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <div className="h-48 w-full min-h-[192px] relative">
-                  {mounted && licenseData.length > 0 && (
-                    <ResponsiveContainer width="99%" height="100%" minWidth={0} minHeight={0}>
-                      <PieChart>
-                        <Pie
-                          data={licenseData}
-                          cx="50%" cy="50%"
-                          innerRadius={45} outerRadius={72}
-                          paddingAngle={3} dataKey="value" stroke="none"
-                        >
-                          {licenseData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.color} />
-                          ))}
-                        </Pie>
-                        <Tooltip
-                          contentStyle={{ background: "#0a0a0a", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 12, boxShadow: "0 4px 20px rgba(0,0,0,0.4)" }}
-                          itemStyle={{ color: "#fff", fontWeight: "900" }}
-                        />
-                      </PieChart>
-                    </ResponsiveContainer>
-                  )}
-                  {mounted && licenseData.length === 0 && (
-                    <div className="h-full flex items-center justify-center">
-                      <p className="text-zinc-400 font-medium text-sm">No data yet</p>
-                    </div>
-                  )}
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="text-center">
-                      <div className="text-2xl font-black text-white">100%</div>
-                      <div className="text-[9px] font-bold text-zinc-400 uppercase">Total</div>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex flex-col gap-3">
-                  {licenseData.map((d, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                      <div className="w-4 h-4 rounded-full" style={{ backgroundColor: d.color }} />
-                      <span className="font-black uppercase text-sm tracking-tight text-white">
-                        {d.name} <span className="text-zinc-400 ml-1 font-medium">{d.value}%</span>
-                      </span>
-                    </div>
-                  ))}
-                </div>
               </div>
             </div>
           </div>

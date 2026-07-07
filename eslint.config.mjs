@@ -21,6 +21,7 @@ const eslintConfig = defineConfig([
     "node_modules/**",
     ".npm-cache/**",
     "bot-main/**",
+    "scratch/**",
   ]),
 ]);
 

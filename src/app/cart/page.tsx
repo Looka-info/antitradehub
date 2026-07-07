@@ -3,31 +3,19 @@
 import { useCart } from "../../lib/store";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useAuth } from "@/lib/auth";
+import { useRouter } from "next/navigation";
 
 export default function CartPage() {
   const { cart, removeFromCart, updateLicenseTier, getCartTotal, getItemCount, formatPrice } = useCart();
-  const [loading, setLoading] = useState(false);
   const { user } = useAuth();
+  const router = useRouter();
 
 
   const handleCheckout = async () => {
-    if (!user) { window.location.href = "/login?redirect=/cart"; return; }
-    setLoading(true);
-    try {
-      const response = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cart }),
-      });
-      const data = await response.json();
-      if (data.url) window.location.href = data.url;
-      else throw new Error(data.error || "Failed to initiate checkout");
-    } catch (error: any) {
-      alert(error.message || "Something went wrong. Please try again.");
-      setLoading(false);
-    }
+    if (!user) { window.location.href = "/login?redirect=/checkout"; return; }
+    router.push("/checkout");
   };
 
   if (getItemCount() === 0) {
@@ -182,14 +170,9 @@ export default function CartPage() {
 
                 <button
                   onClick={handleCheckout}
-                  disabled={loading}
-                  className="w-full bg-[#BAFF66] text-black py-5 rounded-2xl font-black text-lg uppercase hover:bg-white transition-all flex items-center justify-center gap-3 disabled:opacity-50 shadow-sm"
+                  className="w-full bg-[#BAFF66] text-black py-5 rounded-2xl font-black text-lg uppercase hover:bg-white transition-all flex items-center justify-center gap-3 shadow-sm"
                 >
-                  {loading ? (
-                    <div className="w-6 h-6 border-4 border-black/30 border-t-black rounded-full animate-spin" />
-                  ) : (
-                    <>Checkout <Icon icon="solar:alt-arrow-right-bold" className="text-xl text-black group-hover:text-black" /></>
-                  )}
+                  Checkout <Icon icon="solar:alt-arrow-right-bold" className="text-xl text-black" />
                 </button>
 
                 {!user && (

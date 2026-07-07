@@ -151,6 +151,13 @@ export default function Navbar({ initialCategories }: NavbarProps) {
               <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-[#BAFF66] group-hover:w-full transition-all duration-300" />
             </Link>
 
+            {user && (
+              <Link href="/hosting/dashboard" className="hover:text-white transition-colors whitespace-nowrap relative group">
+                Dashboard
+                <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-[#BAFF66] group-hover:w-full transition-all duration-300" />
+              </Link>
+            )}
+
             {isAdmin && (
               <Link
                 href="/admin"
@@ -277,6 +284,7 @@ export default function Navbar({ initialCategories }: NavbarProps) {
               {[
                 { label: "Products", href: "/products", icon: "solar:box-bold-duotone", live: false },
                 { label: "Hosting", href: "/hosting", icon: "solar:server-bold-duotone", live: false },
+                ...(user ? [{ label: "Dashboard", href: "/hosting/dashboard", icon: "solar:server-square-bold-duotone", live: false }] : []),
                 { label: "Wishlist", href: "/wishlist", icon: "solar:heart-bold", live: false },
                 { label: "Support", href: "/support", icon: "solar:chat-round-dots-bold", live: false },
               ].map((item) => (
@@ -325,11 +333,16 @@ export default function Navbar({ initialCategories }: NavbarProps) {
               {user ? (
                 <div className="flex items-center gap-4">
                   <img src={user.avatarUrl || "/default-avatar.png"} alt="Avatar" className="w-10 h-10 rounded-full" />
-                  <div className="flex-1 min-w-0">
+                  <div className="flex-1 min-w-0 flex flex-col gap-1">
                     <div className="text-sm font-bold text-white truncate">{user.username}</div>
-                    <Link href="/downloads" className="text-xs font-bold text-[#BAFF66] hover:underline" onClick={() => setIsMobileMenuOpen(false)}>
-                      My Library →
-                    </Link>
+                    <div className="flex flex-col gap-0.5">
+                      <Link href="/downloads" className="text-xs font-bold text-[#BAFF66] hover:underline" onClick={() => setIsMobileMenuOpen(false)}>
+                        My Library →
+                      </Link>
+                      <Link href="/hosting/dashboard" className="text-xs font-bold text-cyan-400 hover:underline" onClick={() => setIsMobileMenuOpen(false)}>
+                        Server Console →
+                      </Link>
+                    </div>
                   </div>
                   <button onClick={() => { logout(); setIsMobileMenuOpen(false); }} className="p-2 text-zinc-400 hover:text-white">
                     <Icon icon="solar:logout-2-linear" className="text-xl" />

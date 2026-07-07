@@ -1,11 +1,10 @@
-﻿import HeroConfigurator from "../components/HeroConfigurator";
+import HeroConfigurator from "../components/HeroConfigurator";
 import BrowseCategoriesWithTrending from "../components/BrowseCategoriesWithTrending";
 import HowItWorks from "../components/HowItWorks";
-import WallOfLove from "../components/WallOfLove";
 import InteractiveDashboard from "../components/InteractiveDashboard";
 import NewsletterCTA from "../components/NewsletterCTA";
 import Marquee from "../components/Marquee";
-import { getProducts, getTopSellers, getLicenseStats, getRecentOrders, getTestimonials, getCategories } from "../lib/data";
+import { getProducts, getTopSellers, getLicenseStats, getRecentOrders, getCategories } from "../lib/data";
 import { createAdminClient } from "../lib/supabase/admin";
 
 export default function Home() {
@@ -25,9 +24,6 @@ export default function Home() {
 
       {/* 4. Interactive Dashboard (Live Stats Footer) */}
       <ServerInteractiveDashboard />
-
-      {/* 5. Wall of Love (Testimonials) */}
-      <ServerWallOfLove />
 
       {/* 6. Newsletter / CTA Section */}
       <NewsletterCTA />
@@ -85,7 +81,3 @@ async function ServerInteractiveDashboard() {
   );
 }
 
-async function ServerWallOfLove() {
-  const testimonials = await getTestimonials(true);
-  return <WallOfLove initialTestimonials={testimonials} />;
-}

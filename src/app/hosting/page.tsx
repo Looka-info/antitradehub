@@ -351,8 +351,10 @@ export default function HostingPage() {
         </div>
       </section>
 
-      {/* ── CARDS SECTION ── */}
-      <section className="max-w-[95%] xl:max-w-[1536px] mx-auto px-6 pb-20 relative">
+      {/* ── CARDS SECTION (UNDER BLURRED WRAPPER) ── */}
+      <div className="relative">
+        <div className="filter blur-[6px] select-none pointer-events-none opacity-25">
+          <section className="max-w-[95%] xl:max-w-[1536px] mx-auto px-6 pb-20 relative">
         <div className={`grid gap-8 ${activeTab === "vps" ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"}`}>
           {(activeTab === "bots" ? botPlans : vpsPlans).map((plan) => {
             const price = plan.price[billing];
@@ -710,6 +712,33 @@ export default function HostingPage() {
           </div>
         </div>
       </section>
+        </div>
+
+        {/* Coming Soon Glassmorphic Box */}
+        <div className="absolute inset-0 flex items-center justify-center p-6 z-20">
+          <div className="premium-glass rounded-[40px] p-12 text-center max-w-xl border border-[#BAFF66]/20 shadow-[0_12px_50px_rgba(186,255,102,0.15)] relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-[#BAFF66]/5 to-transparent opacity-50 pointer-events-none" />
+            <div className="w-20 h-20 bg-white/5 border border-white/10 rounded-full flex items-center justify-center mb-8 mx-auto animate-pulse">
+              <Icon icon="solar:hourglass-bold-duotone" className="text-4xl text-[#BAFF66]" />
+            </div>
+            <span className="bg-[#BAFF66]/10 text-[#BAFF66] border border-[#BAFF66]/20 px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest mb-4 inline-block">
+              Coming Soon
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tighter text-white mb-4">
+              Infrastructure Launching
+            </h2>
+            <p className="text-zinc-400 text-sm leading-relaxed mb-8 font-bold text-center">
+              Our unthrottled AMD EPYC servers are currently undergoing matrix stabilization. KVM VPS nodes and 1-click bot hosting deploy engines will manifest in the next iteration.
+            </p>
+            <Link
+              href="/support"
+              className="inline-flex bg-[#BAFF66] text-black px-8 py-4 rounded-xl font-black text-xs uppercase tracking-widest hover:bg-white transition-all gap-2 shadow-[0_4px_20px_rgba(186,255,102,0.25)]"
+            >
+              <Icon icon="solar:chat-round-dots-bold" /> Request Early Access / Custom Quote
+            </Link>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
