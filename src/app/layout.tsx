@@ -71,6 +71,7 @@ export default async function RootLayout({
       lang="en"
       className="h-full"
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-[#0a0a0a] text-white selection:bg-[#BAFF66] selection:text-black antialiased">
           <CartProvider>

@@ -1,4 +1,4 @@
-﻿import { createClient } from './supabase/server';
+import { createClient } from './supabase/server';
 import { createAdminClient } from './supabase/admin';
 import { DigitalProduct, Category, Testimonial, OrderSummary, LicenseStat } from "../types";
 
@@ -121,7 +121,10 @@ async function getPublicSupabaseClient() {
 
   try {
     return await createClient();
-  } catch (error) {
+  } catch (error: any) {
+    if (error && (error.digest === "DYNAMIC_SERVER_USAGE" || error.message?.includes("Dynamic server usage"))) {
+      throw error;
+    }
     console.warn("Supabase public client unavailable, using fallback data:", error);
     return null;
   }
