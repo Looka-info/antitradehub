@@ -13,7 +13,6 @@ export default function CheckoutPage() {
   const { cart, getCartTotal, formatPrice } = useCart();
   const router = useRouter();
   const [isProcessing, setIsProcessing] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState<"stripe" | "skrill">("stripe");
   const { user, loading: loadingAuth } = useAuth();
 
 
@@ -31,7 +30,7 @@ export default function CheckoutPage() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ cart, paymentMethod }),
+        body: JSON.stringify({ cart }),
       });
 
       const data = await response.json();
@@ -113,36 +112,27 @@ export default function CheckoutPage() {
             )}
 
             {user && (
-              <div className="bg-[#0a0a0a] border border-white/10 rounded-[30px] p-8 shadow-xl">
-                <h2 className="text-2xl font-black uppercase mb-6 flex items-center gap-3 text-white">
-                  <Icon icon="solar:card-2-bold-duotone" className="text-[#BAFF66] bg-white/5 rounded-full p-1" />
-                  Payment Method
+              <div className="bg-[#0a0a0a] border border-white/10 rounded-[30px] p-8 shadow-xl text-center">
+                <h2 className="text-2xl font-black uppercase mb-4 flex items-center gap-3 text-white justify-center">
+                  <Icon icon="solar:ticket-sale-bold-duotone" className="text-[#BAFF66]" />
+                  Checkout Ticket
                 </h2>
-                <div className="grid grid-cols-2 gap-4">
-                  <button
-                    type="button"
-                    onClick={() => setPaymentMethod("stripe")}
-                    className={`p-6 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-3 cursor-pointer ${
-                      paymentMethod === "stripe"
-                        ? "border-[#BAFF66] bg-[#BAFF66]/5 text-white"
-                        : "border-white/10 bg-white/5 text-zinc-400 hover:border-white/20 hover:text-white"
-                    }`}
-                  >
-                    <Icon icon="logos:stripe" className="text-3xl h-8" />
-                    <span className="text-xs font-black uppercase tracking-wider">Credit / Debit Card</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPaymentMethod("skrill")}
-                    className={`p-6 rounded-2xl border text-center transition-all flex flex-col items-center justify-center gap-3 cursor-pointer ${
-                      paymentMethod === "skrill"
-                        ? "border-[#BAFF66] bg-[#BAFF66]/5 text-white"
-                        : "border-white/10 bg-white/5 text-zinc-400 hover:border-white/20 hover:text-white"
-                    }`}
-                  >
-                    <Icon icon="logos:skrill" className="text-3xl h-8" />
-                    <span className="text-xs font-black uppercase tracking-wider">Skrill Wallet</span>
-                  </button>
+                <p className="text-zinc-400 font-bold mb-4 text-sm leading-relaxed">
+                  All transactions are handled securely via a private ticket in our Discord server.
+                </p>
+                <div className="bg-white/[0.02] border border-white/5 rounded-2xl p-4 text-left space-y-3">
+                  <div className="flex gap-2 items-start text-xs text-zinc-300">
+                    <Icon icon="solar:check-circle-bold-duotone" className="text-[#BAFF66] text-sm flex-shrink-0 mt-0.5" />
+                    <span>A private ticket will be created automatically for you.</span>
+                  </div>
+                  <div className="flex gap-2 items-start text-xs text-zinc-300">
+                    <Icon icon="solar:check-circle-bold-duotone" className="text-[#BAFF66] text-sm flex-shrink-0 mt-0.5" />
+                    <span>Our staff will assist you with multiple payment options (Crypto, Card, PayPal, etc.).</span>
+                  </div>
+                  <div className="flex gap-2 items-start text-xs text-zinc-300">
+                    <Icon icon="solar:check-circle-bold-duotone" className="text-[#BAFF66] text-sm flex-shrink-0 mt-0.5" />
+                    <span>Your digital goods will be instantly credited to your dashboard upon manual payment verification.</span>
+                  </div>
                 </div>
               </div>
             )}
@@ -150,22 +140,22 @@ export default function CheckoutPage() {
             <button 
               onClick={handlePay}
               disabled={isProcessing || !user}
-              className="w-full bg-[#BAFF66] text-black py-6 rounded-2xl font-black text-2xl uppercase hover:bg-white transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 shadow-[0_4px_25px_rgba(186,255,102,0.25)]"
+              className="w-full bg-[#BAFF66] text-black py-6 rounded-2xl font-black text-2xl uppercase hover:bg-white transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 shadow-[0_4px_25px_rgba(186,255,102,0.25)] cursor-pointer"
             >
               {isProcessing ? (
                 <>
                   <Icon icon="solar:refresh-linear" className="animate-spin text-black" />
-                  {paymentMethod === "stripe" ? "Redirecting to Stripe..." : "Redirecting to Skrill..."}
+                  Creating Ticket...
                 </>
               ) : !user ? (
                 <>
                   <Icon icon="solar:lock-bold" />
-                  Login to Pay
+                  Login to Buy
                 </>
               ) : (
                 <>
-                  <Icon icon="solar:bag-heart-bold" />
-                  Pay & Download
+                  <Icon icon="solar:ticket-sale-bold" />
+                  Create Ticket & Purchase
                 </>
               )}
             </button>
