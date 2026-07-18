@@ -1,11 +1,11 @@
-﻿import { NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { headers } from 'next/headers';
 import Stripe from 'stripe';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { normalizeLicenseTier } from '@/lib/pricing';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || 'sk_test_fallback', {
-  apiVersion: '2026-04-22.dahlia',
+  apiVersion: '2026-06-24.dahlia',
 });
 
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;

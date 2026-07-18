@@ -110,11 +110,16 @@ export default function Footer({ initialCategories }: FooterProps) {
             <div className="flex flex-col gap-4">
               <span className="text-[10px] uppercase tracking-[0.2em] text-[#BAFF66] font-black">Legal</span>
               <ul className="flex flex-col gap-2.5 font-medium text-sm">
-                {["Licenses", "Privacy", "Terms", "Refunds"].map((l) => (
-                  <li key={l}>
-                    <Link href="#" className="text-zinc-500 hover:text-white transition-colors flex items-center gap-2">
+                {[
+                  { label: "Privacy Policy", href: "/privacy" },
+                  { label: "Terms & Conditions", href: "/terms" },
+                  { label: "Cancellation & Refunds", href: "/refunds" },
+                  { label: "Ownership Statement", href: "/ownership" }
+                ].map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href} className="text-zinc-500 hover:text-white transition-colors flex items-center gap-2">
                       <Icon icon="solar:alt-arrow-right-linear" className="text-xs text-zinc-300" />
-                      {l}
+                      {l.label}
                     </Link>
                   </li>
                 ))}
